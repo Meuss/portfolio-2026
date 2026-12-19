@@ -7,18 +7,22 @@ and print/preview-{front,back}.png.
 The PDFs are vector and CMYK, with every letter outlined (no fonts embedded). The page is the card plus
 the bleed on every side; TrimBox marks the cut. The default bleed, 1.5 mm, is Vistaprint's for the
 85 × 55 mm card (88 × 58 mm file); most other printers want 3 mm (--bleed 3, 91 × 61 mm).
-Layout and copy come from explorations/05-business-cards.html (K2); the logo is the kit's two-line
-lockup from build_kit.py, drawn with the same geometry.
+Layout and copy come from explorations/05-business-cards.html (K2), with the logo swapped for the
+tmiller kit: the front carries the kit's lockup (wordmark over the tagline, build_kit.lockup), the back
+the tm icon where the old symbol was. The outlines come from logo_geometry.py.
 """
-import io, math, os, sys, zlib
+import io, os, sys, zlib
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.basePen import BasePen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.svgLib.path import parse_path
 import uharfbuzz as hb
 import resvg_py
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import logo_geometry as G  # noqa: E402
 OUT = os.path.join(HERE, "print")
 BLEED = float(sys.argv[sys.argv.index("--bleed") + 1]) if "--bleed" in sys.argv else 1.5
 W, H = 85.0, 55.0          # Swiss standard card, mm
@@ -51,30 +55,31 @@ class Recorder(BasePen):
     _endPath = _closePath
 
 
-def arc_ops(cx, cy, r, start_deg, sweep_deg, pieces=4):
-    """Circular arc as cubic Béziers (PDF has no arc operator)."""
-    step = math.radians(sweep_deg) / pieces
-    k = 4 / 3 * math.tan(step / 4)
-    a = math.radians(start_deg)
-    ops = [("M", cx + r * math.cos(a), cy + r * math.sin(a))]
-    for _ in range(pieces):
-        b = a + step
-        p0 = (cx + r * math.cos(a), cy + r * math.sin(a))
-        p3 = (cx + r * math.cos(b), cy + r * math.sin(b))
-        p1 = (p0[0] - k * r * math.sin(a), p0[1] + k * r * math.cos(a))
-        p2 = (p3[0] + k * r * math.sin(b), p3[1] - k * r * math.cos(b))
-        ops.append(("C", *p1, *p2, *p3)); a = b
-    return ops
+def outline(d, x, y, k):
+    """SVG path data (logo_geometry.py) as ops, scaled k and moved to (x, y)."""
+    rec = Recorder()
+    parse_path(d, TransformPen(rec, (k, 0, 0, k, x, y)))
+    return rec.ops
 
 
-def mark(x, y, size, ring, peaks):
-    """The kit symbol (64 grid): ring open at the top, the tall peak breaking out. Same numbers as build_kit.py."""
-    k = size / 64
-    t = lambda ops: [(o[0], *[v * k + (x if i % 2 == 0 else y) for i, v in enumerate(o[1:])]) for o in ops]
-    ring_ops = t(arc_ops(32, 34, 25, -62, 288.8))
-    pts = [(17, 45), (25.5, 30), (31, 38), (38.5, 7), (47.5, 45)]
-    peak_ops = t([("M", *pts[0])] + [("L", *p) for p in pts[1:]])
-    return [("stroke", ring, 6 * k, ring_ops), ("stroke", peaks, 5 * k, peak_ops)]
+WX0, WY0, WX1, WY1 = G.WORD_BOX
+WW = WX1 - WX0
+
+
+def wordmark(x, y, width, ink, square):
+    """The tmiller wordmark, its box's top-left at (x, y), `width` mm wide."""
+    k = width / WW
+    sx0, sy0, sx1, sy1 = [v * k for v in G.WORD_TITTLE]
+    ox, oy = x - WX0 * k, y - WY0 * k
+    sq = [("M", ox + sx0, oy + sy0), ("L", ox + sx1, oy + sy0), ("L", ox + sx1, oy + sy1),
+          ("L", ox + sx0, oy + sy1), ("Z",)]
+    return [("fill", ink, None, outline(G.WORD_INK, ox, oy, k)), ("fill", square, None, sq)]
+
+
+def icon(x, y, size, tile):
+    """The tm icon: the leaning tm knocked out of a square tile (even-odd fill, the ground shows through)."""
+    k = size / 256
+    return [("fill-eo", tile, None, outline("M0 0H256V256H0Z " + G.ICON_TM, x, y, k))]
 
 
 # ---------- type ----------
@@ -126,39 +131,30 @@ def by_cap(face, cap_mm):
 
 # ---------- the two sides (mm, origin at the top-left of the trimmed card) ----------
 def front():
-    """Recto: the kit's two-line lockup with tagline, centred. Proportions from build_kit.two_lines()."""
-    sym = 20.0
-    u = sym / 64                                   # kit px -> mm
-    gap, lead, tag_gap = 15 * u, 7 * u, 7.5 * u
-    name_size = by_cap(NAME, 25 * 0.686 * u)
-    tag_size = 6.2 * u
-    cap = NAME.cap * name_size
+    """Recto: the kit's lockup (build_kit.lockup), centred: the wordmark over the tagline, which runs from
+    the t's foot to the r's end, a stem and a half under the baseline."""
+    width = 46.0                                   # wordmark width, mm
+    k = width / WW
+    tag_size = (WW - G.FOOT_X) * k / MONO.width(TAGLINE, 1, MONO_TRACK)
     tag_cap = MONO.cap * tag_size
-    text_w = max(NAME.width("Thomas", name_size, NAME_TRACK), NAME.width("Miller", name_size, NAME_TRACK),
-                 MONO.width(TAGLINE, tag_size, MONO_TRACK))
-    lock_w = sym + gap + text_w
-    x0, y0 = (W - lock_w) / 2, (H - sym) / 2
-    block = cap + lead + cap + tag_gap + tag_cap
-    b1 = y0 + (sym - block) / 2 + cap
-    b2 = b1 + lead + cap
-    tx = x0 + sym + gap
-    return (mark(x0, y0, sym, "orange", "white") + [
-        NAME.draw("Thomas", name_size, tx, b1, "white", NAME_TRACK),
-        NAME.draw("Miller", name_size, tx, b2, "white", NAME_TRACK),
-        MONO.draw(TAGLINE, tag_size, tx, b2 + tag_gap + tag_cap, "grey", MONO_TRACK),
-    ])
+    tag_base = -WY0 * k + 1.5 * G.STEM * k + tag_cap  # from the wordmark's top
+    x0, y0 = (W - width) / 2, (H - tag_base) / 2
+    return wordmark(x0, y0, width, "white", "orange") + [
+        MONO.draw(TAGLINE, tag_size, x0 + G.FOOT_X * k, y0 + tag_base, "grey", MONO_TRACK),
+    ]
 
 
 def back():
-    """Verso: name and role top left, symbol top right, contact details at the bottom."""
+    """Verso: name and role top left, the tm icon top right, contact details at the bottom."""
     items = []
     name_size, role_size = 4.8, 1.9
     b_name = PAD + NAME.cap * name_size
+    b_role = b_name + 2.4 + MONO.cap * role_size
     items.append(NAME.draw("Thomas Miller", name_size, PAD, b_name, "white", NAME_TRACK))
-    items.append(MONO.draw(ROLE, role_size, PAD, b_name + 2.4 + MONO.cap * role_size, "grey", MONO_TRACK))
-    sym = 8.0
-    # align the top of the peak's round cap (y 4.5 on the 64 grid) with the top of the name
-    items += mark(W - PAD - sym, PAD - 4.5 / 64 * sym, sym, "orange", "white")
+    items.append(MONO.draw(ROLE, role_size, PAD, b_role, "grey", MONO_TRACK))
+    # the icon's tile spans the name block: top on the name's cap height, bottom on the role's baseline
+    sym = b_role - PAD
+    items += icon(W - PAD - sym, PAD, sym, "orange")
 
     label_size, value_size, pitch = 1.75, 2.45, 4.3
     label_w = max(MONO.width(l, label_size, 0.1) for l, _ in DETAILS)
@@ -191,8 +187,9 @@ def svg_doc(items, crop_to_trim=False):
     for kind, colour, width, ops in items:
         d = " ".join(o[0] + " ".join(f"{v:.3f}" for v in o[1:]) for o in ops)
         rgb = INK[colour][0]
-        if kind == "fill":
-            out.append(f'<path d="{d}" fill="{rgb}"/>')
+        if kind in ("fill", "fill-eo"):
+            rule = ' fill-rule="evenodd"' if kind == "fill-eo" else ""
+            out.append(f'<path d="{d}" fill="{rgb}"{rule}/>')
         else:
             out.append(f'<path d="{d}" fill="none" stroke="{rgb}" stroke-width="{width:.3f}" '
                        f'stroke-linecap="round" stroke-linejoin="round"/>')
@@ -211,13 +208,13 @@ def pdf_stream(items):
     for kind, colour, width, ops in items:
         c, m, y, k = INK[colour][1]
         col = f"{f(c)} {f(m)} {f(y)} {f(k)}"
-        out.append(f"{col} k" if kind == "fill" else f"{col} K {f(width * PT)} w")
+        out.append(f"{col} K {f(width * PT)} w" if kind == "stroke" else f"{col} k")
         for o in ops:
             if o[0] == "M": out.append(xy(*o[1:]) + " m")
             elif o[0] == "L": out.append(xy(*o[1:]) + " l")
             elif o[0] == "C": out.append(" ".join(xy(o[i], o[i + 1]) for i in (1, 3, 5)) + " c")
             elif o[0] == "Z": out.append("h")
-        out.append("f" if kind == "fill" else "S")
+        out.append({"fill": "f", "fill-eo": "f*", "stroke": "S"}[kind])
     return "\n".join(out).encode()
 
 

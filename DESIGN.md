@@ -169,8 +169,8 @@ status colours that only ever report a state.
 
 ### Primary
 
-- **Kit Orange** (`accent`): The only colour, used for its named jobs: the logo
-  ring, the main button, link underlines and link text on hover, focus rings,
+- **Kit Orange** (`accent`): The only colour, used for its named jobs: the logo's
+  square, the main button, link underlines and link text on hover, focus rings,
   selection and the input caret, the "live" project hostname line, the progress
   fill of the how-it-works timeline (the line and its tail only, never the
   numerals), at most one emphasised word in a
@@ -210,7 +210,7 @@ status colours that only ever report a state.
 
 ### Named Rules
 
-**The Orange Job Rule.** Orange appears only for a job: the logo ring, the main
+**The Orange Job Rule.** Orange appears only for a job: the logo's square, the main
 button (one per screen, black text), link underlines and link text on hover,
 focus rings and selection, one emphasised word in a headline at most, the "live"
 hostname line, the timeline's progress fill, a faint trace in the approach's
@@ -436,14 +436,17 @@ frame and text.
 
 ### Logo
 
-The kit symbol, "Sommet qui perce": an orange ring, open at the top, with ink
-peaks inside and the tall peak breaking out through the gap. It is drawn inline
-(`Logo.astro`, geometry in `brand/README.md`) beside the name, which stays live
-text in Schibsted Grotesk 800 at -0.04em, over the muted mono tagline. One
-lockup, in the header and the footer: symbol, name and tagline. The symbol is
-36px in the header and 40px in the footer (`--logo-size`) and the text scales
-with it; the styles are under "Logo" in `src/styles/global.css`. Never recolour
-the ring and peaks, and leave clear space of at least half the symbol's height.
+The `tmiller` wordmark: lowercase Outfit 600, the t grown out of the m's first
+stem (one tm ligature) and leaning 11°, `iller` upright, and the i's dot an
+orange square exactly one stem wide (construction in `brand/README.md`). It is
+drawn inline (`Logo.astro`, outlines from `brand/logo_geometry.py`): letters in
+ink (`currentColor`), the square in the accent. Beside it, on its baseline, the
+muted mono tagline stays live text; the header drops it below `sm` so the menu
+toggle stays on the same row. The wordmark is 24px tall in the header and 28px
+in the footer (`--logo-size`) and the tagline scales with it; the styles are
+under "Logo" in `src/styles/global.css`. The icon (favicons, avatars) is the
+leaning tm cut out of an orange tile. Never recolour the letters orange or the
+square anything but the accent, and leave clear space of two squares around it.
 
 ### Navigation
 
@@ -687,7 +690,7 @@ is fine-pointer only.
 
 - **Do** let real screenshots of shipped sites be the imagery; crop them to
   16:10 (desktop) or 390:844 (phone), top-anchored, inside a hairline frame.
-- **Do** give orange a job: the logo ring, the main button (one per screen, black text), link underlines and link text on hover, focus rings and selection, one emphasised word in a headline at most, the "live" hostname line, the timeline's progress fill, a faint trace in the approach's top light.
+- **Do** give orange a job: the logo's square, the main button (one per screen, black text), link underlines and link text on hover, focus rings and selection, one emphasised word in a headline at most, the "live" hostname line, the timeline's progress fill, a faint trace in the approach's top light.
 - **Do** keep mono labels muted, and report state with `success` and `error`, not orange.
 - **Do** show project context with the ContextBadge (freelance dot or partner wordmark) wherever context appears.
 - **Do** step depth one tone at a time (ground, `surface`, `surface-2`), separate surfaces with the `line` hairline, and divide
@@ -717,7 +720,7 @@ is fine-pointer only.
 - **Don't** use off-palette glows, rainbow or saturated neon gradients, or a
   second bold accent.
 - **Don't** add a light theme; the world is dark only.
-- **Don't** recolour the logo's ring and peaks.
+- **Don't** recolour the logo: ink letters, orange square.
 - **Don't** run prose in the mono voice, or data in the prose voice.
 - **Don't** let an effect cut text contrast below AA, tint the screenshots
   themselves, or add heavy runtime dependencies when a small hand-written

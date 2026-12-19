@@ -30,7 +30,8 @@ const isActive = (href: string) => href.replace(/\/$/, '') === currentPath;
       aria-label={`Thomas Miller — ${t('nav.home')}`}
       aria-current={isActive(homeHref) ? 'page' : undefined}
     >
-      <Logo lang={lang} />
+      {/* Below sm the tagline would push the menu toggle onto a second row: the wordmark alone. */}
+      <Logo lang={lang} class="max-sm:[&_.brand-tagline]:hidden" />
     </a>
 
     <button

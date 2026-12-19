@@ -1,56 +1,58 @@
 # Thomas Miller · brand kit
 
-**Symbol: "Sommet qui perce".** An orange ring, open at the top, with the Moléson's peaks inside. The tall peak breaks out through the gap.
-**Name:** "Thomas Miller" in Schibsted Grotesk ExtraBold, on two lines, one line or stacked, with or without the tagline "Développeur web · Bulle".
+**Wordmark: `tmiller`** in Outfit SemiBold (600), lowercase. The t grows out of the m's first stem (one
+tm ligature, the initials), that ligature leans 11°, `iller` stands upright, and the i's dot is an
+orange square exactly one stem wide.
+**Icon:** the leaning tm knocked out of a full-bleed orange square.
+**Lockup:** the wordmark over the tagline "Développeur web · Bulle".
 
-All text is outlined, so the SVGs render the same everywhere without fonts installed.
+All type is outlined, so the SVGs render the same everywhere without fonts installed.
 `preview.png` shows every variant at a glance.
 
 ## Colours
 
-| Name   | Hex       | Use                                              |
-|--------|-----------|--------------------------------------------------|
-| Orange | `#ff6a13` | The ring, accents. Close to Pantone 1585 C.      |
-| Black  | `#121212` | Text, peaks, dark backgrounds                    |
-| White  | `#ffffff` | Backgrounds, peaks on dark                       |
-| Grey   | `#6b6b67` | Tagline on white (`#a3a39e` on black)            |
+| Name   | Hex       | Use                                                       |
+|--------|-----------|-----------------------------------------------------------|
+| Orange | `#ff6a13` | The square tittle, the icon's tile, accents. Close to Pantone 1585 C. |
+| Black  | `#121212` | Letters on light grounds, dark backgrounds                |
+| Ink    | `#f3f2ee` | Letters on black (the website's text colour)              |
+| White  | `#ffffff` | Backgrounds, letters in one-colour white                  |
+| Grey   | `#6b6b67` | Tagline on white (`#a3a39e` on black)                     |
 
 Orange is for shapes and large accents. Don't use it for small text on white: it's too light to read.
 
-## Fonts (for the website, not needed for the logo files)
+## Fonts
 
-- Name in the logo, and website headings: **Schibsted Grotesk** ExtraBold (800), tracking −0.04em (titles use Bold 700)
-- Website body text: **Schibsted Grotesk** Regular (400)
-- Tagline, labels: **DM Mono** Medium, uppercase, tracking +0.12em
+- Wordmark: **Outfit** SemiBold (600), outlined and modified: only the logo uses it, never the website.
+- Website headings and body: **Schibsted Grotesk** (headings 700/800, body 400).
+- Tagline, labels: **DM Mono** Medium, uppercase, tracking +0.12em.
 
-Both are free on Google Fonts and on Fontsource (`@fontsource-variable/schibsted-grotesk`,
-`@fontsource/dm-mono`).
-The name in the logo files is outlined from `fonts/SchibstedGrotesk.ttf` (variable, used at weight 800)
-and the tagline from `fonts/DMMono-Medium.ttf`. These are the only two fonts the build needs.
+All three are free (SIL Open Font License; Outfit's licence is `fonts/Outfit-OFL.txt`). The website loads
+Schibsted Grotesk and DM Mono from Fontsource; the logo files need no font at all.
 
 The full website styleguide (dark colour tokens, type scale): https://claude.ai/artifact/Sn8r8BG7e8FA6TNQPVU1iu
 
 ## Which file where
 
-| Need                             | File                                                    |
-|----------------------------------|---------------------------------------------------------|
-| Main logo                        | `svg/logo-color.svg` (two lines + tagline)              |
-| Website header                   | `svg/logo-one-line-color.svg` / `-dark` for dark mode   |
-| Without tagline                  | `svg/logo-no-tagline-*.svg`                             |
-| Square spaces, covers            | `svg/logo-stacked-*.svg`                                |
-| Symbol alone                     | `svg/symbol-*.svg`                                      |
-| App icon / tile                  | `svg/icon-black.svg`, `icon-orange.svg`, `icon-white.svg` |
-| LinkedIn, GitHub, Google         | `avatar/avatar-black-square.png` (the site crops it round) |
-| Already-round avatar             | `avatar/avatar-*-circle.png`                            |
+| Need                             | File                                                         |
+|----------------------------------|--------------------------------------------------------------|
+| Main logo                        | `svg/logo-*.svg` (wordmark over the tagline)                 |
+| Wordmark alone, website header   | `svg/wordmark-*.svg`                                         |
+| Icon, app tile                   | `svg/icon-orange.svg` (also `-black`, `-white`); the tm is cut out, the ground shows through |
+| LinkedIn, GitHub, Google         | `avatar/avatar-orange-square.png` (the sites crop it round)  |
+| Already-round avatar             | `avatar/avatar-*-circle.png`                                 |
 | Link previews (1200×630)         | `social/og-image-light.png`, `-dark`, `-orange` (generic); the website's own, per page, are in `../public/og/` (`build_og.py`) |
-| LinkedIn banner (1584×396)       | `social/linkedin-banner-dark.png`                       |
+| LinkedIn banner (1584×396)       | `social/linkedin-banner-dark.png`                            |
+| Email signature                  | `email-signature.html`, with `email/mark.png` (copied to `../public/email/mark.png`) |
 
-Colour suffixes: `color` = on white, `dark` = on black, `orange` = on orange,
-`black` / `white` = single colour (stamps, engraving, one-colour print).
+Colour suffixes: `color` = on white (black letters, orange square), `dark` = on black (ink letters,
+orange square), `orange` = on orange (black letters, white square), `ink` / `black` / `white` = one
+colour (stamps, engraving, one-colour print). Avatars are named after their ground: `orange` (black
+tm), `black` and `white` (orange tm).
 
 ## Favicons
 
-Copy everything in `favicon/` to your site root, then in `<head>`:
+Copy everything in `favicon/` to the site root (`../public/`), then in `<head>`:
 
 ```html
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -60,43 +62,62 @@ Copy everything in `favicon/` to your site root, then in `<head>`:
 <meta name="theme-color" content="#121212">
 ```
 
-`favicon.svg` switches its peaks from black to white when the browser is in dark mode.
-The PNG/ICO favicons sit on a black tile so they read on any tab colour.
+Every favicon is the orange tile with the tm filled in black (not cut out), so it reads the same on
+light and dark tabs. `favicon.ico` holds 16, 32 and 48 px. `icon-maskable-512.png` keeps the tm inside
+the central 80% circle that launchers never crop.
 
-## Rules
+## The logo
 
-- Clear space around the logo: at least half the symbol's height.
-- Smallest sizes: symbol 16 px; two-line logo 140 px wide. Below that, use the symbol or `logo-one-line`.
-- Don't recolour the ring and peaks to other colours, stretch, rotate or outline the logo.
-- On orange backgrounds use the `orange` files (white ring, black peaks), never the orange ring.
+**Construction** (Outfit 600; units are 1/100 em, the wordmark is 259.6 × 73.35):
 
-## Symbol geometry (64×64 grid)
+- **tm ligature.** The t's ascender is rebuilt at the width of the m's first stem, keeping the t's
+  own slanted top cut, and the t's left arm is attached to it: the m's first stem is the t's stem.
+  The right arm of the t is dropped (the m's shoulder takes its place).
+- **Lean.** The tm ligature alone is slanted 11° around the baseline (an oblique, not Outfit's
+  italic), then followed by 3.5 units of extra space, because the lean closes the m–i gap at the top.
+  `iller` is upright, with Outfit's own spacing and kerning.
+- **Tittle.** The i's round dot becomes a square exactly one i stem wide (13.15 units), its top where
+  the dot's top was. Orange on light and dark grounds, white on orange, the letter colour in
+  one-colour versions.
+- **Icon.** The same ligature at Outfit 700 (heavier, because it is seen small), 11/16 of the tile
+  wide, cut out of a full-bleed square. It is centred on its bounding box, then nudged 2/256 right
+  and 4/256 up, because the bbox-centred tm reads low (its weight sits in the x-height).
 
-- Ring: centre (32, 34), radius 25, stroke 6, round caps, open between −62° and 226.8°
-  → `M43.74 11.93 A25 25 0 1 1 14.89 15.77`
-- Peaks: `M17 45 L25.5 30 L31 38 L38.5 7 L47.5 45`, stroke 5, round joins and caps
+**Clear space:** two tittle squares (two stem widths) on every side; the SVGs carry it.
+**Smallest sizes:** wordmark 16 px tall on screen (the square stays about 3 px), 5 mm tall in print;
+icon 16 px. Below that, use the icon.
+
+**Don't:** set `tmiller` in a live font or another typeface, lean `iller` or straighten the tm,
+round the square or change its size, recolour the letters (orange is for the square only),
+stretch, rotate, outline or add effects, or put the orange square on orange.
 
 ## Rebuilding
 
-Everything is generated by `build_kit.py` from the fonts in `fonts/` (Python 3):
+The outlines are built once from `fonts/Outfit.ttf` by `build_geometry.py`, which writes
+`logo_geometry.py` (path data). Everything else reads that file, so only `build_geometry.py` needs
+skia-pathops. With Python 3:
 
 ```sh
-python3 -m venv .venv && .venv/bin/pip install fonttools uharfbuzz resvg-py
-.venv/bin/python build_kit.py .
-magick favicon/favicon-16.png favicon/favicon-32.png favicon/favicon-48.png favicon/favicon.ico   # ImageMagick
+python3 -m venv .venv && .venv/bin/pip install fonttools uharfbuzz resvg-py skia-pathops
+.venv/bin/python build_geometry.py   # only after changing the construction
+.venv/bin/python build_kit.py .      # svg/ png/ avatar/ favicon/ social/ email/ preview.png
+cp favicon/* ../public/ && cp email/mark.png ../public/email/mark.png
 ```
+
+`build_kit.py` clears the folders it writes first, so a dropped variant leaves no stale file. The
+tagline is outlined from `fonts/DMMono-Medium.ttf`.
 
 ## Link previews for the website (`build_og.py`)
 
 The website's Open Graph images, one per page and language (`../public/og/<lang>-<page>.png`,
 1200×630 PNG), are drawn by `build_og.py`. Each page has a layout (`LAYOUTS` in the script): most
-show the logo, the page's headline and the domain; home shows only the logo, large and stacked
-(symbol, name, tagline); about shows the logo over the portrait (`src/assets/profile.jpeg`, cropped
+show the lockup (wordmark over tagline), the page's headline and the domain; home shows only the
+lockup, large; about shows the lockup over the portrait (`src/assets/profile.jpeg`, cropped
 by `PORTRAIT_CROP`). It reads everything from the site: the pages are `sharePages` in
 `src/data/share.ts`, each headline is `og.<page>.headline` in `src/i18n/ui.ts` (both locales), the
 label is `brand.tagline`, the colours are the `--color-*` tokens in `src/styles/global.css`, and the
 work card's screenshots are the first four projects on `/work` (`src/assets/projects/<slug>.jpg`).
-Type is outlined from `fonts/`, like the logo files. Everything essential sits in the centre 630×630
+The wordmark comes from `logo_geometry.py`; the rest of the type is outlined from `fonts/`. Everything essential sits in the centre 630×630
 square, because some apps crop previews to a square, and the text stays readable at 300 px wide.
 
 The PNGs are committed; the site build never runs the script. Re-run it after changing a headline,
@@ -118,8 +139,9 @@ not detected).
 
 ## Business cards
 
-The card is layout K2 "Noir" from `explorations/05-business-cards.html`: black on both sides, the
-two-line logo on the front, name, role, symbol and contact details on the back (Swiss 85 × 55 mm).
+The card is layout K2 "Noir" from `explorations/05-business-cards.html` (drawn there with the old
+symbol): black on both sides, the lockup (wordmark over tagline) centred on the front; name, role,
+the tm icon (top right, as tall as the name and role) and contact details on the back (Swiss 85 × 55 mm).
 
 The print files in `print/` are drawn by `build_cards.py` (same venv as above):
 

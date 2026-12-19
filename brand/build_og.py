@@ -7,12 +7,13 @@ Usage (from brand/, with the kit's venv, see README.md):
 Everything comes from the site itself, so the images follow it:
 - the pages are `sharePages` in src/data/share.ts, and each one has a layout (LAYOUTS below):
   "headline" (the default: the logo, the page's headline, the domain), "logo" (home: the logo alone,
-  large) or "portrait" (about: the logo over the portrait from src/assets/profile.jpeg);
+  large) or "portrait" (about: the logo over the portrait from src/assets/profile.jpeg); the logo is the
+  tmiller wordmark over the tagline, drawn from logo_geometry.py like the kit's lockup;
 - the headline of a "headline" page is `og.<page>.headline` in src/i18n/ui.ts (both locales), the small
   label is `brand.tagline`;
 - the colours are the `--color-*` tokens in src/styles/global.css;
 - the type is outlined from fonts/SchibstedGrotesk.ttf (800) and fonts/DMMono-Medium.ttf, the same
-  fonts as the logo kit, so nothing depends on fonts installed on the machine.
+  fonts as the logo kit's tagline, so nothing depends on fonts installed on the machine.
 The unit test src/data/share.test.ts checks that every image exists and shows the current text: the
 headline, or the tagline on the pages without one (stored in an iTXt "Title" chunk).
 
@@ -31,6 +32,8 @@ import uharfbuzz as hb
 import resvg_py
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import logo_geometry as G  # noqa: E402
 ROOT = os.path.dirname(HERE)
 UI_TS = os.path.join(ROOT, "src/i18n/ui.ts")
 SHARE_TS = os.path.join(ROOT, "src/data/share.ts")
@@ -83,17 +86,18 @@ def mix(a, b, k):
     return "#" + "".join(f"{round(x + (y - x) * k):02x}" for x, y in zip(a, b))
 
 
-# ---------- the mark (64×64 grid, as in build_kit.py) ----------
-RING = "M43.74 11.93 A25 25 0 1 1 14.89 15.77"
-PEAKS = "M17 45 L25.5 30 L31 38 L38.5 7 L47.5 45"
+# ---------- the wordmark (logo_geometry.py, as in build_kit.py) ----------
+WX0, WY0, WX1, WY1 = G.WORD_BOX
+WW, WH = WX1 - WX0, WY1 - WY0
 
 
-def mark(x, y, size):
-    k = size / 64
-    return (f'<g transform="translate({x:.2f} {y:.2f}) scale({k:.4f})" fill="none" '
-            f'stroke-linecap="round" stroke-linejoin="round">'
-            f'<path d="{RING}" stroke="{ACCENT}" stroke-width="6"/>'
-            f'<path d="{PEAKS}" stroke="{INK}" stroke-width="5"/></g>')
+def wordmark(x, y, width):
+    """The tmiller wordmark, its box's top-left at (x, y), `width` px wide: ink letters, orange square."""
+    k = width / WW
+    sx0, sy0, sx1, sy1 = G.WORD_TITTLE
+    return (f'<g transform="translate({x:.2f} {y:.2f}) scale({k:.5f}) translate({-WX0:.2f} {-WY0:.2f})">'
+            f'<path d="{G.WORD_INK}" fill="{INK}"/>'
+            f'<rect x="{sx0}" y="{sy0}" width="{sx1 - sx0:.2f}" height="{sy1 - sy0:.2f}" fill="{ACCENT}"/></g>')
 
 
 # ---------- type (outlined with HarfBuzz shaping, as in build_kit.py) ----------
@@ -248,44 +252,27 @@ def screenshots():
 
 
 # ---------- the logo ----------
-NAME = "Thomas Miller"
-LOGO_S, LOGO_TOP = 92, 52   # symbol size and top edge of the lockup on the headline and portrait cards
+LOGO_W, LOGO_TOP = 236, 56   # wordmark width and top edge of the lockup on the headline and portrait cards
+STACK_W = 540                # the logo card's wordmark width: 45px inside the centre square on each side
 
 
-def lockup(tagline, S, top):
-    """The site header's lockup (Logo.astro), centred: symbol, then name over tagline, all in
-    proportion to the symbol size S. Returns (svg, bottom edge)."""
-    name_d, name_w, name_cap = DISPLAY.run(NAME, S * 0.5, -0.04)
-    tag_d, tag_w, tag_cap = MONO.run(tagline, S * 0.2, 0.12)
-    gap, text_w = S * 0.3, max(name_w, tag_w)
-    lx = (W - (S + gap + text_w)) / 2
-    block = name_cap + S * 0.12 * 2 + tag_cap   # name, gap, tagline (the CSS gap sits between line boxes)
-    ty = top + (S - block) / 2
-    return (mark(lx, top, S) + path(name_d, lx + S + gap, ty + name_cap, INK) +
-            path(tag_d, lx + S + gap, ty + name_cap + S * 0.24 + tag_cap, MUTED)), top + S
-
-
-# The logo card's stacked lockup: the symbol over the name on one line, over the tagline. The name and
-# tagline keep the header's proportions to each other (0.5 : 0.2) and are as wide as the centre square
-# allows, so the tagline stays readable at 300px wide.
-STACK_W = 540          # widest line (name or tagline): 45px inside the centre square on each side
-STACK_SYMBOL = 2.4     # symbol size, in name sizes
-STACK_GAPS = (0.62, 0.36)   # symbol to name cap, name baseline to tagline cap, in name sizes
+def lockup(tagline, width, top):
+    """The kit's lockup (build_kit.lockup), centred: the wordmark over the tagline, which runs from the
+    t's foot to the r's end, a stem and a half under the baseline. Returns (svg, bottom edge)."""
+    k = width / WW
+    probe = MONO.width(tagline, 100, 0.12)
+    tag_d, tag_w, tag_cap = MONO.run(tagline, 100 * (WW - G.FOOT_X) * k / probe, 0.12)
+    x = (W - width) / 2
+    base = top + (-WY0 + 1.5 * G.STEM) * k + tag_cap
+    return wordmark(x, top, width) + path(tag_d, x + G.FOOT_X * k, base, MUTED), base
 
 
 def stacked_lockup(tagline):
-    probe_name, probe_tag = DISPLAY.width(NAME, 100, -0.04), MONO.width(tagline, 40, 0.12)
-    n = 100 * STACK_W / max(probe_name, probe_tag)       # name size; the tagline is 0.4 of it
-    name_d, name_w, name_cap = DISPLAY.run(NAME, n, -0.04)
-    tag_d, tag_w, tag_cap = MONO.run(tagline, n * 0.4, 0.12)
-    sym = n * STACK_SYMBOL
-    g1, g2 = n * STACK_GAPS[0], n * STACK_GAPS[1]
-    total = sym + g1 + name_cap + g2 + tag_cap
-    top = (H - total) / 2
-    name_base = top + sym + g1 + name_cap
-    tag_base = name_base + g2 + tag_cap
-    return (mark((W - sym) / 2, top, sym) + path(name_d, (W - name_w) / 2, name_base, INK) +
-            path(tag_d, (W - tag_w) / 2, tag_base, MUTED))
+    """The logo card: the same lockup, large, centred in the card."""
+    k = STACK_W / WW
+    tag_cap = MONO.run(tagline, 100, 0.12)[2] / 100 * (100 * (WW - G.FOOT_X) * k / MONO.width(tagline, 100, 0.12))
+    height = (-WY0 + 1.5 * G.STEM) * k + tag_cap
+    return lockup(tagline, STACK_W, (H - height) / 2)[0]
 
 
 # ---------- the about card's portrait, framed as on the About page ----------
@@ -348,7 +335,7 @@ def card(lang, page):
         body.append(stacked_lockup(tagline))
         return svg_doc(body), "logo"
 
-    logo, logo_bottom = lockup(tagline, LOGO_S, LOGO_TOP)
+    logo, logo_bottom = lockup(tagline, LOGO_W, LOGO_TOP)
     body.append(logo)
 
     if layout == "portrait":

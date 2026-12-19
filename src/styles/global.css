@@ -383,51 +383,30 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Logo: the kit symbol, "Sommet qui perce" (Logo.astro; geometry in
-   brand/README.md), beside the name and tagline as live text. Everything scales
-   from the symbol's size: 36px, or the caller's --logo-size (the footer's is
-   larger).
+   Logo: the tmiller wordmark (Logo.astro; construction in brand/README.md),
+   letters in ink, the i's square in the accent, with the tagline as live text
+   beside it, on the wordmark's baseline. Everything scales from the wordmark's
+   height: 24px, or the caller's --logo-size (the footer's is larger).
 --------------------------------------------------------------------------- */
 .brand-logo {
-  --logo-size-v: var(--logo-size, 36px);
+  --logo-size-v: var(--logo-size, 24px);
   display: inline-flex;
-  align-items: center;
-  gap: calc(var(--logo-size-v) * 0.3);
+  align-items: baseline;
+  gap: calc(var(--logo-size-v) * 0.75);
 }
-.brand-mark {
+.brand-wordmark {
   flex: none;
-  width: var(--logo-size-v);
   height: var(--logo-size-v);
+  /* the viewBox's aspect ratio (259.6 × 73.35), so the box never collapses */
+  width: calc(var(--logo-size-v) * 3.539);
   overflow: visible;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
-.brand-mark-ring {
-  stroke: var(--color-accent);
-  stroke-width: 6;
-}
-.brand-mark-peaks {
-  stroke: var(--color-ink);
-  stroke-width: 5;
-}
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--logo-size-v) * 0.12);
-}
-.brand-name {
-  font-family: var(--font-display);
-  font-size: calc(var(--logo-size-v) * 0.5);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--color-ink);
+.brand-tittle {
+  fill: var(--color-accent);
 }
 .brand-tagline {
   font-family: var(--font-mono);
-  font-size: max(0.625rem, calc(var(--logo-size-v) * 0.2));
+  font-size: max(0.6875rem, calc(var(--logo-size-v) * 0.4));
   font-weight: 500;
   letter-spacing: 0.12em;
   line-height: 1;
