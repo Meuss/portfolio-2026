@@ -75,9 +75,13 @@ const privacyHref = localizedPath(lang, '/privacy');
     >
       <div class="flex flex-col gap-4">
         <Logo lang={lang} class="text-ink [--logo-size:1.75rem]" />
+        {/* On phones the privacy link takes its own line (no separator dot). */}
         <p>
-          © {year} Thomas Miller ·{' '}
-          <a href={privacyHref} class="underline hover:text-accent">
+          © {year} Thomas Miller<span class="max-sm:hidden"> · </span>
+          <a
+            href={privacyHref}
+            class="underline hover:text-accent max-sm:mt-1 max-sm:block max-sm:w-fit"
+          >
             {t('footer.privacy')}
           </a>
         </p>
