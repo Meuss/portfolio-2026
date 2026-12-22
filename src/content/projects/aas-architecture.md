@@ -11,6 +11,6 @@ tech: ['Vue', 'Headless WordPress', 'Multilingual']
 image: '../../assets/projects/aas-architecture.jpg'
 imageMobile: '../../assets/projects/aas-architecture-mobile.jpg'
 link: 'https://aas-architecture.ch/'
-featured: false
-order: 15
+featured: true
+order: 3
 ---

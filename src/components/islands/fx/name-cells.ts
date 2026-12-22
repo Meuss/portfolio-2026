@@ -1,8 +1,9 @@
 /**
  * Scaffolding for the hero-name entrance (`name-scramble.ts`).
  *
- * Splits an element's text into fixed-width cells (each sized by its final
- * glyph via an invisible ghost), keeps words unbreakable so the board wraps
+ * Splits an element's text into fixed-width cells (each exactly as wide as its
+ * letter is in the real text, kerning included, so nothing moves when the plain
+ * text comes back), keeps words unbreakable so the board wraps
  * like the real text, and hands back the plain text when asked.
  *
  * Accessibility: the element gets an `aria-label` with the real text and the
@@ -28,8 +29,10 @@ function makePool(el: HTMLElement) {
   const width = (c: string) => (ctx ? ctx.measureText(c).width : 0);
   if (ctx) ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
   return (ch: string) => {
-    const set = UPPER.includes(ch) ? UPPER : LOWER.includes(ch) ? LOWER : '';
-    if (!set || !ctx) return set;
+    // An accented letter flickers through plain ones; punctuation stands in for itself.
+    const base = ch.normalize('NFD')[0];
+    const set = UPPER.includes(base) ? UPPER : LOWER.includes(base) ? LOWER : ch;
+    if (set === ch || !ctx) return set;
     const w = width(ch);
     return [...set]
       .sort((a, b) => Math.abs(width(a) - w) - Math.abs(width(b) - w))
@@ -51,6 +54,22 @@ export function originalText(el: HTMLElement) {
   return el.dataset.fxText;
 }
 
+/** How far each character advances in the laid-out text; 0 where the line ends. */
+function measureAdvances(el: HTMLElement, text: string) {
+  el.textContent = text;
+  const node = el.firstChild!;
+  const range = document.createRange();
+  const rects = [...text].map((_, i) => {
+    range.setStart(node, i);
+    range.setEnd(node, i + 1);
+    return range.getBoundingClientRect();
+  });
+  return rects.map((r, i) => {
+    const next = rects[i + 1];
+    return next && next.top === r.top ? next.left - r.left : r.width;
+  });
+}
+
 export function restore(el: HTMLElement) {
   el.replaceChildren(originalText(el));
 }
@@ -59,6 +78,8 @@ export function buildBoard(el: HTMLElement, decorate: (cell: HTMLElement, final:
   const text = originalText(el);
   el.setAttribute('aria-label', text);
   const pool = makePool(el);
+  const advances = measureAdvances(el, text);
+  let at = 0;
   const board = layer('fx-board');
   board.setAttribute('aria-hidden', 'true');
   const cells: Cell[] = [];
@@ -67,16 +88,14 @@ export function buildBoard(el: HTMLElement, decorate: (cell: HTMLElement, final:
     if (!word) continue;
     if (/^\s+$/.test(word)) {
       board.append(word);
+      at += word.length;
       continue;
     }
     const wordEl = layer('fx-word');
     for (const ch of word) {
       const letters = pool(ch);
-      if (!letters) {
-        wordEl.append(ch);
-        continue;
-      }
       const cellEl = layer('fx-cell');
+      cellEl.style.width = `${advances[at++]}px`;
       cellEl.append(layer('fx-ghost', ch));
       decorate(cellEl, ch);
       wordEl.append(cellEl);

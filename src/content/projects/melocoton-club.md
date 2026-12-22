@@ -12,5 +12,5 @@ image: '../../assets/projects/melocoton-club.jpg'
 imageMobile: '../../assets/projects/melocoton-club-mobile.jpg'
 link: 'https://melocoton-club.ch/'
 featured: true
-order: 2
+order: 1
 ---

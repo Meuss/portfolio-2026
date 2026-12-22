@@ -117,7 +117,8 @@ Real project entries live in `src/content/projects/`, each tagged with a `contex
   does not mention who designed what. Partner context is shown with the macmac / Marvelous logos.
 - Tech stacks list only what was verified from the live sites' HTML/headers or the repo README, plus some tags supplied by Thomas himself (2026-11-14).
 - Citron Caviar is not yet launched, so it is kept in the repo but hidden from the site
-  (`hidden: true`); SPIE Suisse takes its place in the homepage selection.
+  (`hidden: true`); the homepage selection is three local businesses: Melocoton Club, Metzgerei Aeberhard and
+  AAS Architecture (macmac and Marvelous agreed to their projects being shown, 2026-12-22).
 - The About page uses Thomas's **real photo** (`src/assets/profile.jpeg`). There are **no
   testimonials, client logos, metrics or benchmarks**. Never fabricate them; never generate a
   portrait of Thomas.

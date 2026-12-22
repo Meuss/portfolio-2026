@@ -12,5 +12,5 @@ image: '../../assets/projects/csem.jpg'
 imageMobile: '../../assets/projects/csem-mobile.jpg'
 link: 'https://www.csem.ch/'
 featured: false
-order: 5
+order: 10
 ---

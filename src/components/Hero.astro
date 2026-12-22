@@ -28,7 +28,7 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
   <div class="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-14 px-6 pb-16 pt-20 md:px-10 md:pt-28 lg:min-h-[min(52rem,calc(100svh-4.5rem))] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:py-24">
     <div class="relative z-10">
       <h1 class="hero-name font-display text-ink" data-fx-slot="heroName">
-        {t('hero.name')}
+        {t('hero.title')}
       </h1>
 
       <div aria-hidden="true" class="mt-7 flex max-w-md items-center gap-4">
@@ -135,14 +135,18 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
 
 <style>
   .hero-name {
-    font-size: var(--text-display);
+    /* A sentence, not a name: a step under the display size, so it stays on
+       two or three lines and the buttons on the first screen. */
+    font-size: clamp(2.6rem, 1.7rem + 3.4vw, 4.5rem);
     font-weight: var(--text-display--font-weight);
-    line-height: var(--text-display--line-height);
+    line-height: 1;
     letter-spacing: var(--text-display--letter-spacing);
-    /* Flap cells can't kern across each other; matching that here means the
-       board hands back to plain text without a shift. */
-    font-kerning: none;
-    font-variant-ligatures: none;
+    /* Kerned (the scramble's cells copy the kerned positions), but without
+       ligatures or contextual forms, which can't be split into cells. */
+    font-feature-settings:
+      'kern',
+      'liga' 0,
+      'calt' 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {

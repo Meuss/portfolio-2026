@@ -12,5 +12,5 @@ image: '../../assets/projects/adler-murten.jpg'
 imageMobile: '../../assets/projects/adler-murten-mobile.jpg'
 link: 'https://adler-murten.ch/de'
 featured: false
-order: 12
+order: 6
 ---

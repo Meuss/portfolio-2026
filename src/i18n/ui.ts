@@ -21,6 +21,8 @@ export const ui: Record<Lang, Record<string, string>> = {
     'footer.github': 'GitHub',
     'footer.linkedin': 'LinkedIn',
     'footer.whatsapp': 'WhatsApp',
+    'contactBar.label': 'Write to me',
+    'contactBar.write': 'Write to me',
     'footer.privacy': 'Privacy & legal notice',
 
     // --- Homepage: page meta ---
@@ -39,11 +41,11 @@ export const ui: Record<Lang, Record<string, string>> = {
     'og.imageAlt': 'Thomas Miller, web developer in Bulle: “{headline}”',
 
     // --- Homepage: hero ---
-    'hero.name': 'Thomas Miller',
+    'hero.title': 'Your business deserves better than a Facebook page.',
     'hero.tagline':
-      'I build and look after websites and apps for small businesses and independents in the Gruyère region, the canton of Fribourg and across French-speaking Switzerland. I’m also a developer at the Marvelous Digital agency.',
-    'hero.cta': 'Talk about your project',
-    'hero.ctaSecondary': 'See the work',
+      'I’m Thomas Miller, a web developer in Bulle. I build websites for shops, restaurants and small businesses across French-speaking Switzerland.',
+    'hero.cta': 'Talk about your site',
+    'hero.ctaSecondary': 'See examples',
     'hero.availability': 'Available for a few projects',
     'hero.based': 'Bulle, Switzerland · FR / EN',
     'hero.wallPause': 'Pause',
@@ -55,9 +57,9 @@ export const ui: Record<Lang, Record<string, string>> = {
     'capabilities.heading': 'Also',
 
     // --- Homepage: selected work ---
-    'work.heading': 'Latest projects',
+    'work.heading': 'Sites for small businesses',
     'work.intro':
-      'Built directly for clients, with the macmac studio, and with the team at Marvelous Digital.',
+      'A club in Bulle, a butcher in Ried bei Kerzers, architects in Gumefens and Moudon. Built directly for the client or with the macmac studio.',
     'work.viewAll': 'All projects',
 
     // --- Shared: project card ---
@@ -292,6 +294,8 @@ export const ui: Record<Lang, Record<string, string>> = {
     'footer.github': 'GitHub',
     'footer.linkedin': 'LinkedIn',
     'footer.whatsapp': 'WhatsApp',
+    'contactBar.label': 'M’écrire',
+    'contactBar.write': 'M’écrire',
     'footer.privacy': 'Confidentialité et mentions légales',
 
     // --- Homepage: page meta ---
@@ -310,11 +314,11 @@ export const ui: Record<Lang, Record<string, string>> = {
     'og.imageAlt': 'Thomas Miller, développeur web à Bulle : « {headline} »',
 
     // --- Homepage: hero ---
-    'hero.name': 'Thomas Miller',
+    'hero.title': 'Votre métier mérite mieux qu’une page Facebook.',
     'hero.tagline':
-      "Je crée et je maintiens des sites web et des applications pour les petites entreprises et les indépendants de la Gruyère, du canton de Fribourg et de toute la Suisse romande. Je suis aussi développeur à l'agence Marvelous Digital.",
-    'hero.cta': 'Parlons de votre projet',
-    'hero.ctaSecondary': 'Voir les projets',
+      'Je suis Thomas Miller, développeur web à Bulle. Je crée des sites internet pour les commerces, les restaurants et les petites entreprises de toute la Suisse romande.',
+    'hero.cta': 'Parlons de votre site',
+    'hero.ctaSecondary': 'Voir des exemples',
     'hero.availability': 'Disponible pour des projets',
     'hero.based': 'Bulle, Suisse romande · FR / EN',
     'hero.wallPause': 'Pause',
@@ -326,9 +330,9 @@ export const ui: Record<Lang, Record<string, string>> = {
     'capabilities.heading': 'Et aussi',
 
     // --- Homepage: selected work ---
-    'work.heading': 'Derniers projets',
+    'work.heading': 'Des sites pour de petites entreprises',
     'work.intro':
-      'Réalisés en direct pour des clients, avec le studio macmac, et avec l’équipe de Marvelous Digital.',
+      'Un club à Bulle, une boucherie à Ried bei Kerzers, des architectes à Gumefens et Moudon. Réalisés en direct pour le client ou avec le studio macmac.',
     'work.viewAll': 'Tous les projets',
 
     // --- Shared: project card ---

@@ -39,18 +39,20 @@ const pageAbout: Partial<Record<StructuredDataPage, 'business' | 'person'>> = {
 
 const jobTitle: Record<Lang, string> = { en: 'Web developer', fr: 'Développeur web' };
 
-/** Where clients come from, narrowest first: the town, its district, the canton, the region. */
+/** Where clients come from, narrowest first: the town, its district, the canton, the next one, the region. */
 const areaServed: Record<Lang, Array<{ type: string; name: string }>> = {
   en: [
     { type: 'City', name: 'Bulle' },
     { type: 'AdministrativeArea', name: 'Gruyère District' },
     { type: 'State', name: 'Canton of Fribourg' },
+    { type: 'State', name: 'Canton of Vaud' },
     { type: 'Place', name: 'French-speaking Switzerland' },
   ],
   fr: [
     { type: 'City', name: 'Bulle' },
     { type: 'AdministrativeArea', name: 'District de la Gruyère' },
     { type: 'State', name: 'Canton de Fribourg' },
+    { type: 'State', name: 'Canton de Vaud' },
     { type: 'Place', name: 'Suisse romande' },
   ],
 };

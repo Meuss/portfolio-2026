@@ -11,5 +11,5 @@ tech: []
 image: '../../assets/projects/connexion-ressources.jpg'
 link: 'https://www.yuzzzu.com/projects/connexion-ressources-lego-platformer'
 featured: false
-order: 10
+order: 15
 ---

@@ -11,6 +11,6 @@ tech: ['Vite', 'Kirby CMS']
 image: '../../assets/projects/metzgerei-aeberhard.jpg'
 imageMobile: '../../assets/projects/metzgerei-aeberhard-mobile.jpg'
 link: 'https://metzgerei-aeberhard.ch/'
-featured: false
-order: 16
+featured: true
+order: 2
 ---

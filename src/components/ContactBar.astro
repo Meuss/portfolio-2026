@@ -1,0 +1,99 @@
+---
+import type { Lang } from '../i18n/ui';
+import { contact } from '../data/contact';
+import { localizedPath, useTranslations } from '../i18n/utils';
+import SocialIcon from './icons/SocialIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{/* Phones only: the two ways to write to Thomas, fixed to the bottom of the
+    screen. No call button on purpose (he prefers messages; the number is in the
+    footer and on the contact page). It shows once the page's heading and main
+    button have scrolled away, and leaves when the footer, which has the same
+    links, comes in. Without JS it stays hidden. */}
+<nav
+  class="contact-bar border-t border-line bg-paper md:hidden"
+  aria-label={t('contactBar.label')}
+  data-contact-bar
+>
+  <a href={localizedPath(lang, '/contact')} class="btn-primary">
+    <svg
+      viewBox="0 0 24 24"
+      width="1.35em"
+      height="1.35em"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="square"
+      aria-hidden="true"
+    >
+      <path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"></path>
+    </svg>
+    {t('contactBar.write')}
+  </a>
+  <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+    <SocialIcon name="whatsapp" />
+    {t('footer.whatsapp')}
+    <span class="sr-only">({t('project.newTab')})</span>
+  </a>
+</nav>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-contact-bar]');
+  // While any of these is on screen the bar would only repeat or cover it.
+  const blockers = document.querySelectorAll('main h1, main .btn-primary, body > footer');
+  if (bar && blockers.length) {
+    const onScreen = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) onScreen.add(target);
+        else onScreen.delete(target);
+      }
+      bar.classList.toggle('is-shown', onScreen.size === 0);
+    });
+    blockers.forEach((el) => observer.observe(el));
+  }
+</script>
+
+<style>
+  .contact-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30; /* under the header (40), whose open menu covers the page */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem calc(0.75rem + env(safe-area-inset-bottom));
+    /* visibility, so the hidden links can't take focus. */
+    visibility: hidden;
+    transform: translateY(100%);
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s 0.28s;
+  }
+  .contact-bar.is-shown {
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .contact-bar a {
+    padding-inline: 0.75rem;
+  }
+  @media (width >= 48rem) {
+    .contact-bar {
+      display: none;
+    }
+  }
+  /* Keep a focused element clear of the bar. */
+  @media (width < 48rem) {
+    :global(html:has(.contact-bar.is-shown)) {
+      scroll-padding-bottom: 6rem;
+    }
+  }
+</style>

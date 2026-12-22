@@ -143,7 +143,7 @@ Density is generous and editorial: a centered 72rem column, wide vertical
 rhythm, sections divided by full-width hairlines, lists divided by hairlines
 instead of boxed into cards; the services alone are set as tiles on `surface`
 plates. Effects stay alive against that restraint as a
-stated exception: a field of neutral letters glitching behind the hero, a name
+stated exception: a field of neutral letters glitching behind the hero, a heading
 that scrambles into place through orange stand-ins, screenshots dealt and
 re-shuffled as a deck, a badge that swings on its strap, a 404 that fuzzes under
 the pointer. Each page gets its own effects rather than one global trick. Effects are welcome and
@@ -244,8 +244,9 @@ paragraphs `text-wrap: pretty`.
 
 ### Hierarchy
 
-- **Display** (800, `clamp(2.75rem → 6rem)`, lh 0.92, -0.04em): The hero name and
-  the 404's first line.
+- **Display** (800, `clamp(2.75rem → 6rem)`, lh 0.92, -0.04em): The 404's first
+  line. The hero heading is a sentence, so it takes a step below:
+  `clamp(2.6rem → 4.5rem)`, lh 1, same weight and tracking (`Hero.astro`).
 - **Headline** (800, `clamp(2rem → 3.75rem)`, lh 1, -0.035em): Page and section
   H1/H2, the footer's call-to-action heading, the 404's second line.
 - **Step numeral** (800, `clamp(1.75rem, 1.2rem + 2.4vw, 3.125rem)`, lh 1,
@@ -466,6 +467,16 @@ square anything but the accent, and leave clear space of two squares around it.
   (200ms on close). Under reduced motion it appears and disappears at once.
   Without JS the toggle is dropped and the menu shows in the page flow.
 
+### Contact bar (phones)
+
+`ContactBar.astro`, mounted by `BaseLayout` on every page with the full footer,
+below 768px only: a paper bar under a hairline, fixed to the bottom, with two
+equal buttons, "Write to me" (primary, to the contact page) and WhatsApp
+(secondary). No call button on purpose: Thomas prefers written messages. It
+slides in once the page's h1 and main button have left the screen and leaves
+when the footer comes in, so there is still one orange button per screen.
+Without JS it stays hidden.
+
 ### Footer (closing block)
 
 One block closes every page (`Footer.astro`, mounted by `BaseLayout`): a flat
@@ -620,7 +631,7 @@ it is the only place they are set.
 | Slot              | Where                           | Effect                                                                                                                                                                                                                                                             | Settings                                                                                                                                                                         |
 | ----------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `heroBackground`  | Home hero                       | Letter glitch (a grid of mono characters in dark tones, a few re-rolling with a brief ink flash, dimmed behind the copy)                                                                                                                                           | intensity 0.5, speed 0.05, cell 31px, orange 0                                                                                                                                   |
-| `heroName`        | Home hero                       | Scramble (letters flicker through orange stand-ins, then lock)                                                                                                                                                                                                     | speed 1                                                                                                                                                                          |
+| `heroName`        | Home hero                       | Scramble (letters flicker through orange stand-ins, then lock)                                                                                                                                                                                                     | speed 1.8                                                                                                                                                                        |
 | `heroWall`        | Home hero, from 1024px          | Card swap (the wall of screenshots becomes a 3D deck whose front card drops to the back); not shown below 1024px                                                                                                                                                   | card offset 48px right, 19px up, 157px back; radius 10px; a swap every 2750ms at speed 1.05; parallax 0.6; dim 0.7; autoplay, pause on hover, draggable; no skew, bounce, spread |
 | `cursor`          | Every page                      | Glow trail                                                                                                                                                                                                                                                         | intensity 0.25, trail 0.4, orange 0.1                                                                                                                                            |
 | `primaryButton`   | Hero, footer, contact form, 404 | Star border, lit on hover and keyboard focus only                                                                                                                                                                                                                  | orbit 3s, intensity 0.7                                                                                                                                                          |

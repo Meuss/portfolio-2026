@@ -12,5 +12,5 @@ image: '../../assets/projects/kaeserei-murten.jpg'
 imageMobile: '../../assets/projects/kaeserei-murten-mobile.jpg'
 link: 'https://kaeserei-murten.ch/'
 featured: false
-order: 6
+order: 5
 ---

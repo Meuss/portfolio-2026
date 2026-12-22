@@ -11,6 +11,6 @@ tech: ['Craft CMS', 'Multilingual']
 image: '../../assets/projects/spie.jpg'
 imageMobile: '../../assets/projects/spie-mobile.jpg'
 link: 'https://www.spie.ch/fr/'
-featured: true
-order: 4
+featured: false
+order: 11
 ---

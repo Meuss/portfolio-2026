@@ -12,5 +12,5 @@ image: '../../assets/projects/info-retour.jpg'
 imageMobile: '../../assets/projects/info-retour-mobile.jpg'
 link: 'https://info-retour.ch/en/'
 featured: false
-order: 1
+order: 13
 ---

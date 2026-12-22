@@ -12,5 +12,5 @@ image: '../../assets/projects/gruyere-padel.jpg'
 imageMobile: '../../assets/projects/gruyere-padel-mobile.jpg'
 link: 'https://gruyerepadel.ch/'
 featured: false
-order: 14
+order: 7
 ---

@@ -340,12 +340,9 @@
 }
 
 /* Name entrance: text split into cells sized by their final glyph (a hidden
-   ghost), with the scramble's glyph layer stacked on top. Cells can't kern across
-   each other, so the slot drops kerning for good: no shift when plain text returns. */
-[data-fx-slot~='heroName'] {
-  font-kerning: none;
-  font-variant-ligatures: none;
-}
+   ghost), with the scramble's glyph layer stacked on top. Each cell gets its
+   letter's advance in the real, kerned text (name-cells.ts), so nothing shifts
+   when the plain text returns. */
 .fx-word {
   display: inline-block;
   white-space: nowrap;
@@ -373,6 +370,8 @@
   opacity: 0.85;
 }
 .fx-glyph--locked {
+  text-align: left; /* where the plain text puts it */
+  clip-path: none;
   animation: fx-lock 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @keyframes fx-lock {

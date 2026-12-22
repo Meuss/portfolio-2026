@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import ContactBar from '../components/ContactBar.astro';
 import Footer, { type FooterVariant } from '../components/Footer.astro';
 import { languages, type Lang } from '../i18n/ui';
 import { switchLocalePath, useTranslations } from '../i18n/utils';
@@ -171,6 +172,8 @@ const goatcounterSettings = noindex ? JSON.stringify({ path: Astro.url.pathname 
       <slot />
     </main>
     <Footer lang={lang} variant={footer} />
+    {/* Phones: not on the contact page (it is the destination) or the error pages. */}
+    {footer === 'full' && <ContactBar lang={lang} />}
 
     {/* Effects runtime: mounts the effects listed in islands/fx/effects.ts into
         every [data-fx-slot]. */}

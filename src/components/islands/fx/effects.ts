@@ -19,7 +19,7 @@ interface Fx {
 const tilt: Fx = { load: () => import('./media-tilt'), params: { angle: 8, glare: 0.5 } };
 
 export const effects = {
-  heroName: { load: () => import('./name-scramble'), params: { speed: 1 } },
+  heroName: { load: () => import('./name-scramble'), params: { speed: 1.8 } },
   cursor: {
     load: () => import('./cursor-glow'),
     params: { intensity: 0.25, trail: 0.4, accent: 0.1 },
