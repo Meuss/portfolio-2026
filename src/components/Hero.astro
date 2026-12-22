@@ -41,7 +41,7 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
 
       <p class="mt-8 max-w-xl text-lead text-ink">{t('hero.tagline')}</p>
 
-      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:max-xl:gap-2">
         <a href={contactHref} class="btn-primary group" data-fx-slot="primaryButton">
           {t('hero.cta')}
           <Arrow class="transition-transform duration-200 group-hover:translate-x-0.5" />

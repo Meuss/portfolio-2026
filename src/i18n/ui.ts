@@ -146,7 +146,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'how.intro': 'Every project is different, so I adapt to what you need.',
     'how.step1.title': 'You tell me what you need',
     'how.step1.text':
-      'An email or a call is enough, no technical terms required. This first conversation is free.',
+      'A short message is enough, no technical terms required. This first conversation is free.',
     'how.step2.title': 'I suggest how to do it',
     'how.step2.text':
       'I tell you what I’d recommend, what it would cost and when I could work on it.',
@@ -176,7 +176,7 @@ export const ui: Record<Lang, Record<string, string>> = {
       'Not much. An idea of what the site should do, two or three sites you like and, if possible, a budget and a deadline in mind. We work out the rest together.',
     'how.faq7.q': 'What if my project is too big for one person?',
     'how.faq7.a':
-      'Then I can take it through Marvelous Digital, the agency where I work. You get a full team: project management, designers, a QA team, planning, maintenance and more. We work out which setup fits when we talk.',
+      'Then I can take it through Marvelous Digital, the agency where I work. You get a full team: project management, designers, testers, planning, maintenance and more. We work out which setup fits when we talk.',
     'how.faq8.q': 'What if I already have a designer or developers?',
     'how.faq8.a':
       'That works. I can build from your existing designs, work alongside your designers, or support your developers on a project. I adapt to your tools and your way of working.',
@@ -245,7 +245,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'contactPage.intro':
       'Tell me briefly what you need. I read every message and reply within two business days.',
     'contactPage.fallbackHeading': 'Prefer to reach out directly?',
-    'contactPage.fallbackIntro': 'Email, phone, WhatsApp, or LinkedIn, whichever you prefer.',
+    'contactPage.fallbackIntro': 'Email, phone, WhatsApp or LinkedIn, whichever you prefer.',
 
     // --- Contact page: form ---
     'contactForm.nameLabel': 'Name',
@@ -426,7 +426,7 @@ export const ui: Record<Lang, Record<string, string>> = {
       'Développeur web depuis 2014, chez Marvelous Digital à Vevey et en freelance en parallèle : un seul interlocuteur, de l’idée à la mise en ligne.',
 
     // --- About page: intro & bio ---
-    'aboutPage.heading': 'Un seul interlocuteur, de l’idée à la mise en ligne',
+    'aboutPage.heading': 'Un seul interlocuteur, de l’idée à la mise en ligne',
     'aboutPage.bioIntro':
       'Je m’appelle Thomas Miller, développeur web. Je développe pour le web depuis 2014, du site vitrine à l’application sur mesure. Je travaille chez Marvelous Digital, une agence à Vevey, et je mène des projets freelance en parallèle.',
     'aboutPage.bioParagraph1':
@@ -448,7 +448,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'aboutPage.way3.name': 'Freelance',
     'aboutPage.way3.meta': 'En direct avec vous',
     'aboutPage.way3.text':
-      'Vous échangez avec moi, la personne qui écrit le code, du premier échange à la mise en ligne et au suivi.',
+      'Vous parlez avec moi, la personne qui écrit le code, du premier message à la mise en ligne et au suivi.',
 
     // --- Homepage: approach ---
     'approach.heading': 'La rigueur d’une agence, un seul interlocuteur',
@@ -467,7 +467,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'how.intro': 'Chaque projet est différent, alors je m’adapte à vos besoins.',
     'how.step1.title': 'Vous m’expliquez votre besoin',
     'how.step1.text':
-      'Un e-mail ou un appel suffit, sans termes techniques. Ce premier échange est gratuit.',
+      'Un simple message suffit, sans termes techniques. Ce premier échange est gratuit.',
     'how.step2.title': 'Je vous propose une solution',
     'how.step2.text':
       'Je vous dis ce que je vous conseille, ce que cela coûterait et quand je pourrais m’y mettre.',
@@ -486,7 +486,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'how.faq3.q': 'Puis-je modifier le site moi-même ?',
     'how.faq3.a':
       'Oui. La plupart de mes projets utilisent un CMS, un outil qui vous permet de gérer vos contenus vous-même. Si vous préférez, je fais les modifications pour vous.',
-    'how.faq4.q': 'Et si je n’y connais pas grand-chose ?',
+    'how.faq4.q': 'Et si je n’y connais rien ?',
     'how.faq4.a':
       'Ce n’est pas un problème, c’est mon travail. Je vous explique les choix sans jargon et je vous fais des recommandations. Je peux gérer le nom de domaine et l’hébergement pour vous, ou vous aider à les gérer vous-même. Et si vous le souhaitez, on met en place un contrat de maintenance pour la suite.',
     'how.faq5.q': 'Et si je n’ai pas encore de design ?',
@@ -497,7 +497,7 @@ export const ui: Record<Lang, Record<string, string>> = {
       'Pas grand-chose. Une idée de ce que le site doit faire, deux ou trois sites que vous aimez et, si possible, un budget et une échéance en tête. Le reste, on le voit ensemble.',
     'how.faq7.q': 'Et si mon projet est trop grand pour une seule personne ?',
     'how.faq7.a':
-      'Dans ce cas, je peux le faire passer par Marvelous Digital, l’agence où je travaille. Vous y gagnez une équipe complète : gestion de projet, designers, équipe de QA, planification, maintenance, etc. On voit ensemble quelle formule convient quand on en parle.',
+      'Dans ce cas, je peux le faire passer par Marvelous Digital, l’agence où je travaille. Vous y gagnez une équipe complète : gestion de projet, designers, testeurs, planification, maintenance, etc. On voit ensemble quelle formule convient quand on en parle.',
     'how.faq8.q': 'Et si j’ai déjà un designer ou des développeurs ?',
     'how.faq8.a':
       'Aucun problème. Je peux partir de vos maquettes existantes, travailler avec vos designers ou renforcer votre équipe de développement sur un projet. Je m’adapte à vos outils et à votre façon de travailler.',
@@ -510,7 +510,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     // --- Contact page: page meta ---
     'contactPage.title': 'Contacter un développeur web à Bulle — Thomas Miller',
     'contactPage.description':
-      'Parlez-moi de votre projet. Via le formulaire, e-mail, téléphone, WhatsApp ou LinkedIn. Réponse sous deux jours ouvrés.',
+      'Parlez-moi de votre projet. Par formulaire, e-mail, téléphone, WhatsApp ou LinkedIn. Réponse sous deux jours ouvrés.',
 
     // --- Website page (/site-internet/): for people searching for someone to make their site ---
     'websitePage.title': 'Création de site internet en Suisse romande — Thomas Miller',
