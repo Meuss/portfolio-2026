@@ -347,7 +347,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'footer.privacy': 'Confidentialité et mentions légales',
 
     // --- Homepage: page meta ---
-    'home.title': 'Développeur web à Bulle, Suisse romande — Thomas Miller',
+    'home.title': 'Création de site internet à Bulle — Thomas Miller',
     'home.description':
       'Sites vitrines, boutiques en ligne et applications sur mesure pour les PME et indépendants de Suisse romande, créés et suivis depuis Bulle, en Gruyère.',
 
