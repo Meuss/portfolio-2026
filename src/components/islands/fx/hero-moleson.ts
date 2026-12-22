@@ -24,15 +24,21 @@
  * Contract: WebGL2, DPR capped at 2. Frames run only while something moves
  * (on touch devices, never again after the arrival), never off-screen or in a
  * hidden tab. Reduced motion: one still picture, no pointer light. Without
- * WebGL2 the hero stays plain.
+ * WebGL2 (3D graphics turned off, or lost and not given back), a ready-made
+ * picture stands in the same place: `moleson-still.webp`, downloaded only then,
+ * made by `brand/render_moleson.mjs` with the settings in `STILL`.
  */
 import './hero-moleson.css';
 import heightsUrl from './moleson.bin?url';
+import stillUrl from './moleson-still.webp?url';
 import { COLS, ROWS, SUMMIT, UNIT, VIEW, ahead, slant } from './moleson-grid';
 import { prefersReducedMotion, tokenRgb, type FxMount } from './types';
 
 const LOWEST = 1000; // m, where the arrival starts
 const HIGHEST = 2065; // m, above the summit: everything is drawn
+
+/** The picture for browsers without WebGL2: its size, the summit's place in it, its zoom. */
+const STILL = { width: 2640, height: 840, x: 1370, y: 40, zoom: 1100 };
 
 const VERTEX = `#version 300 es
 precision highp float;
@@ -199,14 +205,49 @@ export const mount: FxMount = (host, params) => {
   const canvas = document.createElement('canvas');
   canvas.className = 'fx-moleson';
   canvas.setAttribute('aria-hidden', 'true');
-  const context = canvas.getContext('webgl2', { antialias: true });
-  if (!context) return;
-  const gl = context;
-
   const { scale = 2.4, x = 0.47, top = 0.155, above = 112 } = params;
   const { stretch = 1.2, rise = 2.4, shift = 170, sway = 45 } = params;
   const still = prefersReducedMotion();
   const mouse = !still && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /** Where the summit goes in the hero and how large the mountain is, in CSS px. */
+  const place = () => {
+    const wide = wall.offsetWidth > 0; // the deck, from 1024px; the phone stack below
+    const hero = host.getBoundingClientRect();
+    const cards = (wide ? wall : stack).getBoundingClientRect();
+    return {
+      wide,
+      x: cards.left - hero.left + cards.width * x,
+      y: wide ? hero.height * top : cards.top - hero.top - above,
+      zoom: cards.width * scale,
+    };
+  };
+
+  // --- Without WebGL2: the picture ------------------------------------------
+  let picture: HTMLElement | null = null;
+  const showPicture = () => {
+    if (picture) return;
+    const box = (picture = document.createElement('div'));
+    box.className = 'fx-moleson fx-moleson-still';
+    box.setAttribute('aria-hidden', 'true');
+    const img = new Image(STILL.width, STILL.height);
+    img.alt = '';
+    img.src = stillUrl;
+    box.append(img);
+    const fit = () => {
+      const at = place();
+      const k = at.zoom / STILL.zoom;
+      box.classList.toggle('is-wide', at.wide);
+      img.style.transform = `translate(${at.x - STILL.x * k}px, ${at.y - STILL.y * k}px) scale(${k})`;
+    };
+    fit();
+    new ResizeObserver(fit).observe(host);
+    host.prepend(box);
+  };
+
+  const context = canvas.getContext('webgl2', { antialias: true });
+  if (!context) return showPicture();
+  const gl = context;
 
   loadHeights()
     .then((heights) => {
@@ -222,14 +263,10 @@ export const mount: FxMount = (host, params) => {
         ratio = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(host.clientWidth * ratio);
         canvas.height = Math.round(host.clientHeight * ratio);
-        wide = wall.offsetWidth > 0; // the deck, from 1024px; the phone stack below
-        const hero = host.getBoundingClientRect();
-        const cards = (wide ? wall : stack).getBoundingClientRect();
-        origin = [
-          (cards.left - hero.left + cards.width * x) * ratio,
-          (wide ? hero.height * top : cards.top - hero.top - above) * ratio,
-        ];
-        zoom = cards.width * scale * ratio;
+        const at = place();
+        wide = at.wide;
+        origin = [at.x * ratio, at.y * ratio];
+        zoom = at.zoom * ratio;
       };
 
       const s = {
@@ -327,11 +364,16 @@ export const mount: FxMount = (host, params) => {
         host.addEventListener('pointerleave', () => (s.inside = false));
       }
 
+      let givenUp = 0;
       canvas.addEventListener('webglcontextlost', (e) => {
         e.preventDefault(); // so the browser gives it back
         rest();
+        givenUp = window.setTimeout(showPicture, 1500);
       });
       canvas.addEventListener('webglcontextrestored', () => {
+        clearTimeout(givenUp);
+        picture?.remove();
+        picture = null;
         at = setUp(gl, land);
         draw();
         wake();
