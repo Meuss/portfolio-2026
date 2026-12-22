@@ -27,6 +27,7 @@ const pageType: Record<StructuredDataPage, string> = {
   work: 'CollectionPage',
   about: 'AboutPage',
   contact: 'ContactPage',
+  website: 'WebPage',
   privacy: 'WebPage',
 };
 
@@ -35,6 +36,7 @@ const pageAbout: Partial<Record<StructuredDataPage, 'business' | 'person'>> = {
   home: 'business',
   about: 'person',
   contact: 'business',
+  website: 'business',
 };
 
 const jobTitle: Record<Lang, string> = { en: 'Web developer', fr: 'Développeur web' };

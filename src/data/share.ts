@@ -10,7 +10,7 @@ import { ui, type Lang } from '../i18n/ui';
  * brand/README.md). Pages without an image of their own (404, contact/thanks)
  * share the home image.
  */
-export const sharePages = ['home', 'work', 'about', 'contact', 'privacy'] as const;
+export const sharePages = ['home', 'work', 'about', 'contact', 'website', 'privacy'] as const;
 export type SharePage = (typeof sharePages)[number];
 
 export const shareImage = { width: 1200, height: 630, type: 'image/png' } as const;

@@ -27,6 +27,7 @@ const t = useTranslations(lang);
 const year = new Date().getFullYear();
 const contactHref = localizedPath(lang, '/contact');
 const privacyHref = localizedPath(lang, '/privacy');
+const websiteHref = localizedPath(lang, '/site-internet');
 ---
 
 {/* The page's closing block, one flat step up from the ground: the call to
@@ -75,9 +76,16 @@ const privacyHref = localizedPath(lang, '/privacy');
     >
       <div class="flex max-w-full flex-col gap-4">
         <Logo lang={lang} class="flex-wrap text-ink [--logo-size:1.75rem]" />
-        {/* On phones the privacy link takes its own line (no separator dot). */}
+        {/* On phones each link takes its own line (no separator dots). */}
         <p>
           © {year} Thomas Miller<span class="max-sm:hidden"> · </span>
+          <a
+            href={websiteHref}
+            class="underline hover:text-accent max-sm:mt-1 max-sm:block max-sm:w-fit"
+          >
+            {t('footer.website')}
+          </a>
+          <span class="max-sm:hidden"> · </span>
           <a
             href={privacyHref}
             class="underline hover:text-accent max-sm:mt-1 max-sm:block max-sm:w-fit"

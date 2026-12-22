@@ -10,6 +10,7 @@ const metaKey = {
   work: 'workPage',
   about: 'aboutPage',
   contact: 'contactPage',
+  website: 'websitePage',
   privacy: 'privacyPage',
 } as const;
 const length = (s: string) => [...s].length;

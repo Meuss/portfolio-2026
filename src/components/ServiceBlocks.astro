@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../i18n/ui';
-import { useTranslations } from '../i18n/utils';
+import { localizedPath, useTranslations } from '../i18n/utils';
 import { headlineServices, capabilities } from '../data/services';
 
 interface Props {
@@ -43,6 +43,14 @@ const t = useTranslations(lang);
               </span>
               <h3 class="relative z-1 font-display text-title text-ink">{service.title[lang]}</h3>
               <p class="relative z-1 max-w-[42ch] text-body text-muted">{service.blurb[lang]}</p>
+              {service.id === 'websites' && (
+                <a
+                  href={localizedPath(lang, '/site-internet')}
+                  class="relative z-1 mt-2 self-start text-body text-ink underline hover:text-accent"
+                >
+                  {t('services.websitesLink')}
+                </a>
+              )}
             </li>
           ))}
         </ol>

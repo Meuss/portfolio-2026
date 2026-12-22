@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SelectedWork from '../../components/SelectedWork.astro';
+import Arrow from '../../components/icons/Arrow.astro';
+import { languages, type Lang } from '../../i18n/ui';
+import { localizedPath, useTranslations } from '../../i18n/utils';
+
+// The page for people who search for someone to make their website ("création
+// de site internet", in French-speaking Switzerland). Linked from every footer.
+// No prices, deadlines or guarantees here: Thomas's choice.
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+const rows = ['who', 'phone', 'google', 'edit', 'after', 'tools'].map((id) => ({
+  title: t(`websitePage.${id}.title`),
+  text: t(`websitePage.${id}.text`),
+}));
+const questions = [1, 2, 3, 4].map((n) => ({
+  question: t(`websitePage.faq${n}.q`),
+  answer: t(`websitePage.faq${n}.a`),
+}));
+---
+
+<BaseLayout
+  title={t('websitePage.title')}
+  description={t('websitePage.description')}
+  shareImage="website"
+  lang={lang}
+>
+  <section class="border-b border-line bg-paper pb-20 pt-20 md:pb-28 md:pt-28">
+    <div class="mx-auto max-w-6xl px-6 md:px-10">
+      <h1 class="max-w-4xl font-display text-headline text-ink">{t('websitePage.heading')}</h1>
+      <p class="mt-8 max-w-[58ch] text-lead text-ink">{t('websitePage.intro')}</p>
+      <p class="mt-5 max-w-[62ch] text-body text-muted">{t('websitePage.introMore')}</p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a
+          href={localizedPath(lang, '/contact')}
+          class="btn-primary group"
+          data-fx-slot="primaryButton"
+        >
+          {t('hero.cta')}
+          <Arrow class="transition-transform duration-200 group-hover:translate-x-0.5" />
+        </a>
+        <a href={localizedPath(lang, '/work')} class="btn-secondary">
+          {t('hero.ctaSecondary')}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-paper py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-6 md:px-10">
+      <h2 class="max-w-3xl font-display text-headline text-ink">{t('websitePage.whatHeading')}</h2>
+      <div class="mt-12 border-b border-line md:mt-16">
+        {rows.map((row) => (
+          <div
+            data-reveal
+            class="grid gap-3 border-t border-line py-8 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-12 md:py-10"
+          >
+            <h3 class="font-display text-title text-ink">{row.title}</h3>
+            <p class="max-w-[62ch] text-body text-muted">{row.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SelectedWork lang={lang} />
+
+  <section class="bg-paper py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-6 md:px-10">
+      <h2 class="font-display text-headline text-ink">{t('websitePage.faqHeading')}</h2>
+      <div class="mt-12 grid gap-x-16 gap-y-12 md:mt-16 md:grid-cols-2">
+        {questions.map(({ question, answer }) => (
+          <div data-reveal>
+            <h3 class="font-display text-title text-ink">{question}</h3>
+            <p class="mt-3 max-w-[56ch] text-body text-muted">{answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Scroll-reveal island (Vite-bundled; runs client-side, progressive enhancement). */}
+  <script>
+    import '../../components/islands/reveal.ts';
+  </script>
+</BaseLayout>

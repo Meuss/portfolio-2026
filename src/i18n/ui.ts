@@ -23,6 +23,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'footer.whatsapp': 'WhatsApp',
     'contactBar.label': 'Write to me',
     'contactBar.write': 'Write to me',
+    'footer.website': 'Websites',
     'footer.privacy': 'Privacy & legal notice',
 
     // --- Homepage: page meta ---
@@ -37,6 +38,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'og.about.imageAlt': 'Logo and portrait of Thomas Miller, web developer in Bulle',
     'og.work.headline': 'Latest projects',
     'og.contact.headline': 'Let’s talk about your project',
+    'og.website.headline': 'Websites for French-speaking Switzerland',
     'og.privacy.headline': 'Privacy & legal notice',
     'og.imageAlt': 'Thomas Miller, web developer in Bulle: “{headline}”',
 
@@ -56,12 +58,12 @@ export const ui: Record<Lang, Record<string, string>> = {
     // --- Homepage: services ---
     'services.heading': 'What I can do for you',
     'services.intro': 'From a small showcase site to a custom application.',
+    'services.websitesLink': 'More about websites',
     'capabilities.heading': 'Also',
 
     // --- Homepage: selected work ---
     'work.heading': 'Sites for small businesses',
-    'work.intro':
-      'A club in Bulle, a butcher in Ried bei Kerzers, architects in Gumefens and Moudon. Built directly for the client or with the macmac studio.',
+    'work.intro': 'Every business has its own character. So should its website.',
     'work.viewAll': 'All projects',
 
     // --- Shared: project card ---
@@ -187,6 +189,48 @@ export const ui: Record<Lang, Record<string, string>> = {
     'contactPage.description':
       'Tell me about your website or app project. Send a message, or reach me by email, phone, WhatsApp or LinkedIn. I reply within two business days.',
 
+    // --- Website page (/site-internet/): for people searching for someone to make their site ---
+    'websitePage.title': 'Websites for French-speaking Switzerland — Thomas Miller',
+    'websitePage.description':
+      'A clear, fast website for your shop, restaurant or small business, from Lausanne to Fribourg. You deal directly with the developer, start to finish.',
+    'websitePage.heading': 'Websites for businesses in French-speaking Switzerland',
+    'websitePage.intro':
+      'You run a shop, a restaurant, a workshop or a practice, and you need a website that does you justice. I plan it, build it and look after it.',
+    'websitePage.introMore':
+      'I’m Thomas Miller, a web developer in Bulle. I work with clients across French-speaking Switzerland, from Lausanne and the Riviera to Fribourg. You write to me, and I’m the one who answers.',
+    'websitePage.whatHeading': 'What a good website does for you',
+    'websitePage.who.title': 'It says who you are',
+    'websitePage.who.text':
+      'What you do, where you are, when you are open and how to reach you: people find it at a glance. The design is made for your business, so it looks like you and not like the site next door.',
+    'websitePage.phone.title': 'It works well on a phone',
+    'websitePage.phone.text':
+      'Many people will first see your site on their phone, often while looking for a number or an address. I design for that screen with the same care as for the computer, and I make sure pages load quickly.',
+    'websitePage.google.title': 'Google can read it',
+    'websitePage.google.text':
+      'Clear page titles, clean code, a fast site and texts that use your customers’ words. Nobody can honestly promise you first place, but a well-built site gives you a solid base.',
+    'websitePage.edit.title': 'You can change it yourself',
+    'websitePage.edit.text':
+      'New opening hours, a new menu, a photo: you change them in a simple editing tool, without calling anyone. If you would rather not, send me a message and I do it.',
+    'websitePage.after.title': 'It is looked after',
+    'websitePage.after.text':
+      'A website needs updates, backups and a change now and then. I can take care of that after the launch, along with the domain name and the hosting.',
+    'websitePage.tools.title': 'It can do more than present you',
+    'websitePage.tools.text':
+      'Online shop, bookings, several languages, or an internal tool for your clients, quotes and invoices. You can start with a simple site and add to it later.',
+    'websitePage.faqHeading': 'Before you write to me',
+    'websitePage.faq1.q': 'I only have a Facebook page. Is that a problem?',
+    'websitePage.faq1.a':
+      'Not at all, it is a good start: your photos, texts and reviews tell me a lot about your business. Your website then becomes the place that is really yours, and the page can keep pointing to it.',
+    'websitePage.faq2.q': 'I already have a site, but it is old. Can you redo it?',
+    'websitePage.faq2.a':
+      'Yes. We look at what still works, keep it, and rebuild the rest. Existing addresses are redirected to the new pages, so that links and Google results keep leading somewhere.',
+    'websitePage.faq3.q': 'Do we have to meet?',
+    'websitePage.faq3.a':
+      'No. Most of it can be done in writing, whenever it suits you, which is handy when you have a business to run. If you would rather talk it through, we find a time.',
+    'websitePage.faq4.q': 'What do I send you first?',
+    'websitePage.faq4.a':
+      'A few lines are enough: what you do, where you are, and what you would like the site to do. If you have a Facebook page, an old site or examples you like, add the links.',
+
     // --- 404 ---
     'notFound.title': 'Page not found — Thomas Miller',
     'notFound.description': 'This page doesn’t exist or has moved.',
@@ -298,6 +342,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'footer.whatsapp': 'WhatsApp',
     'contactBar.label': 'M’écrire',
     'contactBar.write': 'M’écrire',
+    'footer.website': 'Création de site internet',
     'footer.privacy': 'Confidentialité et mentions légales',
 
     // --- Homepage: page meta ---
@@ -312,6 +357,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'og.about.imageAlt': 'Logo et portrait de Thomas Miller, développeur web à Bulle',
     'og.work.headline': 'Derniers projets',
     'og.contact.headline': 'Parlons de votre projet',
+    'og.website.headline': 'Création de site internet en Suisse romande',
     'og.privacy.headline': 'Confidentialité et mentions légales',
     'og.imageAlt': 'Thomas Miller, développeur web à Bulle : « {headline} »',
 
@@ -331,12 +377,12 @@ export const ui: Record<Lang, Record<string, string>> = {
     // --- Homepage: services ---
     'services.heading': 'Ce que je peux faire pour vous',
     'services.intro': 'Du petit site vitrine à l’application sur mesure.',
+    'services.websitesLink': 'En savoir plus sur la création de site',
     'capabilities.heading': 'Et aussi',
 
     // --- Homepage: selected work ---
     'work.heading': 'Des sites pour de petites entreprises',
-    'work.intro':
-      'Un club à Bulle, une boucherie à Ried bei Kerzers, des architectes à Gumefens et Moudon. Réalisés en direct pour le client ou avec le studio macmac.',
+    'work.intro': 'Chaque entreprise a son caractère. Son site aussi.',
     'work.viewAll': 'Tous les projets',
 
     // --- Shared: project card ---
@@ -461,6 +507,48 @@ export const ui: Record<Lang, Record<string, string>> = {
     'contactPage.title': 'Contacter un développeur web à Bulle — Thomas Miller',
     'contactPage.description':
       'Parlez-moi de votre projet. Via le formulaire, e-mail, téléphone, WhatsApp ou LinkedIn. Réponse sous deux jours ouvrés.',
+
+    // --- Website page (/site-internet/): for people searching for someone to make their site ---
+    'websitePage.title': 'Création de site internet en Suisse romande — Thomas Miller',
+    'websitePage.description':
+      'Un site clair et rapide pour votre commerce, restaurant ou PME, de Lausanne à Fribourg. Vous parlez directement au développeur, du premier message au suivi.',
+    'websitePage.heading': 'Création de site internet en Suisse romande',
+    'websitePage.intro':
+      'Vous tenez un commerce, un restaurant, un atelier ou un cabinet, et il vous faut un site à la hauteur de votre travail. Je le conçois, je le développe et je m’en occupe ensuite.',
+    'websitePage.introMore':
+      'Je suis Thomas Miller, développeur web à Bulle. Je travaille avec des clients de toute la Suisse romande, de Lausanne et la Riviera jusqu’à Fribourg. Vous m’écrivez, et c’est moi qui vous réponds.',
+    'websitePage.whatHeading': 'Ce qu’un bon site fait pour vous',
+    'websitePage.who.title': 'Il dit qui vous êtes',
+    'websitePage.who.text':
+      'Ce que vous faites, où vous êtes, quand vous êtes ouvert et comment vous joindre : on le trouve d’un coup d’œil. Le design est fait pour votre entreprise. Il vous ressemble, à vous et pas au voisin.',
+    'websitePage.phone.title': 'Il est agréable sur un téléphone',
+    'websitePage.phone.text':
+      'Beaucoup de gens découvriront votre site sur leur téléphone, souvent en cherchant un numéro ou une adresse. Je soigne cet écran autant que l’ordinateur, et je veille à ce que les pages s’affichent vite.',
+    'websitePage.google.title': 'Google le comprend',
+    'websitePage.google.text':
+      'Des titres clairs, un code propre, un site rapide et des textes avec les mots de vos clients. Personne ne peut honnêtement vous promettre la première place, mais un site bien construit vous donne une base solide.',
+    'websitePage.edit.title': 'Vous pouvez le modifier vous-même',
+    'websitePage.edit.text':
+      'De nouveaux horaires, une nouvelle carte, une photo : vous les changez dans un outil simple, sans appeler personne. Et si vous préférez, vous m’envoyez un message et je m’en charge.',
+    'websitePage.after.title': 'Quelqu’un s’en occupe',
+    'websitePage.after.text':
+      'Un site a besoin de mises à jour, de sauvegardes et d’une retouche de temps en temps. Je peux m’en charger après la mise en ligne, tout comme du nom de domaine et de l’hébergement.',
+    'websitePage.tools.title': 'Il peut faire plus que vous présenter',
+    'websitePage.tools.text':
+      'Boutique en ligne, réservations, plusieurs langues, ou un outil interne pour vos clients, vos devis et vos factures. Vous pouvez commencer par un site simple et le compléter plus tard.',
+    'websitePage.faqHeading': 'Avant de m’écrire',
+    'websitePage.faq1.q': 'Je n’ai qu’une page Facebook. C’est un problème ?',
+    'websitePage.faq1.a':
+      'Pas du tout, c’est un bon départ : vos photos, vos textes et vos avis m’en disent déjà beaucoup. Le site devient ensuite l’endroit qui est vraiment à vous, et votre page peut continuer d’y renvoyer.',
+    'websitePage.faq2.q': 'J’ai déjà un site, mais il date. Vous pouvez le refaire ?',
+    'websitePage.faq2.a':
+      'Oui. On regarde ce qui fonctionne encore, on le garde, et on refait le reste. Les anciennes adresses sont redirigées vers les nouvelles pages, pour que les liens et les résultats Google mènent toujours quelque part.',
+    'websitePage.faq3.q': 'Est-ce qu’on doit se voir ?',
+    'websitePage.faq3.a':
+      'Non. L’essentiel peut se faire par écrit, quand cela vous arrange, ce qui est pratique quand on a une entreprise à faire tourner. Si vous préférez en parler de vive voix, on trouve un moment.',
+    'websitePage.faq4.q': 'Qu’est-ce que je vous envoie pour commencer ?',
+    'websitePage.faq4.a':
+      'Quelques lignes suffisent : ce que vous faites, où vous êtes et ce que le site doit faire. Si vous avez une page Facebook, un ancien site ou des exemples qui vous plaisent, ajoutez les liens.',
 
     // --- 404 ---
     'notFound.title': 'Page introuvable — Thomas Miller',
