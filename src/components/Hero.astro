@@ -3,9 +3,8 @@ import { Image } from 'astro:assets';
 import { getVisibleProjects } from '../data/projects';
 import type { Lang } from '../i18n/ui';
 import { localizedPath, useTranslations } from '../i18n/utils';
-import { NAME_MAX } from '../data/sketch';
 import Arrow from './icons/Arrow.astro';
-import SiteSketch from './SiteSketch.astro';
+import ExampleSites from './ExampleSites.astro';
 
 interface Props {
   lang: Lang;
@@ -48,7 +47,7 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
         </a>
       </div>
 
-      {/* On phones it comes after the sketch, which then shows on the first screen. */}
+      {/* On phones it comes after the example sites, which then shows on the first screen. */}
       <ul class="mt-10 max-lg:hidden flex flex-col gap-3 border-t border-line pt-6 font-mono text-caption uppercase text-muted sm:flex-row sm:flex-wrap sm:gap-x-10">
         <li class="flex items-center gap-2.5 text-ink">
           <span aria-hidden="true" class="status-dot"></span>
@@ -59,7 +58,7 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
     </div>
 
     {shots.length > 0 && (
-      <div class="min-w-0" data-fx-slot="heroSketch">
+      <div class="min-w-0" data-fx-slot="heroExamples">
         <div class="wall-wrap relative hidden min-w-0 lg:block" data-wall data-fx-slot="heroWall">
           <div class="wall" aria-hidden="true">
             {columns.map((col, c) => (
@@ -97,14 +96,14 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
             {t('hero.wallPause')}
           </button>
           {/* The deck's first card (wall-swap.ts deals it in); without the deck it stays out. */}
-          <figure class="wall-shot" data-deck-sketch aria-hidden="true" hidden>
-            <SiteSketch lang={lang} />
-            <figcaption>{t('hero.sketchCaption')}</figcaption>
+          <figure class="wall-shot" data-deck-examples aria-hidden="true" hidden>
+            <ExampleSites lang={lang} id="deck" />
+            <figcaption>{t('hero.exampleCaption')}</figcaption>
           </figure>
         </div>
 
         {/* Phones and tablets: the same card, still, on top of two real sites. */}
-        <div class="stack" data-sketch-stack aria-hidden="true">
+        <div class="stack" data-examples-stack aria-hidden="true">
           {shots
             .slice(0, 2)
             .reverse()
@@ -121,31 +120,11 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
               </div>
             ))}
           <figure class="wall-shot stack-front">
-            <SiteSketch lang={lang} />
-            <figcaption>{t('hero.sketchCaption')}</figcaption>
+            <ExampleSites lang={lang} id="stack" />
+            <figcaption>{t('hero.exampleCaption')}</figcaption>
           </figure>
         </div>
 
-        {/* Needs JS, which hands the name to the contact page (site-sketch.ts). */}
-        <form class="sketch-form" action={contactHref} data-sketch-form>
-          <label for="sketch-name">{t('hero.sketchLabel')}</label>
-          <div class="sketch-field">
-            <input
-              type="text"
-              id="sketch-name"
-              maxlength={NAME_MAX}
-              autocomplete="organization"
-              enterkeyhint="go"
-              spellcheck="false"
-              placeholder={t('hero.sketchPlaceholder')}
-            />
-            <button type="submit" class="btn-secondary">
-              {t('hero.sketchSubmit')}
-              <Arrow />
-            </button>
-          </div>
-          <p>{t('hero.sketchNote')}</p>
-        </form>
         <ul class="mt-10 lg:hidden flex flex-col gap-3 border-t border-line pt-6 font-mono text-caption uppercase text-muted sm:flex-row sm:flex-wrap sm:gap-x-10">
           <li class="flex items-center gap-2.5 text-ink">
             <span aria-hidden="true" class="status-dot"></span>
@@ -285,7 +264,7 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
     text-overflow: ellipsis;
   }
 
-  /* --- "Votre site ici": the phone stack and the name field ---------------- */
+  /* --- "Votre site ici": the phone stack ------------------------------- */
   .stack {
     display: grid;
     max-width: 28rem;
@@ -294,9 +273,6 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
   @media (width >= 64rem) {
     .stack {
       display: none;
-    }
-    .wall-wrap ~ .sketch-form {
-      margin-top: 2.75rem;
     }
   }
   .stack > * {
@@ -315,55 +291,6 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
     position: relative;
     box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.8);
   }
-  .sketch-form {
-    display: none;
-    max-width: 28rem;
-    margin-top: 1.75rem;
-  }
-  :global(html.js) .sketch-form {
-    display: block;
-  }
-  .sketch-form label {
-    display: block;
-    font-weight: 700;
-  }
-  .sketch-field {
-    display: flex;
-    margin-top: 0.75rem;
-  }
-  .sketch-field input {
-    min-width: 0;
-    flex: 1;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--color-line);
-    border-right: 0;
-    border-radius: var(--radius-md) 0 0 var(--radius-md);
-    background: var(--color-surface);
-    /* 16px at least: iOS zooms into smaller fields. */
-    font-size: max(1rem, var(--text-body));
-    color: var(--color-ink);
-  }
-  .sketch-field input::placeholder {
-    color: var(--color-faint);
-    opacity: 1;
-  }
-  .sketch-field button {
-    flex: none;
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    border-color: var(--color-muted);
-    background: var(--color-paper);
-    cursor: pointer;
-  }
-  .sketch-field :focus-visible {
-    position: relative;
-    z-index: 1;
-  }
-  .sketch-form p {
-    margin-top: 0.75rem;
-    font-size: var(--text-small);
-    color: var(--color-muted);
-  }
-
   .wall-toggle {
     position: absolute;
     right: 0;

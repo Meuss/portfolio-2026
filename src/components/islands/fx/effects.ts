@@ -49,7 +49,7 @@ export const effects = {
       skew: 0,
       radius: 10,
       delay: 2750,
-      sketchDelay: 7800,
+      examplesDelay: 10400,
       speed: 1.05,
       bounce: 0,
       parallax: 0.6,
@@ -60,10 +60,10 @@ export const effects = {
       drag: 1,
     },
   },
-  // The "Votre site ici" card, in the deck and on phones, and its name field.
-  heroSketch: {
-    load: () => import('./site-sketch'),
-    params: { type: 70, rest: 1700, burst: 620 },
+  // The "Votre site ici" card and its four drawn examples, in the deck and on phones.
+  heroExamples: {
+    load: () => import('./example-sites'),
+    params: { rest: 2600, burst: 620 },
   },
   howTimeline: {
     load: () => import('./timeline-fill'),
