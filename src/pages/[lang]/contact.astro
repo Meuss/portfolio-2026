@@ -177,6 +177,7 @@ const withMax = (text: string) => text.replace('{max}', String(attachmentMaxMb))
                 required
                 rows="6"
                 placeholder={t('contactForm.messagePlaceholder')}
+                data-from-sketch={t('contactForm.messageFromSketch')}
                 class="resize-y rounded-md border border-line bg-paper px-4 py-3 text-body text-ink placeholder:text-faint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               ></textarea>
             </div>
@@ -333,6 +334,18 @@ const withMax = (text: string) => text.replace('{max}', String(attachmentMaxMb))
   {/* Scroll-reveal island (Vite-bundled; runs client-side, progressive enhancement). */}
   <script>
     import '../../components/islands/reveal.ts';
+  </script>
+  {/* Coming from the homepage sketch: the business name is in the URL fragment
+      (never sent to a server). It starts the message, then leaves the address. */}
+  <script>
+    import { nameFromFragment } from '../../data/sketch';
+    const name = nameFromFragment(window.location.hash);
+    const message = document.querySelector<HTMLTextAreaElement>('#message');
+    if (name && message) {
+      if (!message.value)
+        message.value = `${(message.dataset.fromSketch ?? '').replace('{name}', () => name)}\n\n`;
+      history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    }
   </script>
   {/*
     Progressive enhancement only: without this script (no JS, or it fails to

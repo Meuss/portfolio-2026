@@ -47,7 +47,9 @@ const t = useTranslations(lang);
 <script>
   const bar = document.querySelector<HTMLElement>('[data-contact-bar]');
   // While any of these is on screen the bar would only repeat or cover it.
-  const blockers = document.querySelectorAll('main h1, main .btn-primary, body > footer');
+  const blockers = document.querySelectorAll(
+    'main h1, main .btn-primary, [data-sketch-form], body > footer',
+  );
   if (bar && blockers.length) {
     const onScreen = new Set<Element>();
     const observer = new IntersectionObserver((entries) => {

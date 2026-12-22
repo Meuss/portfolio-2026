@@ -48,6 +48,11 @@ export const ui: Record<Lang, Record<string, string>> = {
     'hero.ctaSecondary': 'See examples',
     'hero.availability': 'Available for a few projects',
     'hero.based': 'Bulle, Switzerland · FR / EN',
+    'hero.sketchCaption': 'Your website here',
+    'hero.sketchLabel': 'And yours? Type your business name.',
+    'hero.sketchPlaceholder': 'Your business',
+    'hero.sketchSubmit': 'Let’s talk',
+    'hero.sketchNote': 'Just a sketch: the real one is designed for you.',
     'hero.wallPause': 'Pause',
     'hero.wallPlay': 'Play',
 
@@ -206,6 +211,8 @@ export const ui: Record<Lang, Record<string, string>> = {
     'contactForm.emailPlaceholder': 'you@example.com',
     'contactForm.messageLabel': 'Message',
     'contactForm.messagePlaceholder': 'Tell me about your project…',
+    // {name} is the business name typed into the homepage sketch.
+    'contactForm.messageFromSketch': 'Hello, I’d like to talk about a website for {name}.',
     'contactForm.honeypotLabel': 'Leave this field empty',
     'contactForm.attachmentToggle': 'Add an attachment?',
     'contactForm.attachmentLabel': 'Attachment (optional)',
@@ -321,6 +328,11 @@ export const ui: Record<Lang, Record<string, string>> = {
     'hero.ctaSecondary': 'Voir des exemples',
     'hero.availability': 'Disponible pour des projets',
     'hero.based': 'Bulle, Suisse romande · FR / EN',
+    'hero.sketchCaption': 'Votre site ici',
+    'hero.sketchLabel': 'Et le vôtre ? Tapez le nom de votre entreprise.',
+    'hero.sketchPlaceholder': 'Votre entreprise',
+    'hero.sketchSubmit': 'En parler',
+    'hero.sketchNote': 'Juste une esquisse : le vrai est conçu pour vous.',
     'hero.wallPause': 'Pause',
     'hero.wallPlay': 'Lecture',
 
@@ -479,6 +491,8 @@ export const ui: Record<Lang, Record<string, string>> = {
     'contactForm.emailPlaceholder': 'vous@exemple.com',
     'contactForm.messageLabel': 'Message',
     'contactForm.messagePlaceholder': 'Parlez-moi de votre projet…',
+    // {name} is the business name typed into the homepage sketch.
+    'contactForm.messageFromSketch': 'Bonjour, j’aimerais parler d’un site pour {name}.',
     'contactForm.honeypotLabel': 'Laissez ce champ vide',
     'contactForm.attachmentToggle': 'Ajouter une pièce jointe ?',
     'contactForm.attachmentLabel': 'Pièce jointe (facultative)',

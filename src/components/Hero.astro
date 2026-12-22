@@ -3,7 +3,9 @@ import { Image } from 'astro:assets';
 import { getVisibleProjects } from '../data/projects';
 import type { Lang } from '../i18n/ui';
 import { localizedPath, useTranslations } from '../i18n/utils';
+import { NAME_MAX } from '../data/sketch';
 import Arrow from './icons/Arrow.astro';
+import SiteSketch from './SiteSketch.astro';
 
 interface Props {
   lang: Lang;
@@ -25,7 +27,7 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
 <section class="hero relative overflow-hidden border-b border-line bg-paper" data-hero>
   {/* Effect slot (islands/fx): the hero background draws in here. */}
   <div class="fx-layer" data-fx-slot="heroBackground" aria-hidden="true"></div>
-  <div class="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-14 px-6 pb-16 pt-20 md:px-10 md:pt-28 lg:min-h-[min(52rem,calc(100svh-4.5rem))] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:py-24">
+  <div class="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 px-6 pb-16 pt-14 md:px-10 md:pt-28 lg:min-h-[min(52rem,calc(100svh-4.5rem))] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:py-24">
     <div class="relative z-10">
       <h1 class="hero-name font-display text-ink" data-fx-slot="heroName">
         {t('hero.title')}
@@ -48,7 +50,8 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
         </a>
       </div>
 
-      <ul class="mt-14 flex flex-col gap-3 border-t border-line pt-7 font-mono text-caption uppercase text-muted sm:flex-row sm:flex-wrap sm:gap-x-10">
+      {/* On phones it comes after the sketch, which then shows on the first screen. */}
+      <ul class="mt-10 max-lg:hidden flex flex-col gap-3 border-t border-line pt-6 font-mono text-caption uppercase text-muted sm:flex-row sm:flex-wrap sm:gap-x-10">
         <li class="flex items-center gap-2.5 text-ink">
           <span aria-hidden="true" class="status-dot"></span>
           {t('hero.availability')}
@@ -58,42 +61,100 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
     </div>
 
     {shots.length > 0 && (
-      <div class="wall-wrap relative hidden min-w-0 lg:block" data-wall data-fx-slot="heroWall">
-        <div class="wall" aria-hidden="true">
-          {columns.map((col, c) => (
-            <div class:list={['wall-col', c === 1 && 'wall-col--down']}>
-              {/* Rendered twice so the loop is seamless. */}
-              {[0, 1].map((copy) => (
-                <div class="wall-track">
-                  {col.map((p, i) => (
-                    <figure class="wall-shot">
-                      <Image
-                        src={p.data.image!}
-                        alt=""
-                        widths={[360, 560, 720]}
-                        sizes="15rem"
-                        loading="lazy"
-                        class="block aspect-[16/10] h-auto w-full object-cover object-top"
-                      />
-                      <figcaption>{p.data.title}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              ))}
-            </div>
-          ))}
+      <div class="min-w-0" data-fx-slot="heroSketch">
+        <div class="wall-wrap relative hidden min-w-0 lg:block" data-wall data-fx-slot="heroWall">
+          <div class="wall" aria-hidden="true">
+            {columns.map((col, c) => (
+              <div class:list={['wall-col', c === 1 && 'wall-col--down']}>
+                {/* Rendered twice so the loop is seamless. */}
+                {[0, 1].map((copy) => (
+                  <div class="wall-track">
+                    {col.map((p, i) => (
+                      <figure class="wall-shot">
+                        <Image
+                          src={p.data.image!}
+                          alt=""
+                          widths={[360, 560, 720]}
+                          sizes="15rem"
+                          loading="lazy"
+                          class="block aspect-[16/10] h-auto w-full object-cover object-top"
+                        />
+                        <figcaption>{p.data.title}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <button
+            type="button"
+            class="wall-toggle"
+            data-wall-toggle
+            hidden
+            data-label-pause={t('hero.wallPause')}
+            data-label-play={t('hero.wallPlay')}
+            aria-pressed="false"
+          >
+            {t('hero.wallPause')}
+          </button>
+          {/* The deck's first card (wall-swap.ts deals it in); without the deck it stays out. */}
+          <figure class="wall-shot" data-deck-sketch aria-hidden="true" hidden>
+            <SiteSketch lang={lang} />
+            <figcaption>{t('hero.sketchCaption')}</figcaption>
+          </figure>
         </div>
-        <button
-          type="button"
-          class="wall-toggle"
-          data-wall-toggle
-          hidden
-          data-label-pause={t('hero.wallPause')}
-          data-label-play={t('hero.wallPlay')}
-          aria-pressed="false"
-        >
-          {t('hero.wallPause')}
-        </button>
+
+        {/* Phones and tablets: the same card, still, on top of two real sites. */}
+        <div class="stack" data-sketch-stack aria-hidden="true">
+          {shots
+            .slice(0, 2)
+            .reverse()
+            .map((p) => (
+              <div class="wall-shot stack-back">
+                <Image
+                  src={p.data.image!}
+                  alt=""
+                  widths={[360, 560, 720]}
+                  sizes="(min-width: 640px) 28rem, 85vw"
+                  loading="lazy"
+                  class="block aspect-[16/10] h-auto w-full object-cover object-top"
+                />
+              </div>
+            ))}
+          <figure class="wall-shot stack-front">
+            <SiteSketch lang={lang} />
+            <figcaption>{t('hero.sketchCaption')}</figcaption>
+          </figure>
+        </div>
+
+        {/* Needs JS, which hands the name to the contact page (site-sketch.ts). */}
+        <form class="sketch-form" action={contactHref} data-sketch-form>
+          <label for="sketch-name">{t('hero.sketchLabel')}</label>
+          <div class="sketch-field">
+            <input
+              type="text"
+              id="sketch-name"
+              maxlength={NAME_MAX}
+              autocomplete="organization"
+              enterkeyhint="go"
+              spellcheck="false"
+              placeholder={t('hero.sketchPlaceholder')}
+            />
+            <button type="submit" class="btn-secondary">
+              {t('hero.sketchSubmit')}
+              <Arrow />
+            </button>
+          </div>
+          <p>{t('hero.sketchNote')}</p>
+        </form>
+        <ul class="mt-10 lg:hidden flex flex-col gap-3 border-t border-line pt-6 font-mono text-caption uppercase text-muted sm:flex-row sm:flex-wrap sm:gap-x-10">
+          <li class="flex items-center gap-2.5 text-ink">
+            <span aria-hidden="true" class="status-dot"></span>
+            {t('hero.availability')}
+          </li>
+          <li>{t('hero.based')}</li>
+        </ul>
       </div>
     )}
   </div>
@@ -182,7 +243,7 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
 
   /* --- The wall of work -------------------------------------------------- */
   .wall-wrap {
-    --wall-h: 34rem;
+    --wall-h: 27rem;
   }
   .wall {
     display: grid;
@@ -224,6 +285,85 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  /* --- "Votre site ici": the phone stack and the name field ---------------- */
+  .stack {
+    display: grid;
+    max-width: 28rem;
+    padding-top: 2.25rem;
+  }
+  @media (width >= 64rem) {
+    .stack {
+      display: none;
+    }
+    .wall-wrap ~ .sketch-form {
+      margin-top: 2.75rem;
+    }
+  }
+  .stack > * {
+    grid-area: 1 / 1;
+  }
+  .stack-back {
+    align-self: start;
+    transform: translateY(-2.25rem) scale(0.88);
+    opacity: 0.45;
+  }
+  .stack-back + .stack-back {
+    transform: translateY(-1.1rem) scale(0.94);
+    opacity: 0.75;
+  }
+  .stack-front {
+    position: relative;
+    box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.8);
+  }
+  .sketch-form {
+    display: none;
+    max-width: 28rem;
+    margin-top: 1.75rem;
+  }
+  :global(html.js) .sketch-form {
+    display: block;
+  }
+  .sketch-form label {
+    display: block;
+    font-weight: 700;
+  }
+  .sketch-field {
+    display: flex;
+    margin-top: 0.75rem;
+  }
+  .sketch-field input {
+    min-width: 0;
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line);
+    border-right: 0;
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+    background: var(--color-surface);
+    /* 16px at least: iOS zooms into smaller fields. */
+    font-size: max(1rem, var(--text-body));
+    color: var(--color-ink);
+  }
+  .sketch-field input::placeholder {
+    color: var(--color-faint);
+    opacity: 1;
+  }
+  .sketch-field button {
+    flex: none;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    border-color: var(--color-muted);
+    background: var(--color-paper);
+    cursor: pointer;
+  }
+  .sketch-field :focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+  .sketch-form p {
+    margin-top: 0.75rem;
+    font-size: var(--text-small);
+    color: var(--color-muted);
   }
 
   .wall-toggle {

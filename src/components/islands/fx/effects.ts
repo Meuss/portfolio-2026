@@ -53,6 +53,7 @@ export const effects = {
       skew: 0,
       radius: 10,
       delay: 2750,
+      sketchDelay: 7800,
       speed: 1.05,
       bounce: 0,
       parallax: 0.6,
@@ -62,6 +63,11 @@ export const effects = {
       pause: 1,
       drag: 1,
     },
+  },
+  // The "Votre site ici" card, in the deck and on phones, and its name field.
+  heroSketch: {
+    load: () => import('./site-sketch'),
+    params: { type: 70, rest: 1700, burst: 620 },
   },
   howTimeline: {
     load: () => import('./timeline-fill'),

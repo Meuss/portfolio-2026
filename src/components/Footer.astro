@@ -73,8 +73,8 @@ const privacyHref = localizedPath(lang, '/privacy');
         variant !== 'fine-print' && 'border-t border-line pt-6',
       ]}
     >
-      <div class="flex flex-col gap-4">
-        <Logo lang={lang} class="text-ink [--logo-size:1.75rem]" />
+      <div class="flex max-w-full flex-col gap-4">
+        <Logo lang={lang} class="flex-wrap text-ink [--logo-size:1.75rem]" />
         {/* On phones the privacy link takes its own line (no separator dot). */}
         <p>
           © {year} Thomas Miller<span class="max-sm:hidden"> · </span>

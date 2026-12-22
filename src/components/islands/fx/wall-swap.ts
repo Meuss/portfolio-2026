@@ -11,6 +11,11 @@
  * card can be grabbed mid-step, and a card still dropping away can be caught,
  * which puts it back in front.
  *
+ * The "Votre site ici" sketch (`[data-deck-sketch]`, drawn by site-sketch.ts) is
+ * dealt in as the first card. It stays in front longer (`sketchDelay`), the deck
+ * fires `deck:sketch` each time it gets there, and `sketch:hold` brings it to
+ * the front and keeps it there.
+ *
  * Desktop (≥1024px) only; below that the wall is not shown at all. Autoplay
  * pauses on hover (`pause`), off-screen and in hidden tabs. Reduced motion: a
  * still deck, no autoplay, no parallax. The deck is aria-hidden like the wall
@@ -35,6 +40,8 @@ export const mount: FxMount = (host, params) => {
   let deck: HTMLElement | null = null;
   let order: HTMLElement[] = [];
   let timer = 0;
+  const sketch = host.querySelector<HTMLElement>('[data-deck-sketch]');
+  let held = false;
   let dragging = false;
   let hovered = false;
   let visible = true;
@@ -147,6 +154,21 @@ export const mount: FxMount = (host, params) => {
     await glide(card, slot(backSlot()), { duration: ms(750), easing: stepEase() });
   };
 
+  const announce = () => {
+    // From the slot's wrapper, where site-sketch listens.
+    if (order[0] === sketch) host.dispatchEvent(new CustomEvent('deck:sketch', { bubbles: true }));
+  };
+
+  /** Someone is typing their name: their card comes to the front and stays. */
+  const hold = () => {
+    held = true;
+    if (!deck || !sketch || dragging || (order[0] === sketch && !leaving.has(sketch))) return;
+    leaving.delete(sketch);
+    sketch.classList.remove('is-leaving');
+    order = [sketch, ...order.filter((c) => c !== sketch)];
+    stepDeck(false);
+  };
+
   /** Send the front card to the back; the rest step forward right away. */
   const swap = async (dir = { x: 0, y: 1 }) => {
     if (order.length < 2) return;
@@ -154,17 +176,21 @@ export const mount: FxMount = (host, params) => {
     order = [...rest, front];
     const trip = leave(front, dir);
     stepDeck(true);
+    announce();
     await trip;
   };
 
   const schedule = () => {
     clearTimeout(timer);
     if (reduce || !deck || !(p.autoplay ?? 1)) return;
-    timer = window.setTimeout(async () => {
-      const paused = (p.pause ?? 1) && hovered;
-      if (!paused && visible && !document.hidden && !dragging) await swap();
-      schedule();
-    }, p.delay ?? 3250);
+    timer = window.setTimeout(
+      async () => {
+        const paused = (p.pause ?? 1) && hovered;
+        if (!paused && !held && visible && !document.hidden && !dragging) await swap();
+        schedule();
+      },
+      (order[0] === sketch && p.sketchDelay) || (p.delay ?? 3250),
+    );
   };
 
   // --- Parallax: the whole deck tilts toward the pointer --------------------
@@ -222,7 +248,7 @@ export const mount: FxMount = (host, params) => {
     const front = order[0];
     front.classList.remove('is-dragging');
     const dist = Math.hypot(delta.x, delta.y);
-    if (dist > 70) {
+    if (dist > 70 && !held) {
       // Keep travelling the way it was thrown.
       void swap({ x: delta.x / dist, y: delta.y / dist });
     } else {
@@ -270,6 +296,12 @@ export const mount: FxMount = (host, params) => {
       });
       return card;
     });
+    if (sketch) {
+      // The card itself, not a copy: site-sketch keeps drawing on it.
+      sketch.hidden = false;
+      sketch.classList.add('fx-swap-card');
+      order.unshift(sketch);
+    }
     // Back cards first so the front one paints on top.
     [...order].reverse().forEach((c) => deck!.append(c));
     applyLook();
@@ -283,6 +315,7 @@ export const mount: FxMount = (host, params) => {
     stage.addEventListener('pointermove', onDrag);
     stage.addEventListener('pointerup', onUp);
     stage.addEventListener('pointercancel', onUp);
+    announce();
     schedule();
   };
 
@@ -293,6 +326,12 @@ export const mount: FxMount = (host, params) => {
     order.forEach((card) => card.getAnimations().forEach((a) => a.cancel()));
     leaving.clear();
     dragging = false;
+    if (sketch) {
+      sketch.hidden = true;
+      sketch.removeAttribute('style');
+      sketch.classList.remove('fx-swap-card', 'is-front', 'is-leaving', 'is-dragging');
+      host.append(sketch);
+    }
     stage?.remove();
     stage = null;
     deck = null;
@@ -328,6 +367,8 @@ export const mount: FxMount = (host, params) => {
   host.addEventListener('pointerenter', onEnter);
   host.addEventListener('pointerleave', onLeave);
   host.addEventListener('pointermove', onMove, { passive: true });
+  // Fired on the wrapper around the deck and the name field.
+  (host.closest('[data-fx-slot~="heroSketch"]') ?? host).addEventListener('sketch:hold', hold);
   desktop.addEventListener('change', onMedia);
   onMedia();
 };

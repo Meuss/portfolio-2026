@@ -16,12 +16,12 @@
 }
 /* Front card sits left and is lowered by half the deck's rise, so the fanned
    deck stays centred in the wall's box. Its width leaves room for the fan but
-   never drops below 70%: a long deck spills into the page margin instead. */
+   never drops below 78%: a long deck spills into the page margin instead. */
 .fx-swap-card {
   position: absolute;
   left: 0;
   top: calc(50% + var(--fx-swap-lift, 45px));
-  width: calc(100% - min(var(--fx-swap-inset, 108px), 30%));
+  width: calc(100% - min(var(--fx-swap-inset, 108px), 22%));
   margin: 0;
   transform-origin: 50% 100%;
   will-change: transform, opacity;
