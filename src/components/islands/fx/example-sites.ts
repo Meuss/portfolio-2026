@@ -5,9 +5,8 @@
  *
  * Params: `rest` ms an example stays; `burst` ms of the pixel change.
  *
- * In the deck (wall-swap) they run while the card is in front; on phones they
- * run once, while on screen, and stop on the last. Reduced motion: the first
- * example, still.
+ * They run while the card is in front of its deck (wall-swap, or stack-swap on
+ * phones and tablets). Reduced motion: the first example, still.
  */
 import { prefersReducedMotion, type FxMount } from './types';
 
@@ -91,22 +90,13 @@ export const mount: FxMount = (host, params) => {
     }, params.rest ?? 2600);
   };
 
-  // The deck says when the card is in front (it may have been dealt already).
-  const deckCard = host.querySelector<HTMLElement>('[data-deck-examples]');
-  const inFront = () => Boolean(deckCard?.classList.contains('is-front'));
+  // Each deck says when the card gets to the front (it may be there already);
+  // only one of them is shown at a time.
+  const stack = host.querySelector<HTMLElement>('[data-examples-stack]');
+  const inFront = () =>
+    cards.some(({ el }) => el.offsetParent && el.closest('.is-front')) &&
+    // The phone deck stops off-screen, and the examples with it.
+    (!stack?.offsetParent || stack.classList.contains('is-running'));
   host.addEventListener('deck:examples', () => run(inFront));
   run(inFront);
-
-  const stack = host.querySelector<HTMLElement>('[data-examples-stack]');
-  if (!stack) return;
-  let onScreen = false;
-  new IntersectionObserver(
-    ([entry]) => {
-      // Not shown at all beside the deck, whose timer it must leave alone.
-      if (!stack.offsetParent) return;
-      onScreen = entry.isIntersecting;
-      run(() => onScreen && current < count - 1);
-    },
-    { threshold: 0.5 },
-  ).observe(stack);
 };

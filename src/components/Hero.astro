@@ -109,30 +109,33 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
           </figure>
         </div>
 
-        {/* Phones and tablets: the same card, still, on top of two real sites. */}
-        <div class="stack" data-examples-stack aria-hidden="true">
-          {shots
-            .slice(0, 2)
-            .reverse()
-            .map((p) => (
-              <div class="wall-shot stack-back">
-                <Image
-                  src={p.data.image!}
-                  alt=""
-                  widths={[360, 560, 720]}
-                  sizes="(min-width: 640px) 28rem, 85vw"
-                  loading="lazy"
-                  class="block aspect-[16/10] h-auto w-full object-cover object-top"
-                />
-              </div>
-            ))}
-          <figure class="wall-shot is-example stack-front">
+        {/* Phones and tablets: a flat deck of the same cards (stack-swap.ts). Without JS, three of them, still. */}
+        <div class="stack" data-examples-stack data-fx-slot="heroStack" aria-hidden="true">
+          <figure
+            class="wall-shot is-example is-front"
+            data-stack-card
+            data-stack-examples
+            data-depth="0"
+          >
             <ExampleSites lang={lang} id="stack" />
             <figcaption>
               <span data-example-caption>{t('hero.exampleCaption')}</span>
               <b>{t('hero.exampleTag')}</b>
             </figcaption>
           </figure>
+          {shots.map((p, i) => (
+            <figure class="wall-shot" data-stack-card data-depth={i < 2 ? i + 1 : undefined}>
+              <Image
+                src={p.data.image!}
+                alt=""
+                widths={[360, 560, 720]}
+                sizes="(min-width: 640px) 28rem, 85vw"
+                loading="lazy"
+                class="block aspect-[16/10] h-auto w-full object-cover object-top"
+              />
+              <figcaption>{p.data.title[lang]}</figcaption>
+            </figure>
+          ))}
         </div>
 
         <ul class="mt-10 lg:hidden flex flex-col gap-3 border-t border-line pt-6 font-mono text-caption uppercase text-muted sm:flex-row sm:flex-wrap sm:gap-x-10">
@@ -291,6 +294,8 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
   .is-example figcaption b {
     flex: none;
     padding: 0.1rem 0.45rem;
+    /* Its padding must not make this card taller than the others in the deck. */
+    margin-block: -0.1rem;
     border-radius: var(--radius-sm);
     background: var(--color-accent-ink);
     color: var(--color-accent);
@@ -315,18 +320,44 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
   .stack > * {
     grid-area: 1 / 1;
   }
-  .stack-back {
-    align-self: start;
-    transform: translateY(-2.25rem) scale(0.88);
-    opacity: 0.45;
+  /* Places in the deck, 0 in front; the cards without one wait their turn. */
+  .stack > :not([data-depth]) {
+    display: none;
   }
-  .stack-back + .stack-back {
-    transform: translateY(-1.1rem) scale(0.94);
-    opacity: 0.75;
-  }
-  .stack-front {
+  .stack > * {
     position: relative;
+    transform-origin: top;
+    transition:
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.5s ease-out;
+  }
+  .stack > [data-depth='0'] {
+    z-index: 4;
     box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.8);
+  }
+  .stack > [data-depth='1'] {
+    z-index: 3;
+    opacity: 0.75;
+    transform: translateY(-0.7rem) scale(0.94);
+  }
+  .stack > [data-depth='2'] {
+    z-index: 2;
+    opacity: 0.45;
+    transform: translateY(-1.4rem) scale(0.88);
+  }
+  .stack > [data-depth='3'] {
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(-2rem) scale(0.82);
+  }
+  /* The front card drops away (as long as LEAVE in stack-swap.ts). */
+  .stack > :global(.is-leaving) {
+    z-index: 5;
+    opacity: 0;
+    transform: translateY(45%) rotate(-2deg);
+    transition:
+      transform 0.55s cubic-bezier(0.55, 0, 1, 0.45),
+      opacity 0.4s ease-in 0.12s;
   }
   .wall-toggle {
     position: absolute;
