@@ -65,8 +65,7 @@ export const ui: Record<Lang, Record<string, string>> = {
 
     // --- Homepage: selected work ---
     'work.heading': 'Sites for small businesses',
-    'work.intro':
-      'Every business has its own character. Its customers still need to find it on Google.',
+    'work.wallHeading': 'I’ve worked on hundreds of websites. Yours is missing.',
     'work.viewAll': 'All projects',
 
     // --- Shared: project card ---
@@ -387,8 +386,7 @@ export const ui: Record<Lang, Record<string, string>> = {
 
     // --- Homepage: selected work ---
     'work.heading': 'Des sites pour de petites entreprises',
-    'work.intro':
-      'Chaque entreprise a son caractère. Encore faut-il que ses clients la trouvent sur Google.',
+    'work.wallHeading': 'J’ai travaillé sur des centaines de sites. Il manque le vôtre.',
     'work.viewAll': 'Tous les projets',
 
     // --- Shared: project card ---

@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+import { getVisibleProjects } from '../data/projects';
+import type { Lang } from '../i18n/ui';
+import { localizedPath, useTranslations } from '../i18n/utils';
+import Arrow from './icons/Arrow.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getVisibleProjects();
+const shots = projects.flatMap(({ id, data }) => (data.image ? [{ id, image: data.image }] : []));
+
+/** Places on a grid centred on 0, the middle ones first: they get the first projects. */
+const grid = (columns: number, rows: number) =>
+  Array.from({ length: columns * rows }, (_, i) => ({
+    x: (i % columns) - (columns - 1) / 2,
+    y: Math.floor(i / columns) - (rows - 1) / 2,
+  })).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
+const wide = grid(4, 4);
+const narrow = grid(2, 6);
+const tiles = shots.slice(0, wide.length).map((shot, i) => ({
+  ...shot,
+  style: {
+    '--wx': wide[i].x,
+    '--wy': wide[i].y,
+    '--nx': narrow[i]?.x,
+    '--ny': narrow[i]?.y,
+    '--z': 40 + ((i * 67) % 130),
+  },
+  // The four in the middle fly past the visitor; the others stay around the edge.
+  middle: i < 4,
+  narrowHidden: i >= narrow.length,
+}));
+---
+
+{/* A wall of real screenshots that opens as you scroll, around an empty place in the middle. Drawn open
+    here (--open: 1), as it stays without JS or with reduced motion; islands/fx/project-wall.ts closes it
+    and opens it with the scroll. */}
+<section class="wall-section border-b border-line bg-paper" data-fx-slot="projectWall">
+  <div class="stage">
+    <div class="tiles" aria-hidden="true">
+      {tiles.map(({ image, style, middle, narrowHidden }) => (
+        <div
+          class:list={[
+            'tile',
+            {
+              'is-middle': middle,
+              'narrow-hidden': narrowHidden,
+            },
+          ]}
+          style={style}
+        >
+          <Image
+            src={image}
+            alt=""
+            widths={[360, 540, 800]}
+            sizes="(width >= 64rem) 28vw, 56vw"
+            loading="lazy"
+          />
+        </div>
+      ))}
+    </div>
+    <div class="middle">
+      <h2 class="font-display text-display text-ink">{t('work.wallHeading')}</h2>
+      <a href={localizedPath(lang, '/work')} class="btn-primary group mt-9">
+        {t('work.viewAll')}
+        <Arrow class="transition-transform duration-200 group-hover:translate-x-0.5" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wall-section {
+    --open: 1; /* 0: a closed wall, 1: open around the middle */
+    --enter: 1; /* 0: tipped back, below the screen; 1: upright */
+    position: relative;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    min-height: 34rem;
+    overflow: hidden;
+    container-type: size;
+  }
+  /* The scroll the opening takes. In the CSS, not in the effect, so the page
+     keeps its height when the effect loads. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .wall-section {
+      height: 260svh;
+    }
+  }
+  .tiles,
+  .middle {
+    grid-area: 1 / 1;
+  }
+  .tiles {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+  }
+  .tile {
+    --gap: 0.6rem;
+    --x: var(--nx);
+    --y: var(--ny);
+    /* Never too small to fill the screen's height. */
+    --w: max(56cqw, 27cqh);
+    --push-x: 2cqw;
+    --push-y: 9cqh;
+    position: relative;
+    grid-area: 1 / 1;
+    width: var(--w);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    transform: rotateX(calc((1 - var(--enter)) * 38deg))
+      translate3d(
+        calc(var(--x) * (var(--w) + var(--gap)) + sign(var(--x)) * var(--open) * var(--push-x)),
+        calc(
+          var(--y) * (var(--w) * 0.625 + var(--gap)) + sign(var(--y)) * var(--open) *
+            var(--push-y) + (1 - var(--enter)) * 12cqh
+        ),
+        calc(var(--open) * var(--z) * 1px - (1 - var(--enter)) * 420px)
+      );
+  }
+  /* The ones that stay go quiet behind the headline. */
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-paper);
+    opacity: calc(0.45 * var(--open));
+  }
+  .is-middle {
+    --push-x: 42cqw;
+    --push-y: 24cqh;
+    --z: 560 !important;
+    z-index: 1;
+    opacity: calc(1 - clamp(0, (var(--open) - 0.45) * 3, 1));
+  }
+  .is-middle::after {
+    content: none;
+  }
+  .tile :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  @media (width < 64rem) {
+    .narrow-hidden {
+      display: none;
+    }
+  }
+  @media (width >= 64rem) {
+    .tile {
+      --gap: 1.1rem;
+      --x: var(--wx);
+      --y: var(--wy);
+      --w: max(27cqw, 41cqh);
+      --push-x: 1cqw;
+      --push-y: 5cqh;
+    }
+    .is-middle {
+      --push-x: 34cqw;
+      --push-y: 26cqh;
+    }
+  }
+  .middle {
+    position: relative;
+    z-index: 2;
+    max-width: min(50rem, 100cqw - 3rem);
+    text-align: center;
+    opacity: clamp(0, (var(--open) - 0.35) * 2.2, 1);
+    transform: scale(calc(0.86 + 0.14 * var(--open)));
+  }
+  .middle:focus-within {
+    opacity: 1;
+  }
+  .middle h2 {
+    /* A sentence: a step under the display size, like the hero's. */
+    font-size: clamp(2.3rem, 1.5rem + 3.2vw, 4.25rem);
+    line-height: 1;
+    text-wrap: balance;
+  }
+  /* The ground behind the words, so nothing competes with them. */
+  .middle::before {
+    content: '';
+    position: absolute;
+    inset: -7rem -9rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, var(--color-paper) 45%, transparent);
+  }
+</style>

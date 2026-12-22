@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import ServiceBlocks from '../../components/ServiceBlocks.astro';
-import SelectedWork from '../../components/SelectedWork.astro';
+import ProjectWall from '../../components/ProjectWall.astro';
 import Approach from '../../components/Approach.astro';
 import HowItWorks from '../../components/HowItWorks.astro';
 import { languages, type Lang } from '../../i18n/ui';
@@ -18,7 +18,7 @@ const t = useTranslations(lang);
 
 <BaseLayout title={t('home.title')} description={t('home.description')} lang={lang}>
   <Hero lang={lang} />
-  <SelectedWork lang={lang} />
+  <ProjectWall lang={lang} />
   <ServiceBlocks lang={lang} />
   <Approach lang={lang} />
   <HowItWorks lang={lang} />

@@ -42,6 +42,11 @@ export const effects = {
     load: () => import('./button-star'),
     params: { orbit: 3, intensity: 0.7, hover: 1 },
   },
+  // The homepage's wall of projects opens with the scroll.
+  projectWall: {
+    load: () => import('./project-wall'),
+    params: { hold: 0.1, end: 0.8, smooth: 11 },
+  },
   featuredMedia: tilt,
   workMedia: tilt,
   // Pixels ripple in when the teaser scrolls into view; the pointer only swells them.
