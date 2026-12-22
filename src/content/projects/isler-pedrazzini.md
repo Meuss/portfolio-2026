@@ -12,5 +12,5 @@ image: '../../assets/projects/isler-pedrazzini.jpg'
 imageMobile: '../../assets/projects/isler-pedrazzini-mobile.jpg'
 link: 'https://www.islerpedrazzini.ch/'
 featured: false
-order: 12
+order: 14
 ---

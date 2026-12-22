@@ -12,5 +12,5 @@ image: '../../assets/projects/dietschweiler-stiftung.jpg'
 imageMobile: '../../assets/projects/dietschweiler-stiftung-mobile.jpg'
 link: 'https://dietschweiler-stiftung.ch/'
 featured: false
-order: 14
+order: 16
 ---

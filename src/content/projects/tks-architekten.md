@@ -12,5 +12,5 @@ image: '../../assets/projects/tks-architekten.jpg'
 imageMobile: '../../assets/projects/tks-architekten-mobile.jpg'
 link: 'https://tksarchitekten.ch/'
 featured: false
-order: 9
+order: 11
 ---

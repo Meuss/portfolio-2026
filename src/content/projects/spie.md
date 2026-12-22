@@ -12,5 +12,5 @@ image: '../../assets/projects/spie.jpg'
 imageMobile: '../../assets/projects/spie-mobile.jpg'
 link: 'https://www.spie.ch/fr/'
 featured: false
-order: 11
+order: 13
 ---

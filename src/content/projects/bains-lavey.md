@@ -12,5 +12,5 @@ image: '../../assets/projects/bains-lavey.jpg'
 imageMobile: '../../assets/projects/bains-lavey-mobile.jpg'
 link: 'https://www.bains-lavey.ch/'
 featured: false
-order: 8
+order: 10
 ---
