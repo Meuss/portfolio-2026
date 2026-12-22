@@ -143,7 +143,7 @@ Density is generous and editorial: a centered 72rem column, wide vertical
 rhythm, sections divided by full-width hairlines, lists divided by hairlines
 instead of boxed into cards; the services alone are set as tiles on `surface`
 plates. Effects stay alive against that restraint as a
-stated exception: a field of neutral letters glitching behind the hero, a heading
+stated exception: a heading
 that scrambles into place through orange stand-ins, screenshots dealt and
 re-shuffled as a deck, a badge that swings on its strap, a 404 that fuzzes under
 the pointer. Each page gets its own effects rather than one global trick. Effects are welcome and
@@ -652,7 +652,6 @@ it is the only place they are set.
 
 | Slot              | Where                           | Effect                                                                                                                                                                                                                                                             | Settings                                                                                                                                                                                                        |
 | ----------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `heroBackground`  | Home hero                       | Letter glitch (a grid of mono characters in dark tones, a few re-rolling with a brief ink flash, dimmed behind the copy)                                                                                                                                           | intensity 0.5, speed 0.05, cell 31px, orange 0                                                                                                                                                                  |
 | `heroName`        | Home hero                       | Scramble (letters flicker through orange stand-ins, then lock)                                                                                                                                                                                                     | speed 1.8                                                                                                                                                                                                       |
 | `heroWall`        | Home hero, from 1024px          | Card swap (the wall of screenshots becomes a 3D deck whose front card drops to the back); not shown below 1024px                                                                                                                                                   | card offset 48px right, 19px up, 157px back; radius 10px; a swap every 2750ms (the sketch card stays 7800ms) at speed 1.05; parallax 0.6; dim 0.7; autoplay, pause on hover, draggable; no skew, bounce, spread |
 | `heroSketch`      | Home hero                       | Site sketch (the "Votre site ici" card types names and follows the visitor's; pixel burst on a change of trade)                                                                                                                                                    | 70ms a letter, a name rests 1700ms, burst 620ms                                                                                                                                                                 |
@@ -673,10 +672,7 @@ scramble stand-ins, the cursor's glow trail, the button comet, the tilt glare, t
 the service tiles' rim glow, particles and click wave; their spotlight is
 neutral (an `ink` light at 8% at most). The approach light's lean only moves
 the static top light, neutral with a trace of orange.
-The hero background stays neutral: characters in dark tones between the ground
-and `muted`, with ink flashes, capped by the vignette so they stay faint where the
-copy sits; its orange setting (the share of flashes that
-turn orange) is 0. The lanyard is a steel (`muted`) clip with orange stitching.
+The hero has no background effect: the sketch card is its one moving thing. The lanyard is a steel (`muted`) clip with orange stitching.
 The teaser's pixel card is neutral too (`line`, `faint` and `muted` pixels) with
 orange as a 15% minority; it ripples out from the centre when the card
 scrolls into view (on every device, and again each time the card returns
@@ -693,7 +689,9 @@ Tried and dropped (don't re-add without asking). None of these is in the code
 any more. The ones marked \* can be recovered from git history (commit
 `3a7bd7f` still has them), the ones marked † from commit `ed92b43`:
 
-- Hero background: _Blinds_, _Fibers_; _Light shafts_†, _ASCII field_† and
+- Hero background: _Letter glitch_ (a grid of mono characters in dark tones;
+  removed 2026-12-22 so the "Votre site ici" card stands alone; still in commit
+  `54f4471`); _Blinds_, _Fibers_; _Light shafts_†, _ASCII field_† and
   _Lightfall_† (three WebGL shader grounds tinted from `muted` with a trace of
   orange, and the small WebGL helper they shared).
 - Hero name: _Split-flap_; _Decode_\* (an orange caret block ran through the
@@ -735,7 +733,7 @@ is fine-pointer only.
 - **Do** gate every animation behind `prefers-reduced-motion: no-preference`
   with an intentional still alternative, give long-running content motion a
   pause control, and stop loops when off-screen or the tab is hidden.
-- **Do** tint every effect from the palette through tokens: orange for small interaction moments; neutral tones, with orange as a trace or a small minority at most, for the hero background and the teaser's pixel card.
+- **Do** tint every effect from the palette through tokens: orange for small interaction moments; neutral tones, with orange as a small minority at most, for the teaser's pixel card.
 - **Do** keep content in the HTML and visible without JS; effects decorate it
   (`aria-hidden` layers, a CSS failsafe for anything hidden before it animates).
 - **Do** ship every visitor-facing string in both EN and FR (binding product

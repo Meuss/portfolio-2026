@@ -40,10 +40,6 @@ export const effects = {
     load: () => import('./text-fuzzy'),
     params: { intensity: 0.18, hover: 0.5, range: 30 },
   },
-  heroBackground: {
-    load: () => import('./bg-glitch'),
-    params: { intensity: 0.5, speed: 0.05, cell: 31, accent: 0 },
-  },
   heroWall: {
     load: () => import('./wall-swap'),
     params: {
