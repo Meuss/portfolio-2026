@@ -20,6 +20,20 @@ const tilt: Fx = { load: () => import('./media-tilt'), params: { angle: 8, glare
 
 export const effects = {
   heroName: { load: () => import('./name-scramble'), params: { speed: 1.8 } },
+  // The real mountain, above the cards.
+  heroMoleson: {
+    load: () => import('./hero-moleson'),
+    params: {
+      scale: 2.4,
+      x: 0.47,
+      top: 0.155,
+      above: 112,
+      stretch: 1.2,
+      rise: 2.4,
+      shift: 170,
+      sway: 45,
+    },
+  },
   cursor: {
     load: () => import('./cursor-glow'),
     params: { intensity: 0.25, trail: 0.4, accent: 0.1 },

@@ -23,7 +23,11 @@ const shots = (await getVisibleProjects()).filter((p) => p.data.image && !p.data
 const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i % 2 === 1)];
 ---
 
-<section class="hero relative overflow-hidden border-b border-line bg-paper" data-hero>
+<section
+  class="hero relative overflow-hidden border-b border-line bg-paper"
+  data-hero
+  data-fx-slot="heroMoleson"
+>
   <div class="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 px-6 pb-16 pt-14 md:px-10 md:pt-28 lg:min-h-[min(52rem,calc(100svh-4.5rem))] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:py-24">
     <div class="relative z-10">
       <h1 class="hero-name font-display text-ink" data-fx-slot="heroName">
@@ -269,6 +273,10 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
     display: grid;
     max-width: 28rem;
     padding-top: 2.25rem;
+  }
+  /* Room for the mountain that stands above it (fx/hero-moleson.ts). */
+  :global(html.js) .stack {
+    margin-top: 8rem;
   }
   @media (width >= 64rem) {
     .stack {

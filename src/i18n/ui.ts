@@ -25,6 +25,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'contactBar.write': 'Write to me',
     'footer.website': 'Websites',
     'footer.privacy': 'Privacy & legal notice',
+    'footer.relief': 'Relief: © swisstopo',
 
     // --- Homepage: page meta ---
     'home.title': 'Web developer in Bulle, Switzerland — Thomas Miller',
@@ -34,7 +35,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     // --- Share images (public/og/<lang>-<page>.png, drawn by brand/build_og.py) ---
     // A short promise per page, not its title. {headline} in og.imageAlt is the page's headline.
     // Home and about show no headline (the logo, and the logo with the portrait): their alt is their own.
-    'og.home.imageAlt': 'Logo of Thomas Miller, web developer in Bulle',
+    'og.home.imageAlt': 'Logo of Thomas Miller, web developer in Bulle, above Le Moléson',
     'og.about.imageAlt': 'Logo and portrait of Thomas Miller, web developer in Bulle',
     'og.work.headline': 'Latest projects',
     'og.contact.headline': 'Let’s talk about your project',
@@ -345,6 +346,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'contactBar.write': 'M’écrire',
     'footer.website': 'Création de site internet',
     'footer.privacy': 'Confidentialité et mentions légales',
+    'footer.relief': 'Relief : © swisstopo',
 
     // --- Homepage: page meta ---
     'home.title': 'Création de site internet à Bulle — Thomas Miller',
@@ -354,7 +356,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     // --- Share images (public/og/<lang>-<page>.png, drawn by brand/build_og.py) ---
     // A short promise per page, not its title. {headline} in og.imageAlt is the page's headline.
     // Home and about show no headline (the logo, and the logo with the portrait): their alt is their own.
-    'og.home.imageAlt': 'Logo de Thomas Miller, développeur web à Bulle',
+    'og.home.imageAlt': 'Logo de Thomas Miller, développeur web à Bulle, au-dessus du Moléson',
     'og.about.imageAlt': 'Logo et portrait de Thomas Miller, développeur web à Bulle',
     'og.work.headline': 'Derniers projets',
     'og.contact.headline': 'Parlons de votre projet',

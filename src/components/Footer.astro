@@ -27,6 +27,8 @@ const t = useTranslations(lang);
 const year = new Date().getFullYear();
 const contactHref = localizedPath(lang, '/contact');
 const privacyHref = localizedPath(lang, '/privacy');
+// The mountain in the homepage's hero is drawn from swisstopo's heights: they ask for the credit.
+const showsRelief = Astro.url.pathname === localizedPath(lang, '/');
 const websiteHref = localizedPath(lang, '/site-internet');
 ---
 
@@ -92,6 +94,12 @@ const websiteHref = localizedPath(lang, '/site-internet');
           >
             {t('footer.privacy')}
           </a>
+          {showsRelief && (
+            <>
+              <span class="max-sm:hidden"> · </span>
+              <span class="max-sm:mt-1 max-sm:block">{t('footer.relief')}</span>
+            </>
+          )}
         </p>
       </div>
       <LanguageSwitcher lang={lang} label={t('lang.switcherFooter')} />
