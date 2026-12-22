@@ -1,7 +1,7 @@
 /**
- * Example sites: the hero's "Votre site ici" card goes through its drawn
- * homepages and internal tool (ExampleSites.astro), caption included, each change covered by a burst of pixels in
- * the next one's colours.
+ * Example sites: the hero's "Votre site ici" card goes through its two
+ * homepages and internal tool (ExampleSites.astro), caption included, each change
+ * covered by a burst of pixels in the next one's colours.
  *
  * Params: `rest` ms an example stays; `burst` ms of the pixel change.
  *
@@ -18,8 +18,11 @@ export const mount: FxMount = (host, params) => {
   // The same card twice: in the deck and on phones, only one of them shown.
   const cards = [...host.querySelectorAll<HTMLElement>('[data-examples]')].map((el) => ({
     el,
-    sites: [...el.querySelectorAll<HTMLElement>('[data-example]')],
-    caption: el.closest('figure')?.querySelector('figcaption'),
+    // In the order of their numbers: website, tool, website.
+    sites: [...el.querySelectorAll<HTMLElement>('[data-example]')].sort(
+      (a, b) => Number(a.dataset.example) - Number(b.dataset.example),
+    ),
+    caption: el.closest('figure')?.querySelector('[data-example-caption]'),
     canvas: el.querySelector<HTMLCanvasElement>('[data-examples-pixels]'),
   }));
   if (!cards.length || prefersReducedMotion()) return;

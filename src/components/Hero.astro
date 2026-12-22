@@ -100,9 +100,12 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
             {t('hero.wallPause')}
           </button>
           {/* The deck's first card (wall-swap.ts deals it in); without the deck it stays out. */}
-          <figure class="wall-shot" data-deck-examples aria-hidden="true" hidden>
+          <figure class="wall-shot is-example" data-deck-examples aria-hidden="true" hidden>
             <ExampleSites lang={lang} id="deck" />
-            <figcaption>{t('hero.exampleCaption')}</figcaption>
+            <figcaption>
+              <span data-example-caption>{t('hero.exampleCaption')}</span>
+              <b>{t('hero.exampleTag')}</b>
+            </figcaption>
           </figure>
         </div>
 
@@ -123,9 +126,12 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
                 />
               </div>
             ))}
-          <figure class="wall-shot stack-front">
+          <figure class="wall-shot is-example stack-front">
             <ExampleSites lang={lang} id="stack" />
-            <figcaption>{t('hero.exampleCaption')}</figcaption>
+            <figcaption>
+              <span data-example-caption>{t('hero.exampleCaption')}</span>
+              <b>{t('hero.exampleTag')}</b>
+            </figcaption>
           </figure>
         </div>
 
@@ -266,6 +272,29 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  /* The examples are not projects: an orange frame and label, where the real
+     sites have a grey one. */
+  .wall-shot.is-example {
+    border-color: var(--color-accent);
+  }
+  .is-example figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .is-example figcaption b {
+    flex: none;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-ink);
+    color: var(--color-accent);
+    font-weight: inherit;
   }
 
   /* --- "Votre site ici": the phone stack ------------------------------- */

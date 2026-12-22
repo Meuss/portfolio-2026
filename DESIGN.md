@@ -582,19 +582,23 @@ original Wall of Work runs instead.
 
 ### Signature: "Votre site ici" (hero)
 
-The first card of the deck is not a screenshot but a drawn homepage
-(`ExampleSites.astro`, `islands/fx/example-sites.ts`) captioned "Votre site ici".
-It goes through four: a bakery (loaf and baguettes on a dawn sun), a company's own
-invoicing tool (sidebar, the month's total, a list; captioned "Votre outil interne
-ici", to show that made-to-measure software is on offer too), a garage (a
-red car on a road under the Prealps) and a restaurant (a fondue by a window on a
-winter night). Each is one SVG with its own illustration, headline, type and
-colours, so they read as four different clients. They change through a 620ms burst
-of 24 × 15 pixels, always whole. There is nothing to type: a field for the
-visitor's own business name was tried and dropped.
+The first card of the deck is not a project but an example (`ExampleSites.astro`,
+`islands/fx/example-sites.ts`) captioned "Votre site ici". It goes through three, never
+more: a restaurant (lemons and an olive branch in the midday sun), a company's own
+invoicing tool (captioned "Votre outil interne ici", to show that made-to-measure
+software is on offer too) and a chalet in the snow at dusk. The two pictures are
+rendered by `scripts/example-scenes.cpp` (own 3D scenes, no stock photos; the JPEGs in
+`src/assets/examples/` are committed); the tool and all the text are SVG. They change
+through a 620ms burst of 24 × 15 pixels, always whole. There is nothing to type: a field
+for the visitor's own business name was tried and dropped.
 
-Their colours belong to the drawn sites, like the colours in a screenshot, and
-are the one place outside the palette (so is Georgia, on two of them). Below
+An example must never pass for a real project: it has a browser bar, an orange frame and
+an orange caption with an "Exemple" tag, where the real sites have a grey hairline and a
+dark caption.
+
+Their colours belong to the example sites, like the colours in a screenshot, and are the
+one place outside the palette (so are their two headline faces, Gloock and Instrument
+Serif Italic). Below
 1024px there is no deck: the card lies on two real screenshots that peek out
 above it, and goes through its examples once. Reduced motion and no JS: the first
 example, still (without JS, not in the wall). The card is `aria-hidden`.
@@ -652,7 +656,7 @@ it is the only place they are set.
 | `heroName`        | Home hero                       | Scramble (letters flicker through orange stand-ins, then lock)                                                                                                                                                                                                     | speed 1.8                                                                                                                                                                                                         |
 | `heroMoleson`     | Home hero                       | Le Moléson above the cards: the real relief (swisstopo heights) as contour lines lit from the left, orange skyline on the summit; it draws itself once from the valley up, and the pointer lights the rock in orange                                               | 2.4× the cards' width, stretched 1.2× upward, arrival 2.4s, viewpoint shift 170m with the pointer, 45m drift (mouse devices only)                                                                                 |
 | `heroWall`        | Home hero, from 1024px          | Card swap (the wall of screenshots becomes a 3D deck whose front card drops to the back); not shown below 1024px                                                                                                                                                   | card offset 48px right, 19px up, 157px back; radius 10px; a swap every 2750ms (the example card stays 10400ms) at speed 1.05; parallax 0.6; dim 0.7; autoplay, pause on hover, draggable; no skew, bounce, spread |
-| `heroExamples`    | Home hero                       | Example sites (the "Votre site ici" card goes through three drawn homepages and an internal tool; pixel burst between them)                                                                                                                                        | an example stays 2600ms, burst 620ms                                                                                                                                                                              |
+| `heroExamples`    | Home hero                       | Example sites (the "Votre site ici" card goes through two homepages and an internal tool; pixel burst between them)                                                                                                                                                | an example stays 2600ms, burst 620ms                                                                                                                                                                              |
 | `cursor`          | Every page                      | Glow trail                                                                                                                                                                                                                                                         | intensity 0.25, trail 0.4, orange 0.1                                                                                                                                                                             |
 | `primaryButton`   | Hero, footer, contact form, 404 | Star border, lit on hover and keyboard focus only                                                                                                                                                                                                                  | orbit 3s, intensity 0.7                                                                                                                                                                                           |
 | `approachHeading` | Home, approach                  | Scroll reveal (words go from dim and blurred to full with the scroll, the line straightens)                                                                                                                                                                        | base opacity 0.1, blur 4px, rotation 3°, scrubbed from 0.9 to 0.7 of the viewport height                                                                                                                          |

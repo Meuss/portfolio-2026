@@ -1,4 +1,9 @@
 ---
+import { getImage } from 'astro:assets';
+import '@fontsource/gloock/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import chaletPicture from '../assets/examples/chalet.jpg';
+import tablePicture from '../assets/examples/table.jpg';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
 
@@ -12,197 +17,163 @@ const { lang, id } = Astro.props;
 
 const copy = {
   en: {
-    nav: ['About', 'Gallery', 'Contact'],
-    bakery: [
-      'Your bakery',
-      'your-bakery.ch',
-      'Good bread,',
-      'every morning.',
-      'Baked here since 4 am.',
-      'Order',
+    nav: ['Menu', 'Our story', 'Contact'],
+    restaurant: [
+      'Your restaurant',
+      'your-restaurant.ch',
+      'Lunch,',
+      'in the sun.',
+      'Market cooking, south-facing terrace.',
+      'Book a table',
     ],
     tool: {
       address: 'app.your-company.ch',
-      brand: 'Your company',
-      menu: ['Dashboard', 'Clients', 'Quotes', 'Invoices', 'Planning'],
       title: 'Invoices',
       add: '+ New invoice',
       total: 'Paid this month',
+      week: 'This week',
+      days: ['M', 'T', 'W', 'T', 'F'],
       rows: [
         ['Corner Café', '1’280.–', 'Paid'],
         ['North Studio', '3’450.–', 'Sent'],
         ['Laura M.', '620.–', 'Paid'],
       ],
     },
-    garage: [
-      'Your garage',
-      'your-garage.ch',
-      'Back on',
-      'the road.',
-      'Service, tyres, repairs.',
-      'Book a slot',
-    ],
-    restaurant: [
-      'Your restaurant',
-      'your-restaurant.ch',
-      'Fondue',
-      'tonight?',
-      'The table is set.',
-      'Book a table',
+    chaletNav: ['Rooms', 'The area', 'Contact'],
+    chalet: [
+      'Your chalet',
+      'your-chalet.ch',
+      'It’s snowing.',
+      'Stay.',
+      'Four rooms at the foot of the slopes.',
+      'See the rooms',
     ],
   },
   fr: {
-    nav: ['À propos', 'Galerie', 'Contact'],
-    bakery: [
-      'Votre boulangerie',
-      'votre-boulangerie.ch',
-      'Du bon pain,',
-      'chaque matin.',
-      'Au four depuis 4 heures.',
-      'Commander',
+    nav: ['La carte', 'La maison', 'Contact'],
+    restaurant: [
+      'Votre restaurant',
+      'votre-restaurant.ch',
+      'Midi,',
+      'au soleil.',
+      'Cuisine du marché, terrasse plein sud.',
+      'Réserver une table',
     ],
     tool: {
       address: 'app.votre-entreprise.ch',
-      brand: 'Votre entreprise',
-      menu: ['Tableau de bord', 'Clients', 'Devis', 'Factures', 'Planning'],
       title: 'Factures',
       add: '+ Nouvelle facture',
       total: 'Encaissé ce mois',
+      week: 'Cette semaine',
+      days: ['L', 'M', 'M', 'J', 'V'],
       rows: [
         ['Café du Coin', '1’280.–', 'Payée'],
         ['Atelier Nord', '3’450.–', 'Envoyée'],
         ['Laura M.', '620.–', 'Payée'],
       ],
     },
-    garage: [
-      'Votre garage',
-      'votre-garage.ch',
-      'Et ça',
-      'repart.',
-      'Service, pneus, réparations.',
-      'Prendre rendez-vous',
-    ],
-    restaurant: [
-      'Votre restaurant',
-      'votre-restaurant.ch',
-      'Ce soir,',
-      'fondue ?',
-      'La table est mise.',
-      'Réserver',
+    chaletNav: ['Les chambres', 'La région', 'Contact'],
+    chalet: [
+      'Votre chalet',
+      'votre-chalet.ch',
+      'Il neige.',
+      'Restez.',
+      'Quatre chambres au pied des pistes.',
+      'Voir les chambres',
     ],
   },
 }[lang];
-const [navA, navB, navC] = copy.nav;
 const { tool } = copy;
 const t = useTranslations(lang);
 const siteCaption = t('hero.exampleCaption');
+const [table, chalet] = await Promise.all(
+  [tablePicture, chaletPicture].map((src) =>
+    getImage({ src, width: 1200, format: 'webp', quality: 80 }),
+  ),
+);
+/** The two websites: a full-width picture with the text on its left. */
+const sites = [
+  { key: 'restaurant', text: copy.restaurant, nav: copy.nav, picture: table.src },
+  { key: 'chalet', text: copy.chalet, nav: copy.chaletNav, picture: chalet.src },
+] as const;
+const bars = [34, 42, 38, 51, 46, 58, 49, 63, 57, 70, 66, 88];
+/** The week's jobs: day, from, to, colour. */
+const jobs = [
+  [0, 0, 44, '#0f7a5a'],
+  [0, 52, 78, '#ffd9a8'],
+  [1, 18, 96, '#d9f36e'],
+  [2, 0, 30, '#ffd9a8'],
+  [2, 38, 104, '#0f7a5a'],
+  [3, 24, 62, '#c9e6dc'],
+  [4, 0, 56, '#d9f36e'],
+  [4, 64, 104, '#c9e6dc'],
+] as const;
 ---
 
-{/* Three drawn homepages and an internal tool, for businesses that could be the visitor's. Decorative:
-    the parent is aria-hidden. The first shows without JS; islands/fx/
-    example-sites.ts goes through them. */}
+{/* Two homepages and an internal tool, for businesses that could be the visitor's. Decorative: the parent
+    is aria-hidden. The first shows without JS; islands/fx/example-sites.ts goes through them. The
+    pictures are rendered by scripts/example-scenes.cpp. */}
 <div class="examples" data-examples>
-  <div
-    class="example is-on"
-    data-example
-    data-pixels="#f8ead3 #e58a3c #4a2412"
-    data-caption={siteCaption}
-  >
-    <div class="example-bar">
-      <i></i>
-      <i></i>
-      <i></i>
-      <span>{copy.bakery[1]}</span>
-    </div>
-    <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id={`${id}-crust`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#eba552"></stop>
-          <stop offset=".55" stop-color="#c9742b"></stop>
-          <stop offset="1" stop-color="#8f4517"></stop>
-        </linearGradient>
-        <linearGradient id={`${id}-dawn`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f6b45f"></stop>
-          <stop offset="1" stop-color="#ee8a4a"></stop>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="440" fill="#f8ead3"></rect>
-      <circle cx="600" cy="236" r="176" fill={`url(#${id}-dawn)`}></circle>
-      {/* baguettes, leaning behind the loaf */}
-      {[
-        [522, 214, -24],
-        [690, 206, 22],
-      ].map(([x, y, r]) => (
-        <g transform={`translate(${x} ${y}) rotate(${r})`}>
-          <rect x="-25" y="-150" width="50" height="300" rx="25" fill={`url(#${id}-crust)`} />
-          {[-104, -58, -12, 34].map((s) => (
-            <path
-              d={`M-15 ${s + 20}C-9 ${s - 2} 7 ${s - 9} 16 ${s - 8}C12 ${s + 12} -1 ${s + 23} -15 ${s + 20}Z`}
-              fill="#fbdca6"
-            />
-          ))}
+  {sites.map(({ key, text, nav, picture }, i) => (
+    <div
+      class:list={['example', key, { 'is-on': i === 0 }]}
+      data-example={i * 2}
+      data-pixels={i === 0 ? '#a8401c #f2c14b #fff3df' : '#2c3260 #ffc873 #8d86bd'}
+      data-caption={siteCaption}
+    >
+      <div class="example-bar">
+        <i />
+        <i />
+        <i />
+        <span>{text[1]}</span>
+      </div>
+      <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={`${id}-${key}`}>
+            <stop offset="0" stop-color={i === 0 ? '#4a1405' : '#0d1030'} stop-opacity=".62" />
+            <stop offset=".62" stop-color={i === 0 ? '#4a1405' : '#0d1030'} stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <image href={picture} width="800" height="440" preserveAspectRatio="xMidYMid slice" />
+        <rect width="800" height="440" fill={`url(#${id}-${key})`} />
+        <g fill="#fff6e8">
+          <text x="40" y="48" class="face logo">
+            {text[0]}
+          </text>
+          <text class="nav" x="760" y="46" text-anchor="end">
+            {nav[0]}
+            <tspan dx="22">{nav[1]}</tspan>
+            <tspan dx="22">{nav[2]}</tspan>
+          </text>
+          <text class="face title" x="38" y={i === 0 ? 196 : 180}>
+            {text[2]}
+            <tspan x="38" dy=".98em">
+              {text[3]}
+            </tspan>
+          </text>
+          <text x="41" y="312" class="sub">
+            {text[4]}
+          </text>
         </g>
-      ))}
-      {/* the loaf */}
-      <path
-        d="M456 332C452 246 520 196 604 196S758 246 754 332C753 354 736 364 712 364H498C474 364 457 354 456 332Z"
-        fill={`url(#${id}-crust)`}
-      ></path>
-      <path
-        d="M482 296C492 246 540 216 600 214"
-        fill="none"
-        stroke="#f7c67f"
-        stroke-width="7"
-        stroke-linecap="round"
-        opacity=".7"
-      ></path>
-      <g fill="#fbe2b4">
-        <path d="M536 318C530 278 548 246 578 232C586 266 572 304 536 318Z"></path>
-        <path d="M596 322C584 280 594 246 620 228C638 262 632 302 596 322Z"></path>
-        <path d="M660 320C642 284 646 254 666 236C690 264 692 300 660 320Z"></path>
-      </g>
-      <g fill="#fff6e2" opacity=".85">
-        <circle cx="508" cy="314" r="3"></circle>
-        <circle cx="524" cy="262" r="2.5"></circle>
-        <circle cx="640" cy="216" r="2.5"></circle>
-        <circle cx="718" cy="292" r="3"></circle>
-        <circle cx="704" cy="322" r="2"></circle>
-        <circle cx="578" cy="346" r="2.5"></circle>
-        <circle cx="646" cy="344" r="3"></circle>
-      </g>
-      {/* board */}
-      <rect x="420" y="360" width="366" height="22" rx="11" fill="#6b3518"></rect>
-      <rect x="420" y="360" width="366" height="7" rx="3.5" fill="#8a4a25"></rect>
-      <g fill="#4a2412">
-        <text x="44" y="48" class="logo serif">
-          {copy.bakery[0]}
+        <rect
+          x="40"
+          y="338"
+          width="204"
+          height="50"
+          rx={i === 0 ? 25 : 3}
+          fill={i === 0 ? '#f6c945' : '#fff6e8'}
+        />
+        <text x="142" y="369" class="button" fill={i === 0 ? '#3d1406' : '#1b1f47'}>
+          {text[5]}
         </text>
-        <text class="nav" x="756" y="47" text-anchor="end">
-          {navA}
-          <tspan dx="24">{navB}</tspan>
-          <tspan dx="24">{navC}</tspan>
-        </text>
-        <text class="serif title" font-size="50" x="42" y="196">
-          {copy.bakery[2]}
-          <tspan x="42" dy="54">
-            {copy.bakery[3]}
-          </tspan>
-        </text>
-        <text x="44" y="292" class="sub">
-          {copy.bakery[4]}
-        </text>
-      </g>
-      <rect x="44" y="322" width="150" height="48" rx="24" fill="#4a2412"></rect>
-      <text x="119" y="352" class="button" fill="#fbe7c6">
-        {copy.bakery[5]}
-      </text>
-    </svg>
-  </div>
+      </svg>
+    </div>
+  ))}
 
   <div
     class="example"
-    data-example
-    data-pixels="#eef1f8 #2f5bea #131c36"
+    data-example={1}
+    data-pixels="#f3f4ee #0f7a5a #d9f36e"
     data-caption={t('hero.exampleToolCaption')}
   >
     <div class="example-bar">
@@ -213,360 +184,104 @@ const siteCaption = t('hero.exampleCaption');
     </div>
     <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id={`${id}-area`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity=".38"></stop>
-          <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
-        </linearGradient>
         <linearGradient id={`${id}-total`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#3f6df5"></stop>
-          <stop offset="1" stop-color="#2146c7"></stop>
+          <stop offset="0" stop-color="#11694f"></stop>
+          <stop offset="1" stop-color="#083a2c"></stop>
         </linearGradient>
+        <filter id={`${id}-shadow`} x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow
+            dx="0"
+            dy="5"
+            stdDeviation="8"
+            flood-color="#0b3528"
+            flood-opacity=".09"
+          ></feDropShadow>
+        </filter>
       </defs>
-      <rect width="800" height="440" fill="#eef1f8"></rect>
+      <rect width="800" height="440" fill="#f3f4ee"></rect>
       {/* sidebar */}
-      <rect width="206" height="440" fill="#131c36"></rect>
-      <rect x="22" y="26" width="26" height="26" rx="7" fill="#2f5bea"></rect>
-      <path
-        d="M29 39l5 5 8-10"
-        fill="none"
-        stroke="#fff"
-        stroke-width="3.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      ></path>
-      <text x="58" y="45" font-size="17" font-weight="700" fill="#fff">
-        {tool.brand}
-      </text>
-      <rect x="12" y="225" width="182" height="40" rx="9" fill="#2a3760"></rect>
-      {tool.menu.map((item, i) => (
-        <>
-          <rect
-            x="26"
-            y={98 + i * 47}
-            width="14"
-            height="14"
-            rx="4"
-            fill={i === 3 ? '#7fa0ff' : '#4a5880'}
-          />
-          <text
-            x="52"
-            y={111 + i * 47}
-            font-size="17"
-            font-weight={i === 3 ? 700 : 400}
-            fill={i === 3 ? '#fff' : '#aab5d3'}
-          >
-            {item}
-          </text>
-        </>
-      ))}
+      <rect width="68" height="440" fill="#083226"></rect>
+      <rect x="18" y="20" width="32" height="32" rx="10" fill="#d9f36e"></rect>
+      <path d="M27 36l5 5 9-10" class="line" stroke="#083226" stroke-width="3.5"></path>
+      <rect x="12" y="130" width="44" height="44" rx="13" fill="#fff" fill-opacity=".14"></rect>
+      <g class="line" stroke="#8fb5a7" stroke-width="2.4">
+        <path d="M25 100V92L34 84L43 92V100Z"></path>
+        <path
+          d="M26 141H42V163L38 160L34 163L30 160L26 163ZM30 147H38M30 153H38"
+          stroke="#fff"
+        ></path>
+        <path d="M25 203H43V219H25ZM25 208H43M30 200V204M38 200V204"></path>
+        <circle cx="34" cy="250" r="5"></circle>
+        <path d="M24 267C25 259 43 259 44 267"></path>
+      </g>
+      <circle cx="34" cy="406" r="16" fill="#f0b48a"></circle>
+      <path d="M22 416C25 407 43 407 46 416A16 16 0 0 1 22 416Z" fill="#7a3f22"></path>
+      <circle cx="34" cy="402" r="6.5" fill="#7a3f22"></circle>
       {/* header */}
-      <text x="232" y="59" font-size="34" class="title" fill="#131c36">
+      <text x="94" y="53" class="heading" fill="#0b2b21">
         {tool.title}
       </text>
-      <rect x="594" y="26" width="180" height="42" rx="9" fill="#131c36"></rect>
-      <text x="684" y="53" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">
+      <rect x="592" y="22" width="184" height="42" rx="21" fill="#d9f36e"></rect>
+      <text x="684" y="49" class="button small" fill="#0b2b21">
         {tool.add}
       </text>
       {/* the month so far */}
-      <rect x="232" y="88" width="542" height="146" rx="14" fill={`url(#${id}-total)`}></rect>
-      <path
-        d="M452 216C486 210 498 184 528 188S566 206 594 178S640 170 664 142S716 134 750 110V234H452Z"
-        fill={`url(#${id}-area)`}
-      ></path>
-      <path
-        d="M452 216C486 210 498 184 528 188S566 206 594 178S640 170 664 142S716 134 750 110"
-        fill="none"
-        stroke="#fff"
-        stroke-width="5"
-        stroke-linecap="round"
-      ></path>
-      <circle cx="750" cy="110" r="8" fill="#ffd166" stroke="#fff" stroke-width="4"></circle>
-      <text x="256" y="126" font-size="18" fill="#dbe4ff">
+      <rect x="92" y="82" width="410" height="196" rx="20" fill={`url(#${id}-total)`}></rect>
+      <text x="116" y="117" font-size="17" fill="#b9d8cc">
         {tool.total}
       </text>
-      <text x="254" y="184" font-size="50" class="title" fill="#fff">
+      <text x="114" y="164" class="amount" fill="#fff">
         18’420.–
       </text>
+      {bars.map((h, i) => (
+        <rect
+          x={116 + i * 31}
+          y={260 - h * 0.9}
+          width="20"
+          height={h * 0.9}
+          rx="6"
+          fill={i === bars.length - 1 ? '#d9f36e' : '#fff'}
+          fill-opacity={i === bars.length - 1 ? 1 : 0.1 + i * 0.022}
+        />
+      ))}
+      {/* the week */}
+      <g filter={`url(#${id}-shadow)`}>
+        <rect x="518" y="82" width="258" height="196" rx="20" fill="#fff"></rect>
+        <rect x="92" y="294" width="684" height="128" rx="20" fill="#fff"></rect>
+      </g>
+      <text x="538" y="114" font-size="17" font-weight="700" fill="#0b2b21">
+        {tool.week}
+      </text>
+      {tool.days.map((day, i) => (
+        <text x={557 + i * 45} y="140" font-size="14" text-anchor="middle" fill="#7c8f87">
+          {day}
+        </text>
+      ))}
+      {jobs.map(([day, from, to, fill]) => (
+        <rect x={538 + day * 45} y={152 + from} width="38" height={to - from} rx="8" fill={fill} />
+      ))}
       {/* the list */}
-      <rect x="232" y="250" width="542" height="172" rx="14" fill="#fff"></rect>
       {tool.rows.map(([name, amount, state], i) => (
         <>
-          {i > 0 && <path d={`M252 ${250 + i * 57}H754`} stroke="#e6eaf4" stroke-width="2" />}
-          <circle cx="270" cy={279 + i * 57} r="15" fill={['#ffd9b8', '#c9d7ff', '#c4eedb'][i]} />
-          <text
-            x="270"
-            y={285 + i * 57}
-            font-size="16"
-            font-weight="700"
-            text-anchor="middle"
-            fill="#131c36"
-          >
-            {name[0]}
-          </text>
-          <text x="298" y={285 + i * 57} font-size="18" font-weight="700" fill="#131c36">
-            {name}
-          </text>
-          <text x="548" y={285 + i * 57} font-size="18" text-anchor="end" fill="#4c587a">
-            {amount}
-          </text>
-          <rect
-            x="646"
-            y={264 + i * 57}
-            width="106"
-            height="30"
-            rx="15"
-            fill={i === 1 ? '#fff0cf' : '#d5f5e5'}
-          />
-          <text
-            x="699"
-            y={285 + i * 57}
-            font-size="16"
-            font-weight="700"
-            text-anchor="middle"
-            fill={i === 1 ? '#8a5a00' : '#0c6b45'}
-          >
-            {state}
-          </text>
+          {i > 0 && <path d={`M116 ${297 + i * 41}H752`} stroke="#edf0ea" stroke-width="1.5" />}
+          <circle cx="128" cy={318 + i * 41} r="13" fill={['#ffd9a8', '#c9e6dc', '#e4d8fb'][i]} />
+          <g font-size="17" fill="#0b2b21">
+            <text x="128" y={323.5 + i * 41} font-size="14" font-weight="700" text-anchor="middle">
+              {name[0]}
+            </text>
+            <text x="154" y={324 + i * 41} font-weight="700">
+              {name}
+            </text>
+            <text x="560" y={324 + i * 41} text-anchor="end" fill="#51645c">
+              {amount}
+            </text>
+            <circle cx="650" cy={318 + i * 41} r="5" fill={i === 1 ? '#f0a63a' : '#16a674'} />
+            <text x="664" y={324 + i * 41}>
+              {state}
+            </text>
+          </g>
         </>
       ))}
-    </svg>
-  </div>
-
-  <div
-    class="example"
-    data-example
-    data-pixels="#bfe3ee #e8432e #12343f"
-    data-caption={siteCaption}
-  >
-    <div class="example-bar">
-      <i></i>
-      <i></i>
-      <i></i>
-      <span>{copy.garage[1]}</span>
-    </div>
-    <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#a9d8e8"></stop>
-          <stop offset="1" stop-color="#eef6ee"></stop>
-        </linearGradient>
-        <linearGradient id={`${id}-paint`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f4583f"></stop>
-          <stop offset="1" stop-color="#cf2f1e"></stop>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="440" fill={`url(#${id}-sky)`}></rect>
-      <circle cx="668" cy="128" r="42" fill="#fff3c4"></circle>
-      {/* the Prealps */}
-      <path
-        d="M300 330L402 214L446 252L528 142L584 212L624 176L706 262L744 232L800 288V340H300Z"
-        fill="#7fb3c2"
-      ></path>
-      <path
-        d="M528 142L584 212L560 204L542 222L522 196L500 210L488 196Z M624 176L664 218L640 212L624 224L604 196Z M402 214L424 234L406 238L392 252L378 242Z"
-        fill="#fff"
-      ></path>
-      <path d="M0 338C120 292 220 306 330 318S560 270 800 312V360H0Z" fill="#5f9a5a"></path>
-      <path d="M0 350C180 322 380 334 520 328S720 318 800 330V370H0Z" fill="#487f49"></path>
-      <rect y="356" width="800" height="84" fill="#2b3a42"></rect>
-      <rect y="356" width="800" height="5" fill="#4a5c66"></rect>
-      <path d="M-20 412H820" stroke="#f3e9c8" stroke-width="6" stroke-dasharray="54 38"></path>
-      {/* the car */}
-      <ellipse cx="582" cy="392" rx="206" ry="10" fill="#141d22" opacity=".55"></ellipse>
-      <path
-        d="M392 346C386 304 404 288 448 282L486 232C498 216 512 208 534 208H620C642 208 656 216 668 230L706 278C748 282 768 300 770 332V350C770 360 764 366 754 366H408C398 366 393 360 392 346Z"
-        fill={`url(#${id}-paint)`}
-      ></path>
-      <path d="M396 318H769L770 332V340H392Z" fill="#fdf3df"></path>
-      <path
-        d="M502 276L526 240C531 233 537 229 547 229H574V276Z M588 229H616C630 229 640 233 648 243L674 276H588Z"
-        fill="#cdeaf2"
-      ></path>
-      <path
-        d="M520 276L546 229H558L532 276Z M612 276L632 233L641 238L622 276Z"
-        fill="#fff"
-        opacity=".6"
-      ></path>
-      <path
-        d="M581 226V350M500 286V338"
-        stroke="#9f2115"
-        stroke-width="2.5"
-        fill="none"
-        opacity=".6"
-      ></path>
-      <rect x="596" y="294" width="24" height="6" rx="3" fill="#fdf3df"></rect>
-      <path d="M530 208L536 190H620L628 208" fill="none" stroke="#12343f" stroke-width="5"></path>
-      <rect x="528" y="166" width="66" height="26" rx="5" fill="#b9722f"></rect>
-      <rect x="600" y="172" width="34" height="20" rx="4" fill="#e9b44c"></rect>
-      <path d="M548 166V192M574 166V192" stroke="#6f3f14" stroke-width="4"></path>
-      <circle cx="750" cy="308" r="13" fill="#fff6cf" stroke="#fdf3df" stroke-width="4"></circle>
-      <rect x="391" y="298" width="9" height="20" rx="4" fill="#ffb199"></rect>
-      <rect x="752" y="346" width="32" height="10" rx="5" fill="#dfe6e8"></rect>
-      <rect x="378" y="346" width="32" height="10" rx="5" fill="#dfe6e8"></rect>
-      {[466, 694].map((x) => (
-        <>
-          <path d={`M${x - 46} 366A46 46 0 0 1 ${x + 46} 366Z`} fill="#7d180f" />
-          <circle cx={x} cy="362" r="34" fill="#141d22" />
-          <circle cx={x} cy="362" r="19" fill="#e9eef0" />
-          <circle cx={x} cy="362" r="7" fill="#e8432e" />
-        </>
-      ))}
-      <g stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75">
-        <path d="M328 300H370M306 324H362M336 348H366"></path>
-      </g>
-      <g fill="#12343f">
-        <text x="44" y="48" class="logo">
-          {copy.garage[0]}
-        </text>
-        <text class="nav" x="756" y="47" text-anchor="end">
-          {navA}
-          <tspan dx="24">{navB}</tspan>
-          <tspan dx="24">{navC}</tspan>
-        </text>
-        <text class="title heavy" font-size="74" x="40" y="156">
-          {copy.garage[2]}
-          <tspan x="40" dy="70">
-            {copy.garage[3]}
-          </tspan>
-        </text>
-        <text x="44" y="262" class="sub">
-          {copy.garage[4]}
-        </text>
-      </g>
-      <rect x="44" y="284" width="206" height="46" rx="6" fill="#e8432e"></rect>
-      <text x="147" y="313" class="button" fill="#fff">
-        {copy.garage[5]}
-      </text>
-    </svg>
-  </div>
-
-  <div
-    class="example"
-    data-example
-    data-pixels="#17302b #f0b545 #f6ead0"
-    data-caption={siteCaption}
-  >
-    <div class="example-bar">
-      <i></i>
-      <i></i>
-      <i></i>
-      <span>{copy.restaurant[1]}</span>
-    </div>
-    <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id={`${id}-glow`}>
-          <stop offset="0" stop-color="#f6b94c" stop-opacity=".55"></stop>
-          <stop offset="1" stop-color="#f6b94c" stop-opacity="0"></stop>
-        </radialGradient>
-        <linearGradient id={`${id}-pot`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#d4552f"></stop>
-          <stop offset="1" stop-color="#8e2c17"></stop>
-        </linearGradient>
-        <clipPath id={`${id}-window`}>
-          <path d="M462 356V176A138 138 0 0 1 738 176V356Z"></path>
-        </clipPath>
-      </defs>
-      <rect width="800" height="440" fill="#17302b"></rect>
-      {/* the window: a winter night */}
-      <path d="M450 360V176A150 150 0 0 1 750 176V360Z" fill="#c99a4a"></path>
-      <g clip-path={`url(#${id}-window)`}>
-        <rect x="450" y="20" width="300" height="340" fill="#22406b"></rect>
-        <circle cx="668" cy="120" r="25" fill="#f8efcf"></circle>
-        <circle cx="657" cy="113" r="22" fill="#22406b"></circle>
-        <path d="M440 300L520 178L560 222L612 154L700 262L760 220V370H440Z" fill="#44659a"></path>
-        <path
-          d="M520 178L546 207L528 204L514 216L500 208Z M612 154L648 198L626 192L610 206L590 184Z"
-          fill="#fff"
-        ></path>
-        <path d="M440 306C520 270 600 296 760 280V370H440Z" fill="#e6edf5"></path>
-        <g fill="#fff">
-          <circle cx="500" cy="120" r="2.5"></circle>
-          <circle cx="548" cy="86" r="2"></circle>
-          <circle cx="590" cy="118" r="2.5"></circle>
-          <circle cx="626" cy="72" r="2"></circle>
-          <circle cx="716" cy="176" r="2.5"></circle>
-          <circle cx="484" cy="196" r="2"></circle>
-          <circle cx="574" cy="160" r="2"></circle>
-        </g>
-      </g>
-      <path d="M600 28V240" stroke="#c99a4a" stroke-width="7"></path>
-      <path d="M456 216H744" stroke="#c99a4a" stroke-width="7"></path>
-      <circle cx="600" cy="286" r="190" fill={`url(#${id}-glow)`}></circle>
-      {/* the table */}
-      <rect x="380" y="372" width="420" height="68" fill="#7a3b1d"></rect>
-      <rect x="380" y="372" width="420" height="9" fill="#a35830"></rect>
-      {/* rechaud and flame */}
-      <path
-        d="M538 340L526 374H674L662 340"
-        fill="none"
-        stroke="#0d1c19"
-        stroke-width="9"
-        stroke-linejoin="round"
-      ></path>
-      <path d="M600 338C616 352 614 370 600 370S584 352 600 338Z" fill="#f6b94c"></path>
-      <path d="M600 351C607 358 606 368 600 368S593 358 600 351Z" fill="#fff3c4"></path>
-      {/* the pot */}
-      <path d="M690 290H752C764 290 764 306 752 306H686Z" fill="#8e2c17"></path>
-      <path
-        d="M502 262H698C698 312 668 338 600 338S502 312 502 262Z"
-        fill={`url(#${id}-pot)`}
-      ></path>
-      <ellipse cx="600" cy="262" rx="102" ry="24" fill="#8e2c17"></ellipse>
-      <ellipse cx="600" cy="262" rx="90" ry="17" fill="#f9d36c"></ellipse>
-      <path
-        d="M516 270C518 296 530 296 531 276C536 280 538 312 546 312S553 284 560 280C540 280 526 276 516 270Z"
-        fill="#f9d36c"
-      ></path>
-      <ellipse cx="574" cy="258" rx="26" ry="4" fill="#fdeaa8"></ellipse>
-      {/* forks and bread */}
-      <path d="M622 262L700 158" stroke="#e9eef0" stroke-width="5" stroke-linecap="round"></path>
-      <path d="M690 171L716 136" stroke="#d4552f" stroke-width="11" stroke-linecap="round"></path>
-      <path d="M560 236L496 150" stroke="#e9eef0" stroke-width="5" stroke-linecap="round"></path>
-      <path d="M505 162L480 128" stroke="#f0b545" stroke-width="11" stroke-linecap="round"></path>
-      <path
-        d="M546 226L574 218L586 240L558 252Z"
-        fill="#e2a256"
-        stroke="#a9652a"
-        stroke-width="4"
-        stroke-linejoin="round"
-      ></path>
-      <path d="M558 252C558 262 566 262 566 249Z" fill="#f9d36c"></path>
-      {/* a glass of white */}
-      <path
-        d="M432 280H480C482 314 472 328 456 328S430 314 432 280Z"
-        fill="#dfeee8"
-        opacity=".5"
-      ></path>
-      <path d="M433 298H479C479 316 470 325 456 325S433 316 433 298Z" fill="#f2dd8c"></path>
-      <path
-        d="M456 328V368M438 371H474"
-        stroke="#dfeee8"
-        stroke-width="5"
-        stroke-linecap="round"
-        opacity=".8"
-      ></path>
-      <g fill="#f6ead0">
-        <text x="44" y="48" class="logo serif italic">
-          {copy.restaurant[0]}
-        </text>
-        <text class="serif italic title" font-size="76" x="40" y="190">
-          {copy.restaurant[2]}
-          <tspan x="40" dy="74">
-            {copy.restaurant[3]}
-          </tspan>
-        </text>
-        <text x="44" y="306" class="sub">
-          {copy.restaurant[4]}
-        </text>
-      </g>
-      <text class="nav" x="262" y="47" fill="#f6ead0">
-        {navA}
-        <tspan dx="22">{navB}</tspan>
-      </text>
-      <rect x="44" y="334" width="152" height="46" fill="#f0b545"></rect>
-      <text x="120" y="363" class="button" fill="#17302b">
-        {copy.restaurant[5]}
-      </text>
     </svg>
   </div>
   <canvas data-examples-pixels></canvas>
@@ -633,33 +348,55 @@ const siteCaption = t('hero.exampleCaption');
   text {
     font-family: var(--font-sans);
   }
-  .serif {
-    font-family: Georgia, 'Times New Roman', serif;
+  .restaurant .face {
+    font-family: 'Gloock', Georgia, serif;
   }
-  .italic {
+  .chalet .face {
+    font-family: 'Instrument Serif', Georgia, serif;
     font-style: italic;
   }
-  .title {
-    font-weight: 700;
+  .restaurant .title {
+    font-size: 72px;
+    letter-spacing: -0.02em;
+  }
+  .chalet .title {
+    font-size: 92px;
     letter-spacing: -0.03em;
   }
-  .heavy {
-    font-weight: 900;
-    letter-spacing: -0.045em;
+  .restaurant .logo {
+    font-size: 23px;
   }
-  .logo {
-    font-size: 21px;
-    font-weight: 700;
+  .chalet .logo {
+    font-size: 29px;
   }
   .nav {
     font-size: 15px;
+    font-weight: 500;
   }
   .sub {
-    font-size: 20px;
+    font-size: 18px;
   }
   .button {
     font-size: 18px;
     font-weight: 700;
     text-anchor: middle;
+  }
+  .button.small {
+    font-size: 16px;
+  }
+  .heading {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .amount {
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+  .line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 </style>
