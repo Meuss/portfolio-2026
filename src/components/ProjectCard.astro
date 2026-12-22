@@ -18,8 +18,8 @@ interface Props {
 
 const { project, lang, eager = false, fxSlot, columns = 2 } = Astro.props;
 const t = useTranslations(lang);
-const { title, context, kind, description, tech, image, imageMobile, link, status, nda } =
-  project.data;
+const { context, kind, description, tech, image, imageMobile, link, status, nda } = project.data;
+const title = project.data.title[lang];
 
 const hasLink = Boolean(link) && !nda;
 const displayLink = link ? new URL(link).hostname.replace(/^www\./, '') : undefined;

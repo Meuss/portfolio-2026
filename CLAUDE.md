@@ -38,7 +38,7 @@ Astro (`output: 'static'`) + Tailwind CSS v4 (via `@tailwindcss/vite`, no JS con
 
 ### Content (projects)
 
-- Projects are one Markdown file each in `src/content/projects/`, loaded as an Astro content collection defined in `src/content.config.ts`. The schema: `title` (string), `context`, localized `kind`/`description`, `tech[]`, optional `image`/`imageMobile`, optional `link`, `status` (`live`/`soon`), `featured`, `hidden`, `nda`, `order`. `hidden: true` keeps an entry in the repo but off the site entirely; load projects with `getVisibleProjects()` (`src/data/projects.ts`), not `getCollection('projects')`, so hidden ones never show.
+- Projects are one Markdown file each in `src/content/projects/`, loaded as an Astro content collection defined in `src/content.config.ts`. The schema: `title` (a string, or `{ en, fr }` for a descriptive name; always `{ en, fr }` once loaded), `context`, localized `kind`/`description`, `tech[]`, optional `image`/`imageMobile`, optional `link`, `status` (`live`/`soon`), `featured`, `hidden`, `nda`, `order`. `hidden: true` keeps an entry in the repo but off the site entirely; load projects with `getVisibleProjects()` (`src/data/projects.ts`), not `getCollection('projects')`, so hidden ones never show.
 - `/work` lists **all** projects sorted by `order` (ascending), filterable by `context` (`independent` / `macmac` / `marvelous`); the homepage `SelectedWork` shows `featured: true` projects as equal cards in three columns. Images are real screenshots in `src/assets/projects/` (`<slug>.jpg` 2000×1250 + optional `<slug>-mobile.jpg`). There are **no per-project detail pages by design** — don't add routes for them.
 - `nda: true` renders NDA framing instead of client specifics.
 

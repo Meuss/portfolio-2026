@@ -76,7 +76,7 @@ const columns = [shots.filter((_, i) => i % 2 === 0), shots.filter((_, i) => i %
                           loading="lazy"
                           class="block aspect-[16/10] h-auto w-full object-cover object-top"
                         />
-                        <figcaption>{p.data.title}</figcaption>
+                        <figcaption>{p.data.title[lang]}</figcaption>
                       </figure>
                     ))}
                   </div>

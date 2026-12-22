@@ -8,8 +8,11 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
-      // Client or project name — a proper noun, not translated.
-      title: z.string(),
+      // Client or project name: a proper noun, the same in both languages, or
+      // { en, fr } when it describes the thing (an internal tool with no name).
+      title: z
+        .union([z.string(), localized])
+        .transform((title) => (typeof title === 'string' ? { en: title, fr: title } : title)),
       // Who the work was done with: directly for the client, through the
       // macmac studio, or as part of the team at Marvelous Digital.
       context: z.enum(['independent', 'macmac', 'marvelous']),
