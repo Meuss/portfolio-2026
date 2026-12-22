@@ -18,8 +18,13 @@
  * Host: the wrapper of the tiles' `<ol>` and the "also" block. The rows
  * (`li.service`) are never moved: their opacity and movement belong to the
  * scroll reveal. Frames run only while something moves and the tiles are on
- * screen. Fine pointers that can hover only; on touch screens and under
- * reduced motion nothing mounts and the tiles stay as they are.
+ * screen. Under reduced motion nothing mounts and the tiles stay as they are.
+ *
+ * On touch screens the scroll is the pointer: the light sits on the middle of
+ * the screen and crosses each row of tiles from side to side as it scrolls by,
+ * back the other way in the next one. Each tile's rim lights up once, when it
+ * first shows, and a tap gives the press and the wave from the finger. When
+ * the page rests the light stays but the particles fade out, so no frames run.
  *
  * Params:
  * - `spotlight`: radius of the spotlight in px (the rim glow's is 0.75 of it).
@@ -60,6 +65,16 @@ interface Tile {
   drawn: boolean;
   particles: Particle[] | null;
   written: Record<string, string>;
+  /** Its own first wave of light, on touch screens. */
+  wave: Wave;
+}
+
+interface Wave {
+  x: number;
+  y: number;
+  t: number;
+  duration: number;
+  reach: number;
 }
 
 const make = (tag: string, className: string) => {
@@ -70,13 +85,17 @@ const make = (tag: string, className: string) => {
 
 export const mount: FxMount = (host, params) => {
   if (prefersReducedMotion()) return;
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const touch = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   const spotlight = Math.max(40, params.spotlight);
   const particles = clamp(Math.round(params.particles), 0, 120);
   host.style.setProperty('--fx-tiles-spot', `${spotlight}px`);
-  host.style.setProperty('--fx-tiles-ring', `${Math.round(spotlight * 0.75)}px`);
-  host.style.setProperty('--fx-tiles-glow', String(clamp(params.glow, 0, 1)));
+  // On touch screens the light runs through the middle of the tiles, so it needs
+  // more reach and strength to light their rims.
+  host.style.setProperty('--fx-tiles-ring', `${Math.round(spotlight * (touch ? 1.2 : 0.75))}px`);
+  host.style.setProperty('--fx-tiles-glow', String(touch ? 1 : clamp(params.glow, 0, 1)));
+
+  host.classList.toggle('fx-tiles-touch', touch);
 
   const tiles: Tile[] = [];
   for (const item of host.querySelectorAll<HTMLElement>('ol > li.service')) {
@@ -105,6 +124,7 @@ export const mount: FxMount = (host, params) => {
       drawn: false,
       particles: null,
       written: {},
+      wave: { x: 0, y: 0, t: -1, duration: 1.2, reach: 0 },
     });
   }
   if (!tiles.length) return;
@@ -117,7 +137,9 @@ export const mount: FxMount = (host, params) => {
 
   const pointer = { x: -1e5, y: -1e5, inside: false, down: -1 };
   const light = { x: -1e5, y: -1e5, near: 0, ready: false };
-  const wave = { x: 0, y: 0, t: -1, duration: 1.1, reach: 800 };
+  const wave: Wave = { x: 0, y: 0, t: -1, duration: 1.1, reach: 800 };
+  /** When the page last scrolled or was tapped (touch screens). */
+  let stirred = 0;
   let bounds: DOMRect | null = null;
   let dirty = true;
   let raf = 0;
@@ -187,7 +209,7 @@ export const mount: FxMount = (host, params) => {
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.clearRect(0, 0, tile.stars.width, tile.stars.height);
     if (tile.starLevel < 0.004 || particles === 0) return;
-    const reach = spotlight * 0.75;
+    const reach = spotlight * (touch ? 1.1 : 0.75);
     const [r, g, b] = starColor;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     for (const particle of seed(tile, rect)) {
@@ -227,12 +249,38 @@ export const mount: FxMount = (host, params) => {
       ) + 140;
   };
 
+  /** Moves a wave on; its radius and strength, or 0 when it is over. */
+  const run = (w: Wave, dt: number) => {
+    if (w.t < 0) return { radius: 0, alpha: 0 };
+    w.t += dt;
+    const progress = Math.min(1, w.t / w.duration);
+    if (progress >= 1) w.t = -1;
+    return {
+      radius: w.reach * (1 - Math.pow(1 - progress, 2.2)),
+      alpha: progress >= 1 ? 0 : Math.pow(1 - progress, 1.3),
+    };
+  };
+
+  /** Touch screens: puts the light where the scroll has brought it. */
+  const aim = () => {
+    const line = window.innerHeight * 0.5;
+    const row = tiles.filter(({ rect }) => rect && rect.top <= line && rect.bottom >= line);
+    pointer.inside = Boolean(bounds && line > bounds.top - 60 && line < bounds.bottom + 60);
+    pointer.y = line;
+    if (!row.length || !bounds) return;
+    const { top, height } = row[0].rect!;
+    const along = 0.08 + 0.84 * ((line - top) / height);
+    const back = tiles.indexOf(row[0]) % 2 === 1;
+    pointer.x = bounds.left + bounds.width * (back ? 1 - along : along);
+  };
+
   const frame = (now: number) => {
     raf = 0;
     // A frame's timestamp can precede the moment it was asked for: never step back.
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000) || 0);
     last = now;
     if (dirty) measure();
+    if (touch) aim();
     let busy = false;
 
     const margin = spotlight * 0.5;
@@ -250,7 +298,7 @@ export const mount: FxMount = (host, params) => {
       light.y = pointer.y;
       light.ready = true;
     }
-    const follow = 1 - Math.exp(-dt / 0.05);
+    const follow = 1 - Math.exp(-dt / (touch ? 0.14 : 0.05));
     light.x += (pointer.x - light.x) * follow;
     light.y += (pointer.y - light.y) * follow;
     const fade = 1 - Math.exp(-dt / (near > light.near ? 0.12 : 0.4));
@@ -259,18 +307,8 @@ export const mount: FxMount = (host, params) => {
     else busy = true;
     if (Math.abs(pointer.x - light.x) + Math.abs(pointer.y - light.y) > 0.3) busy = true;
 
-    let waveRadius = 0;
-    let waveAlpha = 0;
-    if (wave.t >= 0) {
-      wave.t += dt;
-      const progress = Math.min(1, wave.t / wave.duration);
-      waveRadius = wave.reach * (1 - Math.pow(1 - progress, 2.2));
-      waveAlpha = Math.pow(1 - progress, 1.3);
-      if (progress >= 1) {
-        wave.t = -1;
-        waveAlpha = 0;
-      } else busy = true;
-    }
+    const shared = run(wave, dt);
+    if (wave.t >= 0) busy = true;
 
     tiles.forEach((tile, index) => {
       const rect = tile.rect;
@@ -304,10 +342,15 @@ export const mount: FxMount = (host, params) => {
       write(tile, '--fx-tiles-y', `${ly.toFixed(1)}px`);
       write(tile, '--fx-tiles-near', light.near.toFixed(3));
       write(tile, '--fx-tiles-hot', tile.hot.toFixed(3));
-      write(tile, '--fx-tiles-wx', `${(wave.x - rect.left).toFixed(1)}px`);
-      write(tile, '--fx-tiles-wy', `${(wave.y - rect.top).toFixed(1)}px`);
-      write(tile, '--fx-tiles-wr', `${waveRadius.toFixed(1)}px`);
-      write(tile, '--fx-tiles-wa', waveAlpha.toFixed(3));
+      // A tile's own first wave starts at its top left corner.
+      const own = run(tile.wave, dt);
+      if (tile.wave.t >= 0) busy = true;
+      const first = own.alpha > shared.alpha;
+      const { radius, alpha } = first ? own : shared;
+      write(tile, '--fx-tiles-wx', `${(first ? 0 : wave.x - rect.left).toFixed(1)}px`);
+      write(tile, '--fx-tiles-wy', `${(first ? 0 : wave.y - rect.top).toFixed(1)}px`);
+      write(tile, '--fx-tiles-wr', `${radius.toFixed(1)}px`);
+      write(tile, '--fx-tiles-wa', alpha.toFixed(3));
       // Scaled only while away from rest, so text at rest is never transformed.
       const scale = tile.press === 1 ? '' : `scale(${tile.press.toFixed(4)})`;
       if (tile.written.scale !== scale) {
@@ -315,7 +358,8 @@ export const mount: FxMount = (host, params) => {
         for (const part of tile.parts) part.style.transform = scale;
       }
 
-      const starTarget = inside && particles > 0 ? 1 : 0;
+      const awake = !touch || now - stirred < 3500;
+      const starTarget = inside && particles > 0 && awake ? 1 : 0;
       tile.starLevel +=
         (starTarget - tile.starLevel) * (1 - Math.exp(-dt / (starTarget ? 0.3 : 0.5)));
       if (tile.starLevel < 0.004 && !starTarget) tile.starLevel = 0;
@@ -381,13 +425,26 @@ export const mount: FxMount = (host, params) => {
     if (tileIndex(event.target) < 0) return;
     if (dirty) measure();
     startWave(event.clientX, event.clientY, 1.1);
+    if (touch) {
+      // A tap: the press as a short give, never while a finger scrolls.
+      stirred = performance.now();
+      pointer.down = tileIndex(event.target);
+      window.setTimeout(release, 130);
+    }
     wake();
   });
   const moved = () => {
     dirty = true;
     wake();
   };
-  window.addEventListener('scroll', moved, { passive: true, capture: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      stirred = performance.now();
+      moved();
+    },
+    { passive: true, capture: true },
+  );
   window.addEventListener('resize', moved, { passive: true });
   new ResizeObserver(moved).observe(host);
 
@@ -402,7 +459,7 @@ export const mount: FxMount = (host, params) => {
         return;
       }
       moved();
-      if (!introPlayed && entries.some((entry) => entry.intersectionRatio >= 0.15)) {
+      if (!touch && !introPlayed && entries.some((entry) => entry.intersectionRatio >= 0.15)) {
         introPlayed = true;
         window.setTimeout(() => {
           measure();
@@ -413,4 +470,24 @@ export const mount: FxMount = (host, params) => {
     },
     { threshold: [0, 0.15] },
   ).observe(host);
+
+  // Touch screens: tiles come one after the other, so each has its own first wave.
+  if (!touch) return;
+  const arrivals = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const tile = tiles.find(({ item }) => item === entry.target);
+        if (!tile || !entry.isIntersecting) continue;
+        arrivals.unobserve(entry.target);
+        const { width, height } = entry.boundingClientRect;
+        tile.wave.reach = Math.hypot(width, height) + 140;
+        window.setTimeout(() => {
+          tile.wave.t = 0;
+          wake();
+        }, 260);
+      }
+    },
+    { threshold: 0.4 },
+  );
+  tiles.forEach(({ item }) => arrivals.observe(item));
 };

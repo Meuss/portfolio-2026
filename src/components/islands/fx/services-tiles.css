@@ -75,3 +75,11 @@
   );
   opacity: calc(var(--fx-tiles-glow, 0.7) * var(--fx-tiles-wa, 0));
 }
+
+/* Touch screens: no hover to look for, so the light is a little stronger. */
+.fx-tiles-touch {
+  -webkit-tap-highlight-color: transparent;
+}
+.fx-tiles-touch .fx-tiles-light {
+  opacity: calc(0.12 * var(--fx-tiles-hot, 0));
+}
