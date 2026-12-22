@@ -42,7 +42,8 @@ The full website styleguide (dark colour tokens, type scale): https://claude.ai/
 | LinkedIn, GitHub, Google         | `avatar/avatar-orange-square.png` (the sites crop it round)  |
 | Already-round avatar             | `avatar/avatar-*-circle.png`                                 |
 | Link previews (1200×630)         | `social/og-image-light.png`, `-dark`, `-orange` (generic); the website's own, per page, are in `../public/og/` (`build_og.py`) |
-| LinkedIn banner (1584×396)       | `social/linkedin-banner-dark.png`                            |
+| LinkedIn banner (1584×396)       | `social/linkedin-banner-moleson.png` (logo) or `-headline` (the homepage's headline), drawn by `build_banner.py`; `-dark` is the plain logo |
+| Google Business Profile photos   | `google-business/` (logo, cover, portrait, website, full logo) |
 | Email signature                  | `email-signature.html`, with `email/mark.png` (copied to `../public/email/mark.png`) |
 
 Colour suffixes: `color` = on white (black letters, orange square), `dark` = on black (ink letters,
@@ -111,13 +112,14 @@ tagline is outlined from `fonts/DMMono-Medium.ttf`.
 
 The website's Open Graph images, one per page and language (`../public/og/<lang>-<page>.png`,
 1200×630 PNG), are drawn by `build_og.py`. Each page has a layout (`LAYOUTS` in the script): most
-show the lockup (wordmark over tagline), the page's headline and the domain; home shows only the
+show the lockup (wordmark over tagline) and the page's headline; home shows only the
 lockup, large; about shows the lockup over the portrait (`src/assets/profile.jpeg`, cropped
 by `PORTRAIT_CROP`). It reads everything from the site: the pages are `sharePages` in
 `src/data/share.ts`, each headline is `og.<page>.headline` in `src/i18n/ui.ts` (both locales), the
 label is `brand.tagline`, the colours are the `--color-*` tokens in `src/styles/global.css`, and the
 work card's screenshots are the first four projects on `/work` (`src/assets/projects/<slug>.jpg`).
-The wordmark comes from `logo_geometry.py`; the rest of the type is outlined from `fonts/`. Everything essential sits in the centre 630×630
+Every card stands on the homepage's mountain, Le Moléson, drawn by `render_moleson.mjs` (Node and the
+root `node_modules`: run `pnpm install` first) from the website's own heights. The wordmark comes from `logo_geometry.py`; the rest of the type is outlined from `fonts/`. Everything essential sits in the centre 630×630
 square, because some apps crop previews to a square, and the text stays readable at 300 px wide.
 
 The PNGs are committed; the site build never runs the script. Re-run it after changing a headline,

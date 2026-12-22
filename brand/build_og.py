@@ -6,8 +6,8 @@ Usage (from brand/, with the kit's venv, see README.md):
 
 Everything comes from the site itself, so the images follow it:
 - the pages are `sharePages` in src/data/share.ts, and each one has a layout (LAYOUTS below):
-  "headline" (the default: the logo, the page's headline, the domain), "logo" (home: the logo alone,
-  large) or "portrait" (about: the logo over the portrait from src/assets/profile.jpeg); the logo is the
+  "headline" (the default: the logo, the page's headline), "logo" (home: the logo alone,
+  larger) or "portrait" (about: the logo over the portrait from src/assets/profile.jpeg); the logo is the
   tmiller wordmark over the tagline, drawn from logo_geometry.py like the kit's lockup;
 - the headline of a "headline" page is `og.<page>.headline` in src/i18n/ui.ts (both locales), the small
   label is `brand.tagline`;
@@ -18,12 +18,12 @@ The unit test src/data/share.test.ts checks that every image exists and shows th
 headline, or the tagline on the pages without one (stored in an iTXt "Title" chunk).
 
 Layout: everything that matters sits in the centre 630×630 square (some apps crop previews to a square),
-with the headline (or the tagline, on the logo card) large enough to read when the image is shown 300px wide. The sides carry a still,
-faint version of the hero's letter field, fading out before the centre square; on the work card they
-carry screenshots of the first four projects on /work instead. Cards over MAX_BYTES (the work and
-portrait cards) are quantised with pngquant.
+with the headline (or the tagline, on the logo card) large enough to read when the image is shown 300px wide. Every
+card stands on the homepage's mountain, Le Moléson, drawn by render_moleson.mjs (needs Node, see the
+root package.json) from the same heights; on the work card, screenshots of the first four projects on
+/work stand in front of it. Cards over MAX_BYTES are quantised with pngquant.
 """
-import base64, hashlib, io, math, os, random, re, shutil, struct, subprocess, sys, zlib
+import base64, io, json, math, os, re, shutil, struct, subprocess, sys, zlib
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -44,7 +44,6 @@ PREVIEW = sys.argv[sys.argv.index("--preview") + 1] if "--preview" in sys.argv e
 
 W, H = 1200, 630
 SQ = (W - H) / 2  # left edge of the centre square
-DOMAIN = "thomasmiller.ch"
 MAX_BYTES = 200 * 1024  # keep previews light: WhatsApp skips images over about 300 KB
 
 
@@ -75,15 +74,6 @@ UI = read_ui()
 PAGES = read_share_pages()
 C = read_tokens()
 PAPER, INK, MUTED, ACCENT = C["paper"], C["ink"], C["muted"], C["accent"]
-
-
-def rgb(h):
-    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
-
-
-def mix(a, b, k):
-    a, b = rgb(a), rgb(b)
-    return "#" + "".join(f"{round(x + (y - x) * k):02x}" for x, y in zip(a, b))
 
 
 # ---------- the wordmark (logo_geometry.py, as in build_kit.py) ----------
@@ -144,7 +134,7 @@ HEAD_TRACK = -0.035   # --text-headline letter-spacing
 HEAD_LEAD = 1.0       # --text-headline line-height
 HEAD_MAX, HEAD_MIN = 92, 64
 HEAD_W = 540          # inside the centre square, 45px from its sides
-HEAD_H = 300          # vertical room for the block
+HEAD_H = 262          # vertical room for the block
 
 
 def splits(words, k):
@@ -175,42 +165,13 @@ def layout_headline(text):
     return lines, math.floor(size)
 
 
-# ---------- the side texture: a still frame of the hero's letter field ----------
-CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+-/<=>?@[]"
-CELL = 30
-
-
-def letter_field(seed):
-    rnd = random.Random(seed)
-    size = round(CELL * 0.68)
-    glyphs, defs, uses = {}, [], []
-    cols, rows = W // CELL + 1, H // CELL + 1
-    ox, oy = (W - (cols - 1) * CELL) / 2, (H - (rows - 1) * CELL) / 2
-    for r in range(rows):
-        for c in range(cols):
-            cx, cy = ox + c * CELL, oy + r * CELL
-            # 0 inside the centre square (plus a margin), rising to 1 at the image's left and right edges
-            edge = (abs(cx - W / 2) - (H / 2 + 20)) / (W / 2 - H / 2 - 20)
-            if edge <= 0:
-                continue
-            v = min(1.0, edge) ** 1.4
-            ch = rnd.choice(CHARS)
-            roll = rnd.random()
-            if roll < 0.012 * v:
-                fill = mix(PAPER, ACCENT, 0.55 * v)          # a rare orange trace
-            elif roll < 0.05:
-                fill = mix(PAPER, INK, 0.28 * v)             # a lit cell, as if caught mid-flash
-            else:
-                fill = mix(PAPER, MUTED, (0.07 + 0.13 * rnd.random()) * v)
-            if ch not in glyphs:
-                d, w, cap = MONO.run(ch, size)
-                glyphs[ch] = f"g{len(glyphs)}"
-                defs.append(f'<path id="{glyphs[ch]}" d="{d}"/>')
-                glyphs[ch + "_w"], glyphs[ch + "_cap"] = w, cap
-            x = cx - glyphs[ch + "_w"] / 2
-            y = cy + glyphs[ch + "_cap"] / 2
-            uses.append(f'<use href="#{glyphs[ch]}" x="{x:.1f}" y="{y:.1f}" fill="{fill}"/>')
-    return f"<defs>{''.join(defs)}</defs>" + "".join(uses)
+# ---------- the mountain ----------
+def mountain(x, y, zoom, width=W, height=H, line=1.3):
+    """Le Moléson with its summit at (x, y), about 0.38 × zoom wide, as an <image> covering the card."""
+    spec = json.dumps({"width": width, "height": height, "x": x, "y": y, "zoom": zoom, "line": line})
+    png = subprocess.run(["node", os.path.join(HERE, "render_moleson.mjs"), spec], check=True, capture_output=True).stdout
+    return (f'<image href="data:image/png;base64,{base64.b64encode(png).decode()}" '
+            f'width="{width}" height="{height}"/>')
 
 
 # ---------- the work card's sides: real screenshots of the latest projects ----------
@@ -252,8 +213,8 @@ def screenshots():
 
 
 # ---------- the logo ----------
-LOGO_W, LOGO_TOP = 236, 56   # wordmark width and top edge of the lockup on the headline and portrait cards
-STACK_W = 540                # the logo card's wordmark width: 45px inside the centre square on each side
+LOGO_W, LOGO_TOP = 236, 50   # wordmark width and top edge of the lockup on the headline and portrait cards
+HOME_W, HOME_TOP = 430, 62   # the same on the logo card, above the mountain
 
 
 def lockup(tagline, width, top):
@@ -265,14 +226,6 @@ def lockup(tagline, width, top):
     x = (W - width) / 2
     base = top + (-WY0 + 1.5 * G.STEM) * k + tag_cap
     return wordmark(x, top, width) + path(tag_d, x + G.FOOT_X * k, base, MUTED), base
-
-
-def stacked_lockup(tagline):
-    """The logo card: the same lockup, large, centred in the card."""
-    k = STACK_W / WW
-    tag_cap = MONO.run(tagline, 100, 0.12)[2] / 100 * (100 * (WW - G.FOOT_X) * k / MONO.width(tagline, 100, 0.12))
-    height = (-WY0 + 1.5 * G.STEM) * k + tag_cap
-    return lockup(tagline, STACK_W, (H - height) / 2)[0]
 
 
 # ---------- the about card's portrait, framed as on the About page ----------
@@ -326,13 +279,15 @@ def svg_doc(body):
 
 def card(lang, page):
     tagline = UI[lang]["brand.tagline"].upper()
-    seed = int(hashlib.sha1(f"{lang}-{page}".encode()).hexdigest()[:8], 16)
-    sides = screenshots() if page == "work" else letter_field(seed)
-    body = [f'<rect width="{W}" height="{H}" fill="{PAPER}"/>', sides]
     layout = layout_of(page)
+    # Summit position and size: under the logo or the headline; beside the portrait, which would hide it.
+    spot = {"logo": (590, 322, 1900), "portrait": (222, 262, 1080), "headline": (594, 468, 1050)}[layout]
+    body = [f'<rect width="{W}" height="{H}" fill="{PAPER}"/>', mountain(*spot)]
+    if page == "work":
+        body.append(screenshots())
 
     if layout == "logo":
-        body.append(stacked_lockup(tagline))
+        body.append(lockup(tagline, HOME_W, HOME_TOP)[0])
         return svg_doc(body), "logo"
 
     logo, logo_bottom = lockup(tagline, LOGO_W, LOGO_TOP)
@@ -346,21 +301,18 @@ def card(lang, page):
         body.append(portrait((W - pw) / 2, top, pw, ph))
         return svg_doc(body), f"portrait {pw:.0f}×{ph:.0f}"
 
-    # Headline, centred in the space between the lockup and the domain.
+    # Headline, centred in the space between the lockup and the summit.
     headline = headline_of(lang, page)
     lines, size = layout_headline(headline)
     lead = size * HEAD_LEAD
     runs = [DISPLAY.run(l, size, HEAD_TRACK) for l in lines]
     cap = runs[0][2]
-    top, bottom = logo_bottom + 26, 540
+    top, bottom = logo_bottom + 22, 456
     block_h = cap + lead * (len(lines) - 1)
     y0 = top + (bottom - top - block_h) / 2 + cap
     for i, (d, w, _) in enumerate(runs):
         body.append(path(d, (W - w) / 2, y0 + i * lead, INK))
 
-    # Domain, as the site's live hostname lines: DM Mono, uppercase, orange.
-    dom_d, dom_w, dom_cap = MONO.run(DOMAIN.upper(), 22, 0.12)
-    body.append(path(dom_d, (W - dom_w) / 2, 578, ACCENT))
     return svg_doc(body), f"{size}px  {' / '.join(lines)}"
 
 

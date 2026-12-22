@@ -5,7 +5,7 @@ import { ui, type Lang } from '../i18n/ui';
  * language, `public/og/<lang>-<page>.png` (1200×630), drawn by
  * `brand/build_og.py`. Most show the page's `og.<page>.headline` from `ui.ts`
  * under the logo; home shows the logo alone and about the logo with the
- * portrait, so those two have their own `og.<page>.imageAlt` instead of a
+ * portrait, all of them on the hero's mountain, so those two have their own `og.<page>.imageAlt` instead of a
  * headline. Re-run the script after changing a headline or the tagline (see
  * brand/README.md). Pages without an image of their own (404, contact/thanks)
  * share the home image.
