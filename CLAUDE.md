@@ -43,7 +43,7 @@ Astro (`output: 'static'`) + Tailwind CSS v4 (via `@tailwindcss/vite`, no JS con
 - `/work` lists **all** projects sorted by `order` (ascending), filterable by `context` (`independent` / `macmac` / `marvelous`); the homepage shows no single project but `ProjectWall.astro`, a wall of the first 16 screenshots that opens with the scroll around "J’ai travaillé sur des centaines de sites. Il manque le vôtre." and the link to `/work` (`fx/project-wall.ts` only sets `--open`/`--enter`, the moves are in the component's CSS); `SelectedWork` shows `featured: true` projects as equal cards in three columns on the website page. Images are real screenshots in `src/assets/projects/` (`<slug>.jpg` 2000×1250 + optional `<slug>-mobile.jpg`). There are **no per-project detail pages by design** — don't add routes for them.
 - `nda: true` renders NDA framing instead of client specifics.
 
-### The six homepage services
+### The five homepage services
 
 Defined in `src/data/services.ts` (not i18n/ui). Edit that file to change service names, copy, or order. It has a structural test (`src/data/services.test.ts`) asserting ordering/invariants; `src/i18n/utils.test.ts` asserts locale-key parity. Run `pnpm test` after editing either. Contact handles (email, phone, GitHub, LinkedIn, WhatsApp) live in `src/data/contact.ts`; GitHub/LinkedIn/WhatsApp render as icon links via `SocialLinks.astro` (footer and contact page). The WhatsApp link is `wa.me/<phone digits>`: keep it in step with `phone`. Partner logos (macmac, Marvelous) render via `ContextBadge.astro`.
 

@@ -10,7 +10,7 @@ import type { SharePage } from './share';
  * - the business (`LocalBusiness`; schema.org deprecated the more specific
  *   `ProfessionalService` and has no type for a web developer), with the
  *   owner's chosen public address (town, canton and country only, no street),
- *   the area served and the six homepage services;
+ *   the area served and the five homepage services;
  * - its founder, Thomas (`Person`);
  * - the site (`WebSite`);
  * - the page itself, typed by what it is (`AboutPage`, `ContactPage`, …).

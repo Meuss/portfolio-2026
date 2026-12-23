@@ -25,8 +25,10 @@ const links: Record<string, { path: string; label: string }> = {
         <p class="mt-5 text-lead text-muted">{t('services.intro')}</p>
       </header>
 
-      {/* The six services as tiles: one column on phones, two from `sm`,
-           three from `lg`. Each tile is a `surface` plate with a 1px `line` rim, a muted
+      {/* The five services as tiles: one column on phones; from `sm`, two
+           tracks with the first tile across both; from `lg`, three tracks with
+           the first tile two wide beside the second, then the other three in a
+           row. Each tile is a `surface` plate with a 1px `line` rim, a muted
            mono index at the top and its title and blurb at the bottom.
            `servicesTiles` effect slot: light in the tiles under the pointer
            (islands/fx/effects.ts). */}
@@ -36,7 +38,7 @@ const links: Record<string, { path: string; label: string }> = {
             <li
               data-reveal
               data-reveal-delay={String((i % 3) + 1)}
-              class="service relative flex flex-col gap-2 p-6 lg:p-7"
+              class="service relative flex flex-col gap-2 p-6 sm:first:col-span-2 lg:p-7"
             >
               <div class="service-plate" aria-hidden="true" />
               <span

@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { headlineServices, capabilities } from './services';
 
 describe('services data', () => {
-  it('has exactly 6 headline services, websites first and maintenance last', () => {
-    expect(headlineServices).toHaveLength(6);
+  it('has exactly 5 headline services, websites first and security last', () => {
+    expect(headlineServices).toHaveLength(5);
     expect(headlineServices[0].id).toBe('websites');
-    expect(headlineServices[5].id).toBe('maintenance');
+    expect(headlineServices[4].id).toBe('security');
   });
   it('every service has en + fr title and blurb', () => {
     for (const s of [...headlineServices, ...capabilities]) {
@@ -19,6 +19,7 @@ describe('services data', () => {
     const ids = capabilities.map((c) => c.id);
     expect(ids).toEqual(
       expect.arrayContaining([
+        'maintenance',
         'multilingual',
         'api-integrations',
         'analytics',

@@ -43,6 +43,9 @@ export const headlineServices: Service[] = [
       fr: 'Avec l’IA, les attaques se multiplient. Je sécurise votre site, ou je le nettoie s’il a été piraté.',
     },
   },
+];
+
+export const capabilities: Service[] = [
   {
     id: 'maintenance',
     title: { en: 'Maintenance and support', fr: 'Maintenance et suivi' },
@@ -51,9 +54,6 @@ export const headlineServices: Service[] = [
       fr: 'Hébergement, mises à jour de sécurité, sauvegardes et modifications, pour que votre site reste en forme.',
     },
   },
-];
-
-export const capabilities: Service[] = [
   {
     id: 'multilingual',
     title: { en: 'Multilingual sites', fr: 'Sites multilingues' },
