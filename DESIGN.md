@@ -275,7 +275,7 @@ Schibsted Grotesk at 400; anything that reads as data (labels, stacks, tags,
 hostnames, buttons) is DM Mono,
 uppercase, tracked. A voice never crosses into another's job. Step ordinals
 ("01"–"04") are headings in the display face, not data, so they are not mono;
-the service tiles' indexes ("01"–"05") are small decorative labels, so they are.
+the service tiles' indexes ("01"–"06") are small decorative labels, so they are.
 
 **The No-Eyebrow Rule.** Headings stand alone. No mono kicker or label sits
 above a section heading; mono labels only name data next to it (a `dt` beside
@@ -290,7 +290,7 @@ only background changes are the footer, one flat step up, and the approach
 section's static top light. No homepage section pairs a heading column with
 content (the About page keeps a sticky column, for its portrait): services,
 Approach and How it works run their heading full width, the services heading
-and intro (max 48rem) over the five tiles, the approach statement (max
+and intro (max 48rem) over the six tiles, the approach statement (max
 56rem) over its three reasons, in three columns from `lg`; the how-it-works
 heading and intro above a timeline of the four steps (a row from `xl`, a
 vertical rail below), with the FAQ under it in two columns from `lg`. The hero is a `1.1fr / 1fr` split
@@ -505,11 +505,10 @@ picks one of three variants with the `footer` prop on `BaseLayout`.
 ### Service Tiles
 
 The Headline and its muted Lead intro run full width on top (max 48rem); under
-them the five services are tiles, 0.75rem apart: one column on phones; from
-`sm`, two tracks with the first tile across both; from `lg`, three tracks with
-the first tile two wide beside the second, then the other three in a row. Each
+them the six services are equal tiles, 0.75rem apart: one column on phones, two
+from `sm`, three from `lg`. Each
 tile is an `aria-hidden` plate (`surface`, a 1px `line` inset rim, 8px radius)
-padded 1.5rem (1.75rem from `lg`), with its muted caption-mono index ("01"–"05",
+padded 1.5rem (1.75rem from `lg`), with its muted caption-mono index ("01"–"06",
 `aria-hidden`) at the top and the Title over a muted Body blurb (max 42ch) at the
 bottom. No shadow and no hover colour: the tiles respond only with the
 `servicesTiles` light (see Effects). They keep the `<ol>` order and scroll-reveal

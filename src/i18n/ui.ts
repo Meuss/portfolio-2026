@@ -61,6 +61,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'services.heading': 'What I can do for you',
     'services.intro': 'From a small showcase site to a custom application.',
     'services.websitesLink': 'More about websites',
+    'services.securityLink': 'More about security',
     'capabilities.heading': 'Also',
 
     // --- Homepage: selected work ---
@@ -219,6 +220,25 @@ export const ui: Record<Lang, Record<string, string>> = {
     'websitePage.tools.title': 'It can do more than present you',
     'websitePage.tools.text':
       'Online shop, bookings, several languages, or an internal tool for your clients, quotes and invoices. You can start with a simple site and add to it later.',
+    'websitePage.security.heading': 'Cybersecurity: small sites are targets too',
+    'websitePage.security.intro':
+      'Most attacks are not aimed at anyone in particular. Automated programs scan the web for sites with a known weakness, whatever their size, and AI makes that faster and easier. I can take care of your site’s security, even if someone else built it.',
+    'websitePage.security.data.title': 'Do you hold customer data?',
+    'websitePage.security.data.text':
+      'Names, addresses, orders, messages: your customers trust you with them, and keeping them confidential is your responsibility. Swiss data protection law says so too. I can help you with that.',
+    'websitePage.security.audit.title': 'Audit',
+    'websitePage.security.audit.text':
+      'I go through your site, its extensions, its access rights and its hosting. You get a clear list of what is wrong, starting with the most urgent.',
+    'websitePage.security.secure.title': 'Securing',
+    'websitePage.security.secure.text':
+      'I fix the weak points, close the access nobody uses any more, strengthen logins and protect your forms and your customers’ data.',
+    'websitePage.security.clean.title': 'Cleaning up a hacked site',
+    'websitePage.security.clean.text':
+      'Strange pages, redirects to other sites, a warning on Google? I look for how the attackers got in, remove what was added, put the site back in order and close the way in.',
+    'websitePage.security.maintain.title': 'Maintenance',
+    'websitePage.security.maintain.text':
+      'New weaknesses are found all the time. I install the updates, make backups and keep an eye on the site. No site is impossible to hack, but one that is looked after is much harder to break into.',
+    'websitePage.security.cta': 'Talk about security',
     'websitePage.faqHeading': 'Before you write to me',
     'websitePage.faq1.q': 'I only have a Facebook page. Is that a problem?',
     'websitePage.faq1.a':
@@ -382,6 +402,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'services.heading': 'Ce que je peux faire pour vous',
     'services.intro': 'Du petit site vitrine à l’application sur mesure.',
     'services.websitesLink': 'En savoir plus sur la création de site',
+    'services.securityLink': 'En savoir plus sur la sécurité',
     'capabilities.heading': 'Et aussi',
 
     // --- Homepage: selected work ---
@@ -540,6 +561,25 @@ export const ui: Record<Lang, Record<string, string>> = {
     'websitePage.tools.title': 'Il peut faire plus que vous présenter',
     'websitePage.tools.text':
       'Boutique en ligne, réservations, plusieurs langues, ou un outil interne pour vos clients, vos devis et vos factures. Vous pouvez commencer par un site simple et le compléter plus tard.',
+    'websitePage.security.heading': 'Cybersécurité : les petits sites sont visés aussi',
+    'websitePage.security.intro':
+      'La plupart des attaques ne visent personne en particulier. Des programmes parcourent le web à la recherche de sites qui ont une faille connue, quelle que soit leur taille, et l’IA rend tout cela plus rapide et plus facile. Je peux m’occuper de la sécurité de votre site, même si quelqu’un d’autre l’a créé.',
+    'websitePage.security.data.title': 'Vous avez des données clients ?',
+    'websitePage.security.data.text':
+      'Noms, adresses, commandes, messages : vos clients vous les confient, et c’est à vous de les garder confidentiels. C’est votre responsabilité, et la loi suisse sur la protection des données le dit aussi. Je peux vous aider.',
+    'websitePage.security.audit.title': 'Audit',
+    'websitePage.security.audit.text':
+      'Je passe en revue votre site, ses extensions, ses accès et son hébergement. Vous recevez une liste claire de ce qui ne va pas, en commençant par le plus urgent.',
+    'websitePage.security.secure.title': 'Sécurisation',
+    'websitePage.security.secure.text':
+      'Je corrige les failles, je ferme les accès qui ne servent plus, je renforce les connexions et je protège vos formulaires et les données de vos clients.',
+    'websitePage.security.clean.title': 'Nettoyage d’un site piraté',
+    'websitePage.security.clean.text':
+      'Des pages étranges, des redirections vers d’autres sites, un avertissement sur Google ? Je cherche par où les pirates sont entrés, je retire ce qui a été ajouté, je remets le site en ordre et je ferme le passage.',
+    'websitePage.security.maintain.title': 'Maintenance',
+    'websitePage.security.maintain.text':
+      'De nouvelles failles sont découvertes en permanence. J’installe les mises à jour, je fais les sauvegardes et je garde un œil sur le site. Aucun site n’est impossible à pirater, mais un site suivi est bien plus difficile à attaquer.',
+    'websitePage.security.cta': 'Parler de sécurité',
     'websitePage.faqHeading': 'Avant de m’écrire',
     'websitePage.faq1.q': 'Je n’ai qu’une page Facebook. C’est un problème ?',
     'websitePage.faq1.a':

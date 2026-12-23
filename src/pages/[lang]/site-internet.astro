@@ -19,6 +19,10 @@ const rows = ['who', 'phone', 'google', 'edit', 'after', 'tools'].map((id) => ({
   title: t(`websitePage.${id}.title`),
   text: t(`websitePage.${id}.text`),
 }));
+const security = ['audit', 'secure', 'clean', 'maintain'].map((id) => ({
+  title: t(`websitePage.security.${id}.title`),
+  text: t(`websitePage.security.${id}.text`),
+}));
 const questions = [1, 2, 3, 4].map((n) => ({
   question: t(`websitePage.faq${n}.q`),
   answer: t(`websitePage.faq${n}.a`),
@@ -66,6 +70,34 @@ const questions = [1, 2, 3, 4].map((n) => ({
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  {/* The homepage's cybersecurity tile links here: keep the id. */}
+  <section id="securite" class="border-b border-line bg-paper py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-6 md:px-10">
+      <h2 class="max-w-3xl font-display text-headline text-ink">
+        {t('websitePage.security.heading')}
+      </h2>
+      <p class="mt-5 max-w-3xl text-lead text-muted">{t('websitePage.security.intro')}</p>
+      <div
+        data-reveal
+        class="mt-12 grid gap-3 border-y border-line py-8 md:mt-16 md:grid-cols-2 md:gap-16 md:py-10"
+      >
+        <h3 class="font-display text-title text-ink">{t('websitePage.security.data.title')}</h3>
+        <p class="max-w-[56ch] text-body text-ink">{t('websitePage.security.data.text')}</p>
+      </div>
+      <div class="mt-12 grid gap-x-16 gap-y-12 md:mt-16 md:grid-cols-2">
+        {security.map(({ title, text }) => (
+          <div data-reveal>
+            <h3 class="font-display text-title text-ink">{title}</h3>
+            <p class="mt-3 max-w-[56ch] text-body text-muted">{text}</p>
+          </div>
+        ))}
+      </div>
+      <a href={localizedPath(lang, '/contact')} class="btn-secondary mt-12 md:mt-16">
+        {t('websitePage.security.cta')}
+      </a>
     </div>
   </section>
 

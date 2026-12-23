@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { headlineServices, capabilities } from './services';
 
 describe('services data', () => {
-  it('has exactly 5 headline services, websites first and maintenance last', () => {
-    expect(headlineServices).toHaveLength(5);
+  it('has exactly 6 headline services, websites first and maintenance last', () => {
+    expect(headlineServices).toHaveLength(6);
     expect(headlineServices[0].id).toBe('websites');
-    expect(headlineServices[4].id).toBe('maintenance');
+    expect(headlineServices[5].id).toBe('maintenance');
   });
   it('every service has en + fr title and blurb', () => {
     for (const s of [...headlineServices, ...capabilities]) {

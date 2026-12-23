@@ -9,6 +9,12 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+// The services with more to read on the website page.
+const links: Record<string, { path: string; label: string }> = {
+  websites: { path: '/site-internet', label: t('services.websitesLink') },
+  security: { path: '/site-internet#securite', label: t('services.securityLink') },
+};
 ---
 
 <section class="border-b border-line bg-paper py-20 md:py-28">
@@ -19,10 +25,8 @@ const t = useTranslations(lang);
         <p class="mt-5 text-lead text-muted">{t('services.intro')}</p>
       </header>
 
-      {/* The five services as tiles: one column on phones; from `sm`, two
-           tracks with the first tile across both; from `lg`, three tracks with
-           the first tile two wide beside the second, then the other three in a
-           row. Each tile is a `surface` plate with a 1px `line` rim, a muted
+      {/* The six services as tiles: one column on phones, two from `sm`,
+           three from `lg`. Each tile is a `surface` plate with a 1px `line` rim, a muted
            mono index at the top and its title and blurb at the bottom.
            `servicesTiles` effect slot: light in the tiles under the pointer
            (islands/fx/effects.ts). */}
@@ -32,7 +36,7 @@ const t = useTranslations(lang);
             <li
               data-reveal
               data-reveal-delay={String((i % 3) + 1)}
-              class="service relative flex flex-col gap-2 p-6 sm:first:col-span-2 lg:p-7"
+              class="service relative flex flex-col gap-2 p-6 lg:p-7"
             >
               <div class="service-plate" aria-hidden="true" />
               <span
@@ -43,12 +47,12 @@ const t = useTranslations(lang);
               </span>
               <h3 class="relative z-1 font-display text-title text-ink">{service.title[lang]}</h3>
               <p class="relative z-1 max-w-[42ch] text-body text-muted">{service.blurb[lang]}</p>
-              {service.id === 'websites' && (
+              {links[service.id] && (
                 <a
-                  href={localizedPath(lang, '/site-internet')}
+                  href={localizedPath(lang, links[service.id].path)}
                   class="relative z-1 mt-2 self-start text-body text-ink underline hover:text-accent"
                 >
-                  {t('services.websitesLink')}
+                  {links[service.id].label}
                 </a>
               )}
             </li>

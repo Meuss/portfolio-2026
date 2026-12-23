@@ -36,6 +36,14 @@ export const headlineServices: Service[] = [
     },
   },
   {
+    id: 'security',
+    title: { en: 'Cybersecurity', fr: 'Cybersécurité' },
+    blurb: {
+      en: 'With AI, attacks are multiplying. I secure your site, or clean it up if it has been hacked.',
+      fr: 'Avec l’IA, les attaques se multiplient. Je sécurise votre site, ou je le nettoie s’il a été piraté.',
+    },
+  },
+  {
     id: 'maintenance',
     title: { en: 'Maintenance and support', fr: 'Maintenance et suivi' },
     blurb: {
@@ -90,8 +98,8 @@ export const capabilities: Service[] = [
     id: 'audits',
     title: { en: 'Site reviews', fr: 'Audit de votre site' },
     blurb: {
-      en: 'A close look at your code, speed and search visibility.',
-      fr: 'Un examen du code, de la rapidité et du référencement.',
+      en: 'A close look at your code, security, speed and search visibility.',
+      fr: 'Un examen du code, de la sécurité, de la rapidité et du référencement.',
     },
   },
 ];
