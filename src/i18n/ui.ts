@@ -226,9 +226,9 @@ export const ui: Record<Lang, Record<string, string>> = {
     'websitePage.faq2.q': 'I already have a site, but it is old. Can you redo it?',
     'websitePage.faq2.a':
       'Yes. We look at what still works, keep it, and rebuild the rest. Existing addresses are redirected to the new pages, so that links and Google results keep leading somewhere.',
-    'websitePage.faq3.q': 'Do we have to meet?',
+    'websitePage.faq3.q': 'Can we meet?',
     'websitePage.faq3.a':
-      'No. Most of it can be done in writing, whenever it suits you, which is handy when you have a business to run. If you would rather talk it through, we find a time.',
+      'Yes, gladly. Meeting over a coffee is a good way to talk about your business and what you want from the site. If you are short on time, we can also do everything in writing, whenever it suits you.',
     'websitePage.faq4.q': 'What do I send you first?',
     'websitePage.faq4.a':
       'A few lines are enough: what you do, where you are, and what you would like the site to do. If you have a Facebook page, an old site or examples you like, add the links.',
@@ -547,9 +547,9 @@ export const ui: Record<Lang, Record<string, string>> = {
     'websitePage.faq2.q': 'J’ai déjà un site, mais il date. Vous pouvez le refaire ?',
     'websitePage.faq2.a':
       'Oui. On regarde ce qui fonctionne encore, on le garde, et on refait le reste. Les anciennes adresses sont redirigées vers les nouvelles pages, pour que les liens et les résultats Google mènent toujours quelque part.',
-    'websitePage.faq3.q': 'Est-ce qu’on doit se voir ?',
+    'websitePage.faq3.q': 'Est-ce qu’on peut se voir ?',
     'websitePage.faq3.a':
-      'Non. L’essentiel peut se faire par écrit, quand cela vous arrange, ce qui est pratique quand on a une entreprise à faire tourner. Si vous préférez en parler de vive voix, on trouve un moment.',
+      'Oui, avec plaisir. Se voir autour d’un café, c’est une bonne façon de parler de votre entreprise et de ce que vous attendez du site. Et si vous manquez de temps, tout peut aussi se faire par écrit, quand cela vous arrange.',
     'websitePage.faq4.q': 'Qu’est-ce que je vous envoie pour commencer ?',
     'websitePage.faq4.a':
       'Quelques lignes suffisent : ce que vous faites, où vous êtes et ce que le site doit faire. Si vous avez une page Facebook, un ancien site ou des exemples qui vous plaisent, ajoutez les liens.',
