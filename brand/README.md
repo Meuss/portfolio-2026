@@ -44,7 +44,7 @@ The full website styleguide (dark colour tokens, type scale): https://claude.ai/
 | Link previews (1200×630)         | `social/og-image-light.png`, `-dark`, `-orange` (generic); the website's own, per page, are in `../public/og/` (`build_og.py`) |
 | LinkedIn banner (1584×396)       | `social/linkedin-banner-moleson.png` (logo) or `-headline` (the homepage's headline), drawn by `build_banner.py`; `-dark` is the plain logo |
 | Google Business Profile photos   | `google-business/` (logo, cover, portrait, website, full logo) |
-| Email signature                  | `email-signature.html`, with `email/mark.png` (copied to `../public/email/mark.png`) |
+| Email signature                  | `email-signature.html` (Thunderbird and Gmail; paste it again there after a change), with `email/mark.png` (copied to `../public/email/mark.png`) |
 
 Colour suffixes: `color` = on white (black letters, orange square), `dark` = on black (ink letters,
 orange square), `orange` = on orange (black letters, white square), `ink` / `black` / `white` = one

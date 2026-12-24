@@ -5,13 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Email signature</title>
 <!--
-  Gmail signatures for Thomas Miller (FR and EN).
-  Open this file in a browser, press "Copy" (or select the box), then paste into
-  Gmail -> Settings -> See all settings -> General -> Signature.
+  Email signatures for Thomas Miller (FR and EN), for Thunderbird and Gmail.
+  This file is the one source: change it here, then paste it again into each email app.
+  Open it in a browser, then:
+  - Thunderbird: press "Copy HTML", tick "Use HTML" in Account Settings -> the account ->
+    Signature text, and paste.
+  - Gmail: press "Copy" (or select the box), then paste into Settings -> See all settings ->
+    General -> Signature.
   The mark (the tm icon, 128 px, written by build_kit.py as brand/email/mark.png) is served from the
   site: public/email/mark.png -> https://thomasmiller.ch/email/mark.png
-  (deploy before pasting, or Gmail shows a broken image).
+  (deploy before pasting, or the image is broken).
   Signature markup rules: tables, inline styles only, no web fonts, no SVG, absolute image URL.
+  Colours: the main text has none of its own (`color:inherit`, on the table too), so it is dark on
+  a light background and light on a dark one; the grey and the orange read on both.
 -->
 <style>
   /* Page chrome only. The signatures below use inline styles and nothing from here. */
@@ -32,20 +38,20 @@
 <body>
 <main>
   <h1>Email signature</h1>
-  <p class="lede">Gmail-safe signatures, one per language.</p>
+  <p class="lede">Signatures for Thunderbird and Gmail, one per language.</p>
 
   <section>
     <h2>Français</h2>
-    <p class="howto">Select the signature in the box, copy, paste into Gmail &rarr; Settings &rarr; Signature.</p>
-    <div class="box" id="sig-fr"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td valign="middle" style="padding:0 16px 0 0;vertical-align:middle;"><a href="https://thomasmiller.ch/fr/" style="text-decoration:none;"><img src="https://thomasmiller.ch/email/mark.png" width="64" height="64" alt="Thomas Miller" border="0" style="display:block;width:64px;height:64px;border:0;"></a></td><td valign="middle" style="padding:0 0 0 16px;border-left:2px solid #ff6a13;vertical-align:middle;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;"><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;line-height:22px;font-weight:800;letter-spacing:-0.02em;color:#121212;">Thomas Miller</div><div style="font-family:'DM Mono',Menlo,Consolas,monospace;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b67;padding:2px 0 10px;">Développeur web · Bulle</div><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#121212;"><a href="mailto:contact@thomasmiller.ch" style="color:#121212;text-decoration:none;">contact@thomasmiller.ch</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="tel:+41795602071" style="color:#121212;text-decoration:none;">+41&nbsp;79&nbsp;560&nbsp;20&nbsp;71</a></div><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#121212;"><a href="https://thomasmiller.ch/fr/" style="color:#121212;text-decoration:none;font-weight:700;">thomasmiller.ch</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://www.linkedin.com/in/thomas-miller-671589a3" style="color:#6b6b67;text-decoration:none;">LinkedIn</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://github.com/Meuss" style="color:#6b6b67;text-decoration:none;">GitHub</a></div></td></tr></table></div>
-    <div class="actions"><button type="button" data-copy="sig-fr">Copy</button><span class="status" aria-live="polite"></span></div>
+    <p class="howto">Thunderbird: Copy HTML, then Account Settings &rarr; Signature text, with &ldquo;Use HTML&rdquo; ticked. Gmail: Copy, then Settings &rarr; Signature.</p>
+    <div class="box" id="sig-fr"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;color:inherit;"><tr><td valign="middle" style="padding:0 16px 0 0;vertical-align:middle;"><a href="https://thomasmiller.ch/fr/" style="text-decoration:none;"><img src="https://thomasmiller.ch/email/mark.png" width="64" height="64" alt="Thomas Miller" border="0" style="display:block;width:64px;height:64px;border:0;"></a></td><td valign="middle" style="padding:0 0 0 16px;border-left:2px solid #ff6a13;vertical-align:middle;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;"><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;line-height:22px;font-weight:800;letter-spacing:-0.02em;">Thomas Miller</div><div style="font-family:'DM Mono',Menlo,Consolas,monospace;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:#7b7b77;padding:2px 0 10px;">Développeur web · Bulle</div><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;"><a href="mailto:contact@thomasmiller.ch" style="color:inherit;text-decoration:none;">contact@thomasmiller.ch</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="tel:+41795602071" style="color:inherit;text-decoration:none;">+41&nbsp;79&nbsp;560&nbsp;20&nbsp;71</a></div><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;"><a href="https://thomasmiller.ch/fr/" style="color:inherit;text-decoration:none;font-weight:700;">thomasmiller.ch</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://www.linkedin.com/in/thomas-miller-671589a3" style="color:#7b7b77;text-decoration:none;">LinkedIn</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://github.com/Meuss" style="color:#7b7b77;text-decoration:none;">GitHub</a></div></td></tr></table></div>
+    <div class="actions"><button type="button" data-copy="sig-fr">Copy</button><button type="button" data-copy-html="sig-fr">Copy HTML</button><span class="status" aria-live="polite"></span></div>
   </section>
 
   <section>
     <h2>English</h2>
-    <p class="howto">Select the signature in the box, copy, paste into Gmail &rarr; Settings &rarr; Signature.</p>
-    <div class="box" id="sig-en"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td valign="middle" style="padding:0 16px 0 0;vertical-align:middle;"><a href="https://thomasmiller.ch/en/" style="text-decoration:none;"><img src="https://thomasmiller.ch/email/mark.png" width="64" height="64" alt="Thomas Miller" border="0" style="display:block;width:64px;height:64px;border:0;"></a></td><td valign="middle" style="padding:0 0 0 16px;border-left:2px solid #ff6a13;vertical-align:middle;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;"><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;line-height:22px;font-weight:800;letter-spacing:-0.02em;color:#121212;">Thomas Miller</div><div style="font-family:'DM Mono',Menlo,Consolas,monospace;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b67;padding:2px 0 10px;">Web developer · Bulle</div><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#121212;"><a href="mailto:contact@thomasmiller.ch" style="color:#121212;text-decoration:none;">contact@thomasmiller.ch</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="tel:+41795602071" style="color:#121212;text-decoration:none;">+41&nbsp;79&nbsp;560&nbsp;20&nbsp;71</a></div><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#121212;"><a href="https://thomasmiller.ch/en/" style="color:#121212;text-decoration:none;font-weight:700;">thomasmiller.ch</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://www.linkedin.com/in/thomas-miller-671589a3" style="color:#6b6b67;text-decoration:none;">LinkedIn</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://github.com/Meuss" style="color:#6b6b67;text-decoration:none;">GitHub</a></div></td></tr></table></div>
-    <div class="actions"><button type="button" data-copy="sig-en">Copy</button><span class="status" aria-live="polite"></span></div>
+    <p class="howto">Thunderbird: Copy HTML, then Account Settings &rarr; Signature text, with &ldquo;Use HTML&rdquo; ticked. Gmail: Copy, then Settings &rarr; Signature.</p>
+    <div class="box" id="sig-en"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;color:inherit;"><tr><td valign="middle" style="padding:0 16px 0 0;vertical-align:middle;"><a href="https://thomasmiller.ch/en/" style="text-decoration:none;"><img src="https://thomasmiller.ch/email/mark.png" width="64" height="64" alt="Thomas Miller" border="0" style="display:block;width:64px;height:64px;border:0;"></a></td><td valign="middle" style="padding:0 0 0 16px;border-left:2px solid #ff6a13;vertical-align:middle;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;"><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;line-height:22px;font-weight:800;letter-spacing:-0.02em;">Thomas Miller</div><div style="font-family:'DM Mono',Menlo,Consolas,monospace;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:#7b7b77;padding:2px 0 10px;">Web developer · Bulle</div><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;"><a href="mailto:contact@thomasmiller.ch" style="color:inherit;text-decoration:none;">contact@thomasmiller.ch</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="tel:+41795602071" style="color:inherit;text-decoration:none;">+41&nbsp;79&nbsp;560&nbsp;20&nbsp;71</a></div><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;"><a href="https://thomasmiller.ch/en/" style="color:inherit;text-decoration:none;font-weight:700;">thomasmiller.ch</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://www.linkedin.com/in/thomas-miller-671589a3" style="color:#7b7b77;text-decoration:none;">LinkedIn</a><span style="color:#ff6a13;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://github.com/Meuss" style="color:#7b7b77;text-decoration:none;">GitHub</a></div></td></tr></table></div>
+    <div class="actions"><button type="button" data-copy="sig-en">Copy</button><button type="button" data-copy-html="sig-en">Copy HTML</button><span class="status" aria-live="polite"></span></div>
   </section>
 </main>
 <script>
@@ -58,7 +64,7 @@
   }
   document.querySelectorAll('[data-copy]').forEach((button) => {
     const box = document.getElementById(button.dataset.copy);
-    const status = button.nextElementSibling;
+    const status = button.parentElement.querySelector('.status');
     button.addEventListener('click', async () => {
       const html = box.innerHTML;
       const text = box.innerText;
@@ -75,6 +81,18 @@
         let ok = false;
         try { ok = document.execCommand('copy'); } catch {}
         status.textContent = ok ? 'Copied. Paste it into Gmail.' : 'Selected. Press Cmd+C (Ctrl+C) to copy.';
+      }
+    });
+  });
+  document.querySelectorAll('[data-copy-html]').forEach((button) => {
+    const box = document.getElementById(button.dataset.copyHtml);
+    const status = button.parentElement.querySelector('.status');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(box.innerHTML);
+        status.textContent = 'Copied. Paste it into Thunderbird.';
+      } catch {
+        status.textContent = 'Could not copy: use another browser.';
       }
     });
   });
