@@ -46,7 +46,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     // --- Homepage: hero ---
     'hero.title': 'Your business deserves better than a Facebook page.',
     'hero.tagline':
-      'I’m Thomas Miller, a web developer in Bulle. I build websites for shops, restaurants and small businesses across French-speaking Switzerland.',
+      'I’m Thomas Miller, a web developer in Bulle. I build websites for independents, shops and small businesses across French-speaking Switzerland.',
     'hero.cta': 'Talk about your site',
     'hero.ctaSecondary': 'See examples',
     'hero.availability': 'Available for a few projects',
@@ -65,7 +65,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'capabilities.heading': 'Also',
 
     // --- Homepage: selected work ---
-    'work.heading': 'Sites for small businesses',
+    'work.heading': 'Sites for independents and small businesses',
     'work.wallHeading': 'I’ve worked on hundreds of websites. Yours is missing.',
     'work.viewAll': 'All projects',
 
@@ -387,7 +387,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     // --- Homepage: hero ---
     'hero.title': 'Votre métier mérite mieux qu’une page Facebook.',
     'hero.tagline':
-      'Je suis Thomas Miller, développeur web à Bulle. Je crée des sites internet pour les commerces, les restaurants et les petites entreprises de toute la Suisse romande.',
+      'Je suis Thomas Miller, développeur web à Bulle. Je crée des sites internet pour les indépendants, les commerces et les PME de toute la Suisse romande.',
     'hero.cta': 'Parlons de votre site',
     'hero.ctaSecondary': 'Voir des exemples',
     'hero.availability': 'Disponible pour des projets',
@@ -406,7 +406,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'capabilities.heading': 'Et aussi',
 
     // --- Homepage: selected work ---
-    'work.heading': 'Des sites pour de petites entreprises',
+    'work.heading': 'Des sites pour les indépendants et les PME',
     'work.wallHeading': 'J’ai travaillé sur des centaines de sites. Il manque le vôtre.',
     'work.viewAll': 'Tous les projets',
 
