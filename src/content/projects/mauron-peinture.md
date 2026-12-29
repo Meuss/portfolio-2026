@@ -11,6 +11,6 @@ tech: ['Astro', 'PHP']
 image: '../../assets/projects/mauron-peinture.jpg'
 imageMobile: '../../assets/projects/mauron-peinture-mobile.jpg'
 link: 'https://mauronpeinture.ch/'
-featured: false
+featured: true
 order: 4
 ---
