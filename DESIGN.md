@@ -684,7 +684,7 @@ scramble stand-ins, the cursor's glow trail, the button comet, the tilt glare, t
 the service tiles' rim glow, particles and click wave; their spotlight is
 neutral (an `ink` light at 8% at most, 12% on touch screens). The approach light's lean only moves
 the static top light, neutral with a trace of orange.
-The mountain in the hero is `ink` lines on the ground colour, orange only on the summit's skyline, the arrival's front and near the pointer. It fades out behind the headline, carries no label (locals recognise it, everyone else sees a mountain), and must stay recognisable: keep the viewpoint, near Moléson-sur-Gruyères, 2.7 km north-east of the summit. The lanyard is a steel (`muted`) clip with orange stitching.
+The mountain in the hero is `ink` lines on the ground colour, orange only on the summit's skyline, the arrival's front and near the pointer. It fades out behind the headline, carries one small `muted` caption-mono "Moléson" with a thin orange line down to the summit (no altitude, no joke), and must stay recognisable: keep the viewpoint, near Moléson-sur-Gruyères, 2.7 km north-east of the summit. The lanyard is a steel (`muted`) clip with orange stitching.
 The teaser's pixel card is neutral too (`line`, `faint` and `muted` pixels) with
 orange as a 15% minority; it ripples out from the centre when the card
 scrolls into view (on every device, and again each time the card returns
@@ -701,7 +701,7 @@ Tried and dropped (don't re-add without asking). None of these is in the code
 any more. The ones marked \* can be recovered from git history (commit
 `3a7bd7f` still has them), the ones marked † from commit `ed92b43`:
 
-- Hero mountain: a caption at the summit and a small orange square for its station; the view from Bulle (less recognisable).
+- Hero mountain: the altitude or a witty line in the summit's caption, and a small orange square for its station; the view from Bulle (less recognisable).
 - Hero background: _Letter glitch_ (a grid of mono characters in dark tones;
   removed 2026-12-22 so the "Votre site ici" card stands alone; still in commit
   `54f4471`); _Blinds_, _Fibers_; _Light shafts_†, _ASCII field_† and

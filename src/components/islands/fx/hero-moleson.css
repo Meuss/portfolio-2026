@@ -25,3 +25,52 @@
   height: auto;
   transform-origin: 0 0;
 }
+
+/* The summit's name: a thin line down to the top of the mountain. */
+.fx-moleson-name {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: var(--text-caption--font-weight);
+  line-height: 1;
+  letter-spacing: var(--text-caption--letter-spacing);
+  text-indent: var(--text-caption--letter-spacing); /* evens out the last letter's space */
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-muted);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.fx-moleson-name::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 14px;
+  margin: 8px auto 0;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fx-moleson-name.is-shown {
+  opacity: 1;
+}
+.fx-moleson-name.is-shown::after {
+  transform: none;
+}
+@media (width >= 64rem) {
+  .fx-moleson-name::after {
+    height: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-moleson-name,
+  .fx-moleson-name::after {
+    transition: none;
+  }
+}

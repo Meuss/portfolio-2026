@@ -4,7 +4,8 @@
  * every 20 m with the light coming from the left. Once, when it first shows, it
  * draws itself from the valley up to the summit behind an orange front. The
  * pointer lights the rock near it in orange and shifts the viewpoint a little.
- * The skyline of the summit is orange. Inspired by React Bits `Topography`, own
+ * The skyline of the summit is orange, and once the drawing gets there a small
+ * "Moléson" points at it. Inspired by React Bits `Topography`, own
  * WebGL code.
  *
  * It stands above the cards: over the deck from 1024px, over the phone stack
@@ -205,22 +206,29 @@ export const mount: FxMount = (host, params) => {
   const canvas = document.createElement('canvas');
   canvas.className = 'fx-moleson';
   canvas.setAttribute('aria-hidden', 'true');
+  // The summit stays put on screen whatever the viewpoint does, so its name can too.
+  const name = document.createElement('p');
+  name.className = 'fx-moleson-name';
+  name.setAttribute('aria-hidden', 'true');
+  name.textContent = 'Moléson';
   const { scale = 2.4, x = 0.47, top = 0.155, above = 112 } = params;
   const { stretch = 1.2, rise = 2.4, shift = 170, sway = 45 } = params;
   const still = prefersReducedMotion();
   const mouse = !still && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /** Where the summit goes in the hero and how large the mountain is, in CSS px. */
+  /** Where the summit goes in the hero and how large the mountain is, in CSS px; moves its name there. */
   const place = () => {
     const wide = wall.offsetWidth > 0; // the deck, from 1024px; the phone stack below
     const hero = host.getBoundingClientRect();
     const cards = (wide ? wall : stack).getBoundingClientRect();
-    return {
+    const at = {
       wide,
       x: cards.left - hero.left + cards.width * x,
       y: wide ? hero.height * top : cards.top - hero.top - above,
       zoom: cards.width * scale,
     };
+    name.style.translate = `calc(${at.x}px - 50%) calc(${at.y}px - 100%)`;
+    return at;
   };
 
   // --- Without WebGL2: the picture ------------------------------------------
@@ -242,7 +250,8 @@ export const mount: FxMount = (host, params) => {
     };
     fit();
     new ResizeObserver(fit).observe(host);
-    host.prepend(box);
+    host.prepend(box, name);
+    name.classList.add('is-shown');
   };
 
   const context = canvas.getContext('webgl2', { antialias: true });
@@ -253,7 +262,7 @@ export const mount: FxMount = (host, params) => {
     .then((heights) => {
       const land = buildLand(heights);
       let at = setUp(gl, land);
-      host.prepend(canvas);
+      host.prepend(canvas, name);
 
       let ratio = 1;
       let wide = false;
@@ -294,7 +303,9 @@ export const mount: FxMount = (host, params) => {
         gl.uniform1f(at.ratio, ratio);
         gl.uniform1f(at.wide, wide ? 1 : 0);
         gl.uniform1f(at.glow, s.glow);
-        gl.uniform1f(at.drawn, LOWEST + (HIGHEST - LOWEST) * progress);
+        const drawn = LOWEST + (HIGHEST - LOWEST) * progress;
+        gl.uniform1f(at.drawn, drawn);
+        name.classList.toggle('is-shown', drawn > SUMMIT.height);
         // The land, then the same land a hair higher and further back: only its
         // ridges stick out, as an outline.
         for (const [up, back] of [
