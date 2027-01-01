@@ -12,17 +12,17 @@ importers:
         specifier: ^3.7.8
         version: 3.7.8
       '@fontsource-variable/schibsted-grotesk':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/dm-mono':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/gloock':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/instrument-serif':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       astro:
         specifier: ^7.5.2
         version: 7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -538,17 +538,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/schibsted-grotesk@5.3.1':
-    resolution: {integrity: sha512-DGwLap+tg8ssTRMU7ih/qbg9HKKWTe9AXGTbrJS9ikk/6YWUpSSiWPhTK0DpaQoTAuMlPoJEmn9RKP7fioBgSQ==}
+  '@fontsource-variable/schibsted-grotesk@6.0.1':
+    resolution: {integrity: sha512-zFRV+tYg8CNX9I22UvAG/RGOj+oeobfH2DeyVcyoDWvsiXXjpPx/hs0glx5LDWc3kAB99RvncrB5gG2yJfv+pw==}
 
-  '@fontsource/dm-mono@5.3.1':
-    resolution: {integrity: sha512-yoXra+9ITIeHYnFfAxL99LyS3kbDsELwTDeO4V4S9NejRdZotGggEz40tr/a6zg0CO/pvLqw1FoySRgicng6Wg==}
+  '@fontsource/dm-mono@6.0.0':
+    resolution: {integrity: sha512-knmW0cowFabJA93RJrzMz5rxobl29d4GfeU96w6DgW8zLBSgFMhj+qe/+BXs7lhRq2GrVwQXBwp7LncI6LGOkg==}
 
-  '@fontsource/gloock@5.3.1':
-    resolution: {integrity: sha512-AM/Ky3HIM5JUKhVM11Gi5UCPeQiBWP5lSdVOO1VHz+pj5QAfERDLSzt5ylgEOkE/vJK0T5MY9h033XWtmn8JFQ==}
+  '@fontsource/gloock@6.0.0':
+    resolution: {integrity: sha512-zSyCOrd15rwNNJM1blPDBEmHiSJ30TGiUewlA1tY1ODgkLQmZpfHgN3BkFhY2E6HtnhbKHC1XhAi1zvRO6KDpA==}
 
-  '@fontsource/instrument-serif@5.3.1':
-    resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
+  '@fontsource/instrument-serif@6.0.0':
+    resolution: {integrity: sha512-pUP1DxGYTtO3t8fmo7wSJwQa5wXtvyG+As1nTWqtwGuIdvfowd2TKgqTMiL7Vo3lKHsPr8bHi2vGLiCGhDBhXw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2668,13 +2668,13 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/schibsted-grotesk@5.3.1': {}
+  '@fontsource-variable/schibsted-grotesk@6.0.1': {}
 
-  '@fontsource/dm-mono@5.3.1': {}
+  '@fontsource/dm-mono@6.0.0': {}
 
-  '@fontsource/gloock@5.3.1': {}
+  '@fontsource/gloock@6.0.0': {}
 
-  '@fontsource/instrument-serif@5.3.1': {}
+  '@fontsource/instrument-serif@6.0.0': {}
 
   '@img/colour@1.1.0': {}
 
