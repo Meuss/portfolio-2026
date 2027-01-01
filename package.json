@@ -20,10 +20,10 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
-    "@fontsource/dm-mono": "^5.3.1",
-    "@fontsource/gloock": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
+    "@fontsource/dm-mono": "^6.0.0",
+    "@fontsource/gloock": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
     "astro": "^7.5.2"
   },
   "devDependencies": {
